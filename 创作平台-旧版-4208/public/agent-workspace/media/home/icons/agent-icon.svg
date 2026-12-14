@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="10.6 27.3 132 124" fill="none" role="img" aria-label="Agent icon">
+  <defs>
+    <linearGradient id="agentIconBlue" x1="87.691" x2="87.691" y1="152.685" y2="31.982" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 -1 0 182)">
+      <stop offset="0" stop-color="#53C4FE"/>
+      <stop offset="1" stop-color="#0D84F4"/>
+    </linearGradient>
+    <linearGradient id="agentIconOrange" x1="23.486" x2="23.486" y1="139.715" y2="44.752" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 -1 0 182)">
+      <stop offset="0" stop-color="#F9B93B"/>
+      <stop offset="1" stop-color="#FA7535"/>
+    </linearGradient>
+    <linearGradient id="agentIconGreen" x1="73.193" x2="73.193" y1="138.631" y2="46.056" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 -1 0 182)">
+      <stop offset="0" stop-color="#AEF922"/>
+      <stop offset="1" stop-color="#62BB0D"/>
+    </linearGradient>
+    <linearGradient id="agentIconPlay" x1="69.642" x2="69.642" y1="113.993" y2="70.704" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 -1 0 182)">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E5F6D2"/>
+    </linearGradient>
+  </defs>
+  <path d="M138.2 101.6C146.8 92.6 145.8 84.3 138.1 77.2C126.8 66.6 113.4 58 99.4 49.9C85.8 42 71.4 35.5 56.6 30.2C48.2 27.3 39.1 31.6 36.1 40C35.8 40.8 35.6 41.6 35.5 42.4C29.7 73.6 29.7 105.6 35.4 136.8C37 145.5 45.4 151.3 54.1 149.7C54.9 149.5 55.8 149.3 56.6 149C71.7 143.6 86.2 136.8 100 128.7C113.8 120.8 127.5 112.7 138.2 101.6Z" fill="url(#agentIconBlue)"/>
+  <path d="M35.4 43.5C35 43.4 34.6 43.3 34.2 43.1C25.7 40.5 18.2 43.5 14.8 52.7C10.6 64.2 10.8 77.1 10.8 89.7C10.8 102.3 10.7 115 14.7 126.5C18.4 137.1 25.6 138.7 34.1 136.1C34.5 136 35.6 135.5 35.9 135.4C33.2 120.5 31.1 105.5 31.1 89.8C31.3 74.3 32.6 58.8 35.4 43.5Z" fill="url(#agentIconOrange)"/>
+  <path d="M35.3 43.4C29.8 74 29.7 105.4 35.2 136C48.6 131.9 61.7 126.7 74.3 120.4C87 114.1 99.2 107.4 109.6 99.1C117.4 92.9 116.6 85.7 109.5 79.9C99 71.4 86.6 64.8 73.6 58.5C61.4 52.4 48.5 47.4 35.3 43.4Z" fill="url(#agentIconGreen)"/>
+  <path d="M49 70.5C49 70.5 47.7 72.4 47.7 89.6C47.7 106.8 49 108.9 49 108.9C49.4 111 50.4 111.7 52.7 111.2C52.7 111.2 56.6 110.6 72.1 102.8C87.6 95 90.2 92 90.2 92C91.9 90.3 92.3 89.2 90.2 87.4C90.2 87.4 86 83.5 72.1 76.4C58.4 69.4 52.7 68.2 52.7 68.2C50.7 67.6 49.5 68.2 49 70.5Z" fill="url(#agentIconPlay)"/>
+</svg>

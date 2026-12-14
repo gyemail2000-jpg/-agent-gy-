@@ -1,0 +1,74 @@
+/* Stand-in conversation for the prototype when the Knot SDK has no intranet
+   login. It deliberately mirrors the SDK's DOM contract so the hotspot board,
+   human-support card and navigation intent can be reused unchanged. */
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; }
+body {
+  background: #fff;
+  color: #263337;
+  font: 14px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+body > * { flex: none; }
+
+.demo-banner {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 16px;
+  background: #f2fafb; border-bottom: 1px solid #dcebed;
+  color: #55757c; font-size: 12px; line-height: 1.45;
+}
+.demo-banner__dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #f0a43c; }
+.demo-banner__text { flex: 1; min-width: 0; }
+.demo-banner__text strong { color: #2c4a50; font-weight: 600; }
+.demo-banner button {
+  flex: none; border: 0; padding: 4px 2px; background: none;
+  color: #009ea8; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.demo-banner button:hover { color: #007c85; text-decoration: underline; }
+.demo-banner button:focus-visible { outline: 2px solid #147a87; outline-offset: 2px; border-radius: 3px; }
+
+#chat { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.chat-shell__content { width: 100%; max-width: 1120px; margin: 0 auto; padding: 20px 18px 28px; }
+
+.ag-message-node { margin: 0 0 18px; }
+.demo-bubble { max-width: 88%; padding: 11px 15px; border-radius: 14px; overflow-wrap: anywhere; }
+.demo-bubble.is-user { margin-left: auto; background: #f0f2f7; border-radius: 16px 16px 4px 16px; }
+.demo-bubble.is-assistant { border: 1px solid #e4edef; background: #fff; border-radius: 4px 16px 16px 16px; }
+.demo-bubble p { margin: 0; }
+.demo-bubble p + p { margin-top: 10px; }
+.demo-bubble ol { margin: 8px 0 0; padding-left: 20px; }
+.demo-bubble li + li { margin-top: 5px; }
+.demo-bubble b { color: #17464f; }
+.demo-bubble .demo-note { display: block; margin-top: 12px; color: #93a7ac; font-size: 11px; }
+.demo-welcome { padding: 6px 4px 22px; color: #687f85; }
+.demo-welcome h1 { margin: 0 0 8px; font-size: 17px; color: #263337; }
+.demo-welcome p { margin: 0; font-size: 13px; }
+.demo-typing { color: #93a7ac; }
+
+.demo-composer {
+  display: flex; align-items: flex-end; gap: 10px;
+  width: calc(100% - 32px); max-width: 1120px; margin: 0 auto;
+  padding: 10px 16px 14px; border-top: 1px solid #eef2f3; background: #fff;
+}
+.demo-composer textarea {
+  flex: 1; min-width: 0; resize: none;
+  padding: 9px 12px; border: 1px solid #e0e8ea; border-radius: 10px;
+  background: #fbfdfd; color: #263337; font: inherit; line-height: 1.5;
+}
+.demo-composer textarea:focus { outline: none; border-color: #00bdc5; background: #fff; }
+.demo-composer button {
+  flex: none; width: 34px; height: 34px; padding: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: #00bdc5; color: #fff; cursor: pointer;
+}
+.demo-composer button svg { width: 18px; height: 18px; }
+.demo-composer button:disabled { background: #dfe7e9; cursor: default; }
+.demo-composer button:not(:disabled):hover { background: #00aab3; }
+.demo-composer button:focus-visible { outline: 2px solid #147a87; outline-offset: 2px; }
+
+@media (max-width: 420px) {
+  .demo-banner { padding: 8px 12px; font-size: 11px; }
+  .chat-shell__content { padding: 16px 12px 24px; }
+  .demo-composer { padding: 8px 12px 12px; }
+  .demo-bubble { max-width: 94%; }
+}

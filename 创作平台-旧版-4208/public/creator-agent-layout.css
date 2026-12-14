@@ -1,0 +1,66 @@
+/* Only active while the Agent is embedded. Original layouts are restored on collapse. */
+html[data-agent-layout=embedded]{--agent-width:420px}
+@media(min-width:1100px) and (max-width:1199px){html[data-agent-layout=embedded]{--agent-width:360px}}
+html[data-agent-layout=embedded] body.admin #app{width:calc(100% - var(--agent-width));max-width:calc(100% - var(--agent-width))}
+html[data-agent-layout=embedded] body:not(.admin)>main#app{margin-right:var(--agent-width);min-width:0}
+html[data-agent-layout=embedded] body.admin #workspace,html[data-agent-layout=embedded] body:not(.admin)>main#app{container-type:inline-size;container-name:creator-workspace}
+html[data-agent-layout=embedded] .support{right:calc(var(--agent-width) + 10px)}
+html[data-agent-layout=embedded] #workspace>*,html[data-agent-layout=embedded] main#app>*,html[data-agent-layout=embedded] .panel{min-width:0;max-width:100%}
+html[data-agent-layout=embedded] :is(.data-table,.km-table,.table-scroll,.audit-table){overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
+html[data-agent-layout=embedded] :is(.toolbar,.album-filterbar,.km-toolbar,.km-status,.space-toolbar,.management-toolbar,.management-header,.project-manager-toolbar){flex-wrap:wrap;gap:12px}
+html[data-agent-layout=embedded] :is(.upload-editor-layout,.editor-layout,.partner-form-layout){min-width:0}
+html[data-agent-layout=embedded] :is(.upload-form,.editor-form,.upload-editor-form,.upload-editor-scroll){min-width:0;max-width:100%}
+html[data-agent-layout=embedded] :is(.home-tabs,.recap-tabs,.km-filters){flex-wrap:wrap}
+@container creator-workspace (max-width:1100px){
+ .dashboard,.workspace-home .home-layout,.space-top,.script-home,.manga-home-top{grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
+ .dashboard-right,.workspace-home .home-right{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px;align-items:start}
+ .space-top.no-notices{grid-template-columns:1fr!important}
+ .upload-editor .upload-editor-layout,.upload-editor .upload-editor-layout:has(#upload-live-preview),.editor-layout,.partner-form-layout{grid-template-columns:minmax(0,1fr)!important;gap:24px!important;min-width:0!important}
+ .upload-editor .upload-editor-aside,.upload-editor .upload-editor-aside:has(#upload-live-preview){position:static!important;display:flex!important;width:100%!important;padding:20px 0 0!important;border-left:0;border-top:1px solid #eee;max-width:100%}
+ .upload-editor[data-upload-kind=short_video] .upload-editor-aside{display:none!important}
+ .upload-editor-aside nav{display:flex;flex-wrap:wrap;gap:8px}
+ .upload-editor-aside #upload-live-preview{margin:0 auto}
+ .project-manager-row,#app .project-manager-row{flex-direction:column;gap:20px}
+ .project-manager-overview,#app .project-manager-overview{border-right:0}
+ .project-manager-progress,#app .project-manager-progress{width:100%;padding:0}
+ .project-manager-progress li,#app .project-manager-progress li{flex:1;width:auto}
+ .project-manager-progress li:not(:last-child):after,#app .project-manager-progress li:not(:last-child):after{left:88px;right:12px;width:auto}
+ #app .reference-project-manager .management-header,#app .management-toolbar{flex-wrap:wrap}
+ #app #management-search{flex:1;min-width:260px;max-width:100%}
+ .trend-metrics{flex-wrap:wrap}.trend-metrics>button{min-width:0!important;flex:1 1 160px!important}
+ .km-six-metrics,.km-bill-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .case-grid,.space-cases,.service-market-grid,.cooperation-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@container creator-workspace (max-width:780px){
+ .overview-grid{grid-template-columns:180px minmax(0,1fr);height:auto;min-height:280px}
+ .rank-panel{grid-template-columns:minmax(0,1fr)!important;gap:24px}
+ .home-rankboard{grid-template-columns:minmax(0,1fr);row-gap:12px}
+ .home-rankboard>*{grid-column:1!important;grid-row:auto!important}
+ .home-rankboard:before,.home-rankboard:after{display:none}
+ .home-author-head{order:1}.home-author-filters{order:2}.home-author-body{order:3}.home-author-footer{order:4}.home-work-head{order:5;margin-top:12px;padding-top:16px;border-top:1px solid #eee}.home-work-filters{order:6}.home-work-body{order:7}.home-work-footer{order:8}
+ .campaign-grid,.creation-directions{grid-template-columns:minmax(0,1fr)!important}
+ .recommended,.recommended.expanded,.activity-list,.rank-board,.opportunity-grid,.ip-grid,.advert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .upload-editor{padding-left:20px!important;padding-right:20px!important}
+ .upload-editor .upload-field,.upload-editor .upload-cover-group,.upload-editor .upload-price-group,.partner-form-layout .form-field,.editor-form .form-field{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+ .upload-editor .upload-field-label{text-align:left!important;white-space:normal!important}
+ .upload-editor .upload-cover-pair{max-width:100%;flex-wrap:wrap}
+ .upload-editor .upload-choice-cards,.choice-cards{grid-column:auto;flex-wrap:wrap}
+ .upload-editor .upload-options{flex-wrap:wrap}
+ .upload-editor .upload-empty-video{width:100%;max-width:100%}
+ .recap-content{grid-template-columns:140px minmax(0,1fr)}
+ .media-row{flex-wrap:wrap}.media-actions{margin-left:auto;flex-wrap:wrap}
+ .two,.two-cols,.choices{grid-template-columns:minmax(0,1fr)}
+}
+@container creator-workspace (max-width:580px){
+ .dashboard-right,.workspace-home .home-right{grid-template-columns:minmax(0,1fr)!important}
+ .overview-grid,.recap-content{grid-template-columns:minmax(0,1fr)}
+ .latest-work{max-width:240px}.recap-feature{max-width:220px}
+ .metrics,.overview-tabs,.range{flex-wrap:wrap}.metric{flex:1 1 40%}
+ .recommended,.recommended.expanded,.activity-list,.rank-board,.opportunity-grid,.ip-grid,.advert-grid{grid-template-columns:minmax(0,1fr)}
+ .partner-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .project-manager-progress li>div,#app .project-manager-progress li>div{font-size:12px;gap:4px}
+ .project-manager-progress li:not(:last-child):after,#app .project-manager-progress li:not(:last-child):after{display:none}
+ .km-row,.km-album-row{flex-wrap:wrap}.km-actions{flex-wrap:wrap}
+ .upload-cover-pair{gap:10px}.upload-cover-pair>.upload-field{min-width:0}
+ .upload-editor :is(.upload-actions,.form-actions){flex-wrap:wrap;gap:8px}
+}

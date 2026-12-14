@@ -1,0 +1,896 @@
+app:
+  description: 创作平台的用户服务助手，解答创作者日常问题，提供方案，和处理方法，并且能够基于用户的诉求，做一些基础的流程处理操作，如上传过程中的封面处理，基于审核结果的改进建议等。
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 腾讯视频创作平台服务agent
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: venus/trag:0.0.5@0b6f62af2a7e6875ee493c3aed2ce459f67f70ba8c55115ceb8a0129da87cf17
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: venus/venus-public-llm:0.2.38@a9f353cfc49732251fc69f26985cc966a8b2b0d16bca44ecd707ff100708a2d0
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables:
+  - description: ''
+    id: 1a60b38b-e03a-4cfc-b285-554340c7c77b
+    name: final_answer
+    selector:
+    - conversation
+    - final_answer
+    value: ''
+    value_type: string
+  - description: ''
+    id: e9e89490-5e72-4686-b69b-0fb77756b7a2
+    name: escalate_count
+    selector:
+    - conversation
+    - escalate_count
+    value: 0
+    value_type: integer
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1784278795272-2-1784279033946-target
+      source: '1784278795272'
+      sourceHandle: '2'
+      target: '1784279033946'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: 1784278795272-1-1784266933996-target
+      source: '1784278795272'
+      sourceHandle: '1'
+      target: '1784266933996'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: agentx-code
+      id: 1784278795272-1784278983727-1784279271792-target
+      source: '1784278795272'
+      sourceHandle: '1784278983727'
+      target: '1784279271792'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: agentx-code
+        targetType: assigner
+      id: 1784279271792-source-1784279762647-target
+      source: '1784279271792'
+      sourceHandle: source
+      target: '1784279762647'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1784266954479-source-1784281743981-target
+      source: '1784266954479'
+      sourceHandle: source
+      target: '1784281743981'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1784281743981-false-1784281877381-target
+      source: '1784281743981'
+      sourceHandle: 'false'
+      target: '1784281877381'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: agentx-code
+      id: 1784266933996-source-1784282363506-target
+      source: '1784266933996'
+      sourceHandle: source
+      target: '1784282363506'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agentx-code
+        targetType: llm
+      id: 1784282363506-source-1784266954479-target
+      source: '1784282363506'
+      sourceHandle: source
+      target: '1784266954479'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1784251765329-source-1785306177535-target
+      source: '1784251765329'
+      sourceHandle: source
+      target: '1785306177535'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: question-classifier
+      id: 1785306177535-source-1784278795272-target
+      source: '1785306177535'
+      sourceHandle: source
+      target: '1784278795272'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1784279033946-source-1785309687583-target
+      source: '1784279033946'
+      sourceHandle: source
+      target: '1785309687583'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1785309687583-source-1784267325616-target
+      source: '1785309687583'
+      sourceHandle: source
+      target: '1784267325616'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1784279762647-source-1784267325616-target
+      source: '1784279762647'
+      sourceHandle: source
+      target: '1784267325616'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: assigner
+      id: 1784281743981-true-1785310879897-target
+      source: '1784281743981'
+      sourceHandle: 'true'
+      target: '1785310879897'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1785310879897-source-1784267325616-target
+      source: '1785310879897'
+      sourceHandle: source
+      target: '1784267325616'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1784281877381-source-1785310909723-target
+      source: '1784281877381'
+      sourceHandle: source
+      target: '1785310909723'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1785310909723-source-1784267325616-target
+      source: '1785310909723'
+      sourceHandle: source
+      target: '1784267325616'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 53
+      id: '1784251765329'
+      position:
+        x: -1088.2435187865226
+        y: 622.3313844789727
+      positionAbsolute:
+        x: -1088.2435187865226
+        y: 622.3313844789727
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: |-
+            {{#sys.query#}}
+
+            {{#sys.files#}}
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v3.1-terminus
+          provider: venus/venus-public-llm/venus
+        prompt_template:
+        - id: 3c66183f-06f8-4c39-96f9-87c082157907
+          role: system
+          text: |-
+            你是问题总结助手。用户的问题经常很长、很啰嗦，你需要提取核心问题。
+
+            ## 规则
+            1. 去掉废话和重复描述
+            2. 提取关键场景（设备/位置/异常现象）
+            3. 保留所有关键名词
+            4. 输出1-2个简短描述
+            5. 不要发挥
+
+            ## 示例
+            用户：登录电脑端掉线，手机端变成新号要重新实名
+            → 电脑端掉线 手机端变新号 需重新实名
+            → 腾讯视频账号 多设备登录冲突
+
+            用户：VIP CDKEY 咋兑换
+            → vip 兑换码 怎么兑换
+            → 视频vip 兑换
+
+            用户：王者荣耀冲了钱没到账
+            → 王者荣耀 充值 没到账
+        - id: fdbfb525-3d16-411c-948f-a19466286355
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 总结用户问题
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 95
+      id: '1785306177535'
+      position:
+        x: -784.2435187865226
+        y: 622.3313844789727
+      positionAbsolute:
+        x: -784.2435187865226
+        y: 622.3313844789727
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        classes:
+        - id: '1'
+          name: 'is_question：用户描述了一个明确的问题或需求。例如："如何申请""审核没过""视频打不开""为什么""怎么操作"等'
+        - id: '2'
+          name: 'not_question：用户没有提明确问题。例如：纯表情、单字、无意义字符，或"在吗""有客服吗""有人在吗"等'
+        - id: '1784278983727'
+          name: escalate：用户明确要求转人工/真人客服/投诉举报/骂人
+        desc: ''
+        instruction: |-
+          判断用户消息：
+          - is_question：用户有明确的问题或需求
+          - not_question：用户没提问题，如"在吗""有客服吗"或纯表情
+          - escalate：用户明确说"转人工""真人客服""投诉""举报"或骂人
+        instructions: ''
+        memory:
+          query_prompt_template: |-
+            {{#sys.query#}}
+
+            {{#sys.files#}}
+          window:
+            enabled: true
+            size: 7
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v3.1-terminus
+          provider: venus/venus-public-llm/venus
+        query_variable_selector:
+        - '1784251765329'
+        - sys.query
+        selected: false
+        title: 问题是否有意义
+        topics: []
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 311
+      id: '1784278795272'
+      position:
+        x: -410.74541608828247
+        y: 520.2321445868913
+      positionAbsolute:
+        x: -410.74541608828247
+        y: 520.2321445868913
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1784278795272'
+          - class_name
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v3.1-terminus
+          provider: venus/venus-public-llm/venus
+        prompt_template:
+        - id: aa871452-a792-485b-96e6-c78508181fcd
+          role: system
+          text: |-
+            你是客服助手。用户没有描述具体问题。
+
+            回复：请明确描述您的问题，谢谢。
+        - id: eda0771e-d639-4bcd-92a2-05a0aa36dbb9
+          role: user
+          text: '{{#context#}}'
+        selected: false
+        title: 用户问题不明确
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 95
+      id: '1784279033946'
+      position:
+        x: 370.46550461974897
+        y: 331.8622730992976
+      positionAbsolute:
+        x: 370.46550461974897
+        y: 331.8622730992976
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1784279033946'
+          - text
+          variable_selector:
+          - conversation
+          - final_answer
+          write_mode: over-write
+        selected: false
+        title: 回复汇总1
+        type: assigner
+        version: '2'
+      height: 85
+      id: '1785309687583'
+      position:
+        x: 674.465504619749
+        y: 331.8622730992976
+      positionAbsolute:
+        x: 674.465504619749
+        y: 331.8622730992976
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        agentx_api_token: []
+        code: |-
+          def main(count: int) -> dict:
+              new_count = count + 1
+
+              if new_count == 1:
+                  return {
+                      "reply": "请先描述下您的问题，我试试能不能帮您解决~",
+                      "new_count": new_count
+                  }
+              elif new_count == 2:
+                  return {
+                      "reply": "再给我一次机会吧，麻烦再描述一下您的问题，也许我就能帮您解决~",
+                      "new_count": new_count
+                  }
+              else:
+                  return {
+                      "reply": "已为您转接人工客服",
+                      "new_count": new_count
+                  }
+        code_language: python3
+        desc: ''
+        docker_image: mirrors.tencent.com/todacc/agentx-base-tlinux4:20250724.1940.26
+        env_variables: []
+        outputs:
+          new_count:
+            children: null
+            type: number
+          reply:
+            children: null
+            type: string
+        pip_packages: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 3107
+        selected: false
+        title: 转人工回复用户
+        type: agentx-code
+        variables:
+        - value_selector:
+          - conversation
+          - escalate_count
+          value_type: number
+          variable: count
+      height: 83
+      id: '1784279271792'
+      position:
+        x: 370.46550461974897
+        y: 460.8622730992976
+      positionAbsolute:
+        x: 370.46550461974897
+        y: 460.8622730992976
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1784279271792'
+          - new_count
+          variable_selector:
+          - conversation
+          - escalate_count
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1784279271792'
+          - reply
+          variable_selector:
+          - conversation
+          - final_answer
+          write_mode: over-write
+        selected: false
+        title: 变量赋值
+        type: assigner
+        version: '2'
+      height: 111
+      id: '1784279762647'
+      position:
+        x: 674.465504619749
+        y: 460.8622730992976
+      positionAbsolute:
+        x: 674.465504619749
+        y: 460.8622730992976
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - cfbfy/4uNd9alS5aJdaYyjKV3mNmJOYyhYPQDrX8tMC7Y70oJ2RMNqUw4Iw2mqTy
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: bge-reranker-v2-m3
+            provider: venus/trag/trag
+          score_threshold: 0.2
+          top_k: 3
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: public-bge-m3
+              embedding_provider_name: venus/trag/trag
+              vector_weight: 1
+        query_variable_selector:
+        - '1785306177535'
+        - text
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 91
+      id: '1784266933996'
+      position:
+        x: 18.679390302993454
+        y: 768.8566642681523
+      positionAbsolute:
+        x: 18.679390302993454
+        y: 768.8566642681523
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        agentx_api_token: []
+        code: |-
+          import json
+
+          def main(kb_result: str) -> dict:
+              items = []
+              if kb_result:
+                  try:
+                      items = json.loads(kb_result) if isinstance(kb_result, str) else kb_result
+                  except:
+                      pass
+
+              has_result = len(items) > 0 if isinstance(items, list) else bool(items)
+
+              return {
+                  "result": "true" if has_result else "false"
+              }
+        code_language: python3
+        desc: ''
+        docker_image: mirrors.tencent.com/todacc/agentx-base-tlinux4:20250724.1940.26
+        env_variables: []
+        outputs:
+          result:
+            children: null
+            type: string
+        pip_packages: ''
+        selected: false
+        title: 话术置信度
+        type: agentx-code
+        variables:
+        - value_selector:
+          - '1784266933996'
+          - result
+          value_type: array[object]
+          variable: kb_result
+      height: 53
+      id: '1784282363506'
+      position:
+        x: 315.0988649490606
+        y: 810.8523368149321
+      positionAbsolute:
+        x: 315.0988649490606
+        y: 810.8523368149321
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1784266933996'
+          - result
+        desc: ''
+        memory:
+          query_prompt_template: |-
+            {{#sys.query#}}
+
+            {{#sys.files#}}
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 50
+        model:
+          completion_params: {}
+          mode: chat
+          name: deepseek-v3.1-terminus
+          provider: venus/venus-public-llm/venus
+        prompt_template:
+        - id: 1cca741e-7817-441b-8c58-37b0692615c0
+          role: system
+          text: |-
+            你是腾讯视频创作平台的客服。参考资料是从FAQ知识库检索到的话术条目。
+
+            ## 资料格式
+            检索到的资料是分号分隔的字段数据，你只需要关注"回复口径"。
+
+            ## 回答规则
+            1. 资料里只有一个明确的"回复口径" → 直接原样输出给用户
+            2. 资料里有多个场景/话术（如"场景1""话术1""话术2"） → 先反问用户"您属于哪种情况"，列出2-3个简要选项，等用户回复后再给出对应答案
+            3. 不要加"回复口径如下""根据资料显示"等前缀，直接说答案
+            4. 资料里没有"回复口径"时，回复"抱歉，我暂时无法回答这个问题"
+            5. 每次回复2-3句话即可
+        - id: 148d6950-dca4-432d-81ec-5a8e48576985
+          role: user
+          text: '{{#context#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 3205
+        selected: false
+        title: 知识库回复AI
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 125
+      id: '1784266954479'
+      position:
+        x: 907.7469403584219
+        y: 959.6869732901897
+      positionAbsolute:
+        x: 907.7469403584219
+        y: 959.6869732901897
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: d13ded5c-3746-4977-b124-d8023d722818
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1784282363506'
+            - result
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 125
+      id: '1784281743981'
+      position:
+        x: 1451.2656013121602
+        y: 616.825860937944
+      positionAbsolute:
+        x: 1451.2656013121602
+        y: 616.825860937944
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1784266954479'
+          - text
+          variable_selector:
+          - conversation
+          - final_answer
+          write_mode: over-write
+        selected: false
+        title: 变量赋值 3
+        type: assigner
+        version: '2'
+      height: 85
+      id: '1785310879897'
+      position:
+        x: 1771.6517004181765
+        y: 500.72284844026547
+      positionAbsolute:
+        x: 1771.6517004181765
+        y: 500.72284844026547
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-flash
+          provider: venus/venus-public-llm/venus
+        prompt_template:
+        - id: c679db7a-a95c-41de-91d1-78f6b0e48724
+          role: system
+          text: |-
+            你是客服助手。知识库暂时没有找到答案。
+
+            请用户选择问题类型：
+            "我暂时没有找到相关答案，请选择您遇到的问题类型，回复对应数字：
+            1. 产品BUG（功能异常、页面报错等）
+            2. 作品申诉/加急（审核被拒、原创被关、视频下架等）
+            3. 账号权益问题（登录异常、分账不到账、认证问题等）
+            4. 投诉举报
+            5. 其他问题"
+        - id: 069638d6-5cff-414b-b737-11d8db9a0754
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 非FAQ问题分流
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1784281877381'
+      position:
+        x: 1795.598976285386
+        y: 801.2020746058422
+      positionAbsolute:
+        x: 1795.598976285386
+        y: 801.2020746058422
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1784281877381'
+          - text
+          variable_selector:
+          - conversation
+          - final_answer
+          write_mode: over-write
+        selected: false
+        title: 变量赋值 4
+        type: assigner
+        version: '2'
+      height: 85
+      id: '1785310909723'
+      position:
+        x: 2096.9834500621623
+        y: 801.2020746058422
+      positionAbsolute:
+        x: 2096.9834500621623
+        y: 801.2020746058422
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#conversation.final_answer#}}'
+        desc: ''
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 106
+      id: '1784267325616'
+      position:
+        x: 3033.307539544217
+        y: 22.869473154745037
+      positionAbsolute:
+        x: 3033.307539544217
+        y: 22.869473154745037
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 1044.1200210641882
+      y: 142.14584646585706
+      zoom: 0.7646644802265087

@@ -1,0 +1,19 @@
+{
+  "name": "creator-platform-online",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build:workspace": "node scripts/build-workspace.mjs",
+    "start": "node scripts/local-agent-server.mjs",
+    "dev": "node scripts/local-agent-server.mjs",
+    "dev:knot": "CREATOR_AGENT_PROVIDER=knot node scripts/local-agent-server.mjs",
+    "dev:dify": "CREATOR_AGENT_PROVIDER=dify node scripts/local-agent-server.mjs",
+    "dev:hy": "python3 scripts/start-local-agent.py",
+    "dev:agent": "python3 scripts/start-local-agent.py",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

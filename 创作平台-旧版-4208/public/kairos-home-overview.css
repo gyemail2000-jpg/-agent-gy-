@@ -1,0 +1,283 @@
+.kho-panel {
+  --kho-ink: #202426;
+  --kho-muted: #646c70;
+  --kho-line: #e9edef;
+  --kho-accent: #007e82;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--kho-ink);
+  container: kho / inline-size;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.kho-panel .kho-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-height: 26px;
+  margin-bottom: 12px;
+}
+
+.kho-panel h3 {
+  margin: 0;
+  color: var(--kho-ink);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.kho-panel small,
+.kho-panel .kho-empty {
+  color: var(--kho-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.kho-panel a {
+  color: var(--kho-muted);
+  font-size: 12px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.kho-panel a:hover {
+  color: var(--kho-accent);
+  text-decoration: underline;
+}
+
+.kho-panel .kho-heading > a {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.kho-panel :is(a, button, select, summary):focus-visible {
+  outline: 2px solid var(--kho-accent);
+  outline-offset: 2px;
+}
+
+.kho-panel .kho-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.kho-panel .kho-metric {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 0 12px;
+  color: var(--kho-ink);
+  text-align: left;
+}
+
+.kho-panel .kho-label {
+  color: var(--kho-muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.kho-panel .kho-number {
+  display: block;
+  font-family: "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+
+.kho-panel .kho-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kho-panel .kho-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+}
+
+.kho-panel .kho-list li + li {
+  border-top: 1px solid var(--kho-line);
+}
+
+.kho-panel .kho-list li:first-child {padding-top: 0}
+.kho-panel .kho-list li:last-child {padding-bottom: 0}
+.kho-panel .kho-list li > div {min-width: 0}
+
+.kho-panel .kho-list b {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.kho-panel .kho-list span {
+  display: block;
+  color: var(--kho-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.kho-panel .kho-list a {
+  flex: 0 0 auto;
+  color: var(--kho-accent);
+}
+
+.kho-panel .kho-empty {padding: 5px 0}
+
+.kho-panel button.kho-metric {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  padding-block: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.kho-panel button.kho-metric:hover {background: #f5f7f7}
+
+.kho-panel button.kho-metric[aria-pressed="true"] {
+  border-color: #bce3e3;
+  background: #f0f9f9;
+}
+
+.kho-panel button.kho-metric[aria-pressed="true"] .kho-label {
+  color: var(--kho-accent);
+  font-weight: 600;
+}
+
+.kho-panel .kho-metric:not(button):first-child {padding-left: 0}
+.kho-panel .kho-metric:not(button) + .kho-metric {border-left: 1px solid var(--kho-line)}
+
+.kho-panel select {
+  max-width: 100%;
+  min-height: 28px;
+  border: 1px solid #dce1e3;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--kho-ink);
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@container kho (max-width: 380px) {
+  .kho-panel .kho-metric {padding-inline: 7px}
+  .kho-panel .kho-heading {gap: 3px 7px}
+  .kho-panel .kho-label {font-size: 12px;line-height: 17px}
+  .kho-panel .kho-number {font-size: 21px}
+}
+
+@media (max-width: 600px) {
+  .kho-panel {padding: 13px 12px}
+}
+
+@media (pointer: coarse) {
+  .kho-panel select {min-height: 40px}
+  .kho-panel button.kho-metric {min-height: 44px}
+  .kho-panel .kho-list a {display: inline-flex;align-items: center;min-height: 42px}
+}
+
+.kho-panel .kho-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.kho-panel :is(.kho-legend, .kho-period, .kho-xlabels, .kho-ylabels) {
+  color: var(--kho-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.kho-panel .kho-legend {display: inline-flex; align-items: center; gap: 5px}
+.kho-panel .kho-legend::before {
+  content: "";
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--kho-accent);
+}
+
+.kho-panel .kho-chart {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: 76px auto;
+  gap: 4px 7px;
+  align-items: stretch;
+  margin: 0;
+}
+
+.kho-panel .kho-ylabels {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  line-height: 1;
+}
+
+.kho-panel .kho-plot {
+  grid-area: 1 / 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.kho-panel .kho-gridline {
+  stroke: var(--kho-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.kho-panel .kho-line {
+  fill: none;
+  stroke: var(--kho-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.kho-panel .kho-area {fill: #e9f5f5; opacity: .72}
+.kho-panel .kho-point {fill: var(--kho-accent)}
+.kho-panel .kho-xlabels {
+  grid-area: 2 / 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.kho-panel .kho-period {display: block; margin: 6px 0 0}
+@container kho (max-width: 380px) {
+  .kho-panel .kho-chart {grid-template-rows: 64px auto; column-gap: 4px}
+  .kho-panel .kho-heading:has(small) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 6px;
+  }
+  .kho-panel .kho-heading > small {grid-area: 2 / 1 / auto / -1}
+  .kho-panel .kho-heading:has(small) > a {grid-area: 1 / 2}
+
+  .kho-panel .kho-xlabels span:not(:first-child):not(:last-child):nth-child(even) {display: none}
+}

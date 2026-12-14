@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>创作AI · 演示模式</title>
+<link rel="stylesheet" href="/knot-agent-theme.css?v=58"><link rel="stylesheet" href="/creator-demo-frame.css?v=58"></head>
+<body>
+  <div class="demo-banner" role="status">
+    <span class="demo-banner__dot" aria-hidden="true"></span>
+    <span class="demo-banner__text"><strong>演示模式</strong> · 未检测到创作AI登录态，以下为本地示例回复，不调用 AI</span>
+    <button id="demo-switch" type="button">连接真实助手 ↗</button>
+  </div>
+  <div id="chat" class="chat-shell">
+    <div class="chat-shell__content chat-shell__list" id="messages" role="log" aria-live="polite"></div>
+  </div>
+  <div class="demo-composer">
+    <textarea class="chat-input-editor" rows="2" maxlength="2000" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+    <button class="chat-input__action-btn--send" type="button" title="发送" aria-label="发送" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v15"/></svg>
+    </button>
+  </div>
+  <script type="module" src="/creator-demo-frame.js?v=58"></script>
+</body></html>

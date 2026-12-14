@@ -1,0 +1,79 @@
+/* Scoped to the SDK's isolated document. Verify these selectors on SDK updates. */
+#chat .ag-chat-header__left,
+#chat .knot-platform-support { display:none!important; }
+#chat .ag-chat-header { position:absolute!important;top:0;right:12px;height:0!important;min-height:0!important;padding:0!important;border:0!important;visibility:hidden;pointer-events:none; }
+#chat .ag-chat-header__right { margin-left:auto; }
+#chat a[href^="https://agentlens.woa.com/"] { display:none!important; }
+#chat .prompt-context-indicator { display:none!important; }
+/* Keep final answers/citations; remove expandable implementation diagnostics. */
+#chat .ag-message-collapse,
+#chat .ag-message-tools-collapse,
+#chat .ag-tool,
+#chat .ag-message-slot:has(.ag-tool) { display:none!important; }
+body { display:flex;flex-direction:column;overflow:hidden; }
+#chat { flex:1;min-height:0;height:auto; }
+#creator-progress { position:fixed;left:16px;right:16px;z-index:20;margin:0;padding:8px 12px;border-radius:8px;background:#effafa;color:#56828a;font:13px/1.5 system-ui;box-shadow:0 2px 10px rgba(14,60,66,.08); }
+#creator-progress[hidden] { display:none!important; }
+#creator-progress::before { content:'';display:inline-block;width:6px;height:6px;margin:0 8px 2px 0;border-radius:50%;background:#00bdc5;animation:creator-pulse 1.4s ease-in-out infinite; }
+@keyframes creator-pulse { 50% { opacity:.35; } }
+@media(prefers-reduced-motion:reduce) { #creator-progress::before { animation:none; } }
+.creator-human-support { padding:16px 20px 24px; color:#263337; font:14px/1.65 system-ui; }
+.creator-human-request { margin:0 0 20px auto; width:fit-content; max-width:85%; padding:10px 16px; background:#f0f2f7; border-radius:16px 16px 4px 16px; overflow-wrap:anywhere; }
+.creator-human-answer { padding:20px; border:1px solid #dcebed; border-radius:14px; background:#f6fcfc; }
+.creator-human-answer strong { font-size:16px; }
+.creator-human-answer p { margin:8px 0 18px; color:#60767c; }
+.creator-human-answer a { display:inline-flex; padding:10px 20px; background:#00b9c2; color:white; border-radius:9px; text-decoration:none; font-weight:600; }
+.creator-human-answer a:hover { background:#00a5ae; }
+.creator-human-answer a:focus-visible { outline:2px solid #147a87; outline-offset:3px; }
+.creator-human-answer small { display:block; margin-top:12px; color:#7c9197; font-size:12px; }
+
+/* Hotspot board. Single column on purpose: the panel is narrow. */
+
+.creator-hotspot { width:calc(100% - 32px); max-width:1120px; margin:8px auto 20px; padding:16px 0 12px; border:1px solid #e2edef; border-radius:14px; background:#fff; color:#263337; font:14px/1.6 system-ui; }
+.creator-hotspot header { display:flex; align-items:baseline; gap:8px; padding:0 16px 12px; }
+.creator-hotspot header strong { font-size:15px; }
+.creator-hotspot header small { margin-left:auto; color:#9bb0b5; font-size:12px; }
+.creator-hotspot__tabs { display:flex; gap:6px; overflow-x:auto; padding:0 16px 12px; scrollbar-width:none; }
+.creator-hotspot__tabs::-webkit-scrollbar { display:none; }
+.creator-hotspot__tab { flex:none; padding:5px 12px; border:0; border-radius:14px; background:#f1f5f6; color:#5f7a80; font-size:13px; white-space:nowrap; cursor:pointer; }
+.creator-hotspot__tab:hover { background:#e4eef0; }
+.creator-hotspot__tab[aria-selected=true] { background:#00b9c2; color:#fff; }
+.creator-hotspot__list { margin:0; padding:0; list-style:none; }
+.creator-hotspot__item { display:flex; align-items:center; gap:10px; width:100%; padding:9px 16px; border:0; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.creator-hotspot__item:hover { background:#f5fbfb; }
+.creator-hotspot__item i { flex:none; width:18px; color:#aab9bd; font-style:normal; font-size:13px; text-align:center; }
+.creator-hotspot__item i.is-top { color:#ff7a45; font-weight:700; }
+.creator-hotspot__item span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:14px; }
+.creator-hotspot__item em { flex:none; color:#9bb0b5; font-size:12px; font-style:normal; }
+.creator-hotspot__tag { margin-left:6px; padding:1px 5px; border-radius:4px; font-size:11px; font-weight:400; vertical-align:1px; }
+.creator-hotspot__tag.is-new { background:#fff1ec; color:#e2552a; }
+.creator-hotspot__tag.is-up { background:#eef7ff; color:#2c7ad6; }
+.creator-hotspot__tag.is-hot { background:#fff4e6; color:#d8801a; }
+.creator-hotspot__foot { display:flex; align-items:center; justify-content:center; gap:14px; padding:10px 16px 2px; color:#7c9197; font-size:12px; }
+.creator-hotspot__page { width:24px; height:24px; padding:0; border:1px solid #e2edef; border-radius:6px; background:#fff; color:#5f7a80; cursor:pointer; }
+.creator-hotspot__page:disabled { opacity:.4; cursor:default; }
+.creator-hotspot__page:not(:disabled):hover { background:#f1f5f6; }
+.creator-hotspot__hint { display:block; padding:8px 16px 0; color:#9bb0b5; font-size:12px; text-align:center; }
+
+/* Wide panel: two columns like the reference product. */
+@media(min-width:620px){
+.creator-hotspot__list{columns:2;column-gap:8px}
+.creator-hotspot__list li{break-inside:avoid}
+.creator-hotspot__item{padding:9px 14px}
+}
+
+/* The injected board is its own exchange: separate it from the message it
+   is anchored inside, so it does not read as part of that reply. */
+.creator-hotspot-turn{margin-top:22px;padding-top:18px;border-top:1px solid #eef2f3}
+
+/* Shown when the SDK itself fails. It is a sibling of the SDK tree, so a
+   re-render cannot strip it. The host normally swaps the whole iframe for the
+   demo conversation before anyone has to read this. */
+.creator-knot-fallback{position:fixed;z-index:2147483000;left:50%;top:18px;transform:translateX(-50%);width:min(420px,calc(100% - 32px));padding:14px 16px;border:1px solid #f0d9b5;border-radius:12px;background:#fffaf1;box-shadow:0 10px 30px rgba(24,54,60,.16);color:#5b4a2d;font:13px/1.6 system-ui}
+.creator-knot-fallback[hidden]{display:none!important}
+.creator-knot-fallback p{margin:0 0 10px}
+.creator-knot-fallback div{display:flex;gap:8px;flex-wrap:wrap}
+.creator-knot-fallback button{padding:6px 14px;border:1px solid #e6d2ae;border-radius:8px;background:#fff;color:#67512d;font:inherit;font-weight:600;cursor:pointer}
+.creator-knot-fallback button:last-child{border-color:#00b9c2;background:#00b9c2;color:#fff}
+.creator-knot-fallback button:hover{filter:brightness(.96)}
+.creator-knot-fallback button:focus-visible{outline:2px solid #147a87;outline-offset:2px}

@@ -1,0 +1,84 @@
+.cs-studio{
+  container-type:inline-size;
+  margin:auto; padding:clamp(18px,3vw,36px); background:white;
+  color:var(--hl-text); border-radius:var(--hl-radius); min-width:0;
+}
+.cs-studio *{box-sizing:border-box}
+.cs-heading,.cs-tags,.cs-actions,.cs-list li{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+}
+.cs-heading{justify-content:space-between; margin-bottom:26px}
+.cs-studio h2,.cs-studio h3{margin:0; font-weight:600; line-height:1.4}
+.cs-studio h2{font-size:24px}
+.cs-studio h3{font-size:16px; overflow-wrap:anywhere}
+.cs-studio p,.cs-studio small{color:var(--hl-muted); line-height:1.65; font-size:14px; margin:5px 0 0; overflow-wrap:anywhere}
+.cs-studio small{display:block; font-size:12px}
+.cs-studio .cs-btn{
+  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  font-family:inherit; font-size:14px; line-height:20px; font-weight:500;
+  border:1px solid var(--hl-line); border-radius:6px; background:white; color:var(--hl-text);
+  padding:9px 15px; text-decoration:none; white-space:nowrap;
+}
+.cs-studio .cs-btn:hover{background:var(--hl-soft)}
+.cs-studio .cs-dark{background:var(--hl-ink); color:white; border-color:var(--hl-ink)}
+.cs-studio .cs-dark:hover{background:#006970}
+.cs-tags .cs-btn{padding:7px 14px}
+.cs-list{padding:0; margin:22px 0 0; list-style:none}
+.cs-list li{padding:18px 4px; gap:20px; border-top:1px solid var(--hl-line)}
+.cs-rank{width:24px; text-align:center; color:var(--hl-muted); font-weight:600}
+.cs-list li:nth-child(-n+3) .cs-rank{color:var(--hl-ink)}
+.cs-main{flex:1 1 160px; min-width:0}
+.cs-empty{padding:64px 0; text-align:center}
+.cs-empty .cs-btn{margin-top:14px}
+.cs-form,.cs-form label{display:flex; flex-direction:column; gap:10px; font-size:14px}
+.cs-form{gap:20px}
+.cs-studio input,.cs-studio textarea{
+  padding:12px 14px; border:1px solid var(--hl-line); background:#f5fafa; color:var(--hl-text);
+  border-radius:8px; width:100%; font-family:inherit; font-size:15px; line-height:1.7;
+}
+.cs-studio textarea{resize:vertical; min-height:210px; height:32vh}
+.cs-studio :focus-visible{outline:2px solid var(--hl-ink);outline-offset:2px}
+.cs-status:not(:empty){margin-top:16px; font-size:14px; color:var(--hl-ink)}
+@container(max-width:520px){
+  .cs-list li{gap:10px}
+  .cs-list .cs-actions{width:100%}
+  .cs-studio .cs-btn{font-size:13px; padding:8px 11px}
+  .cs-heading{gap:12px}
+}
+.cs-fields{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.cs-fields label{min-width:0}
+.cs-studio select[data-cs-ip]{
+  color:var(--hl-text); border:1px solid var(--hl-line); border-radius:6px; background:#f5fafa;
+  font:inherit; font-size:14px; padding:10px 12px; width:180px; max-width:100%;
+}
+.cs-studio .cs-ranking{margin:0}
+.cs-ranking li,.cs-legend{
+  display:grid; grid-template-columns:40px minmax(0,1fr) 110px 88px;
+  gap:clamp(12px,2.4cqw,28px); padding:19px 14px; align-items:center;
+}
+.cs-legend{font-size:13px; color:var(--hl-muted); margin-top:22px; padding-block:11px; background:#f5fafa; border-radius:6px}
+.cs-ranking li:first-child{border-top:0}
+.cs-ranking li:hover{background:#f5fafa}
+.cs-ranking .cs-rank{
+  display:grid; place-items:center; width:30px; height:30px;
+  font-size:17px; font-variant-numeric:tabular-nums; border-radius:6px;
+}
+.cs-ranking li:nth-child(-n+3) .cs-rank{background:var(--hl-soft)}
+.cs-trend{display:inline-block; vertical-align:2px; margin-left:8px; padding:1px 5px; font-size:11px; color:#c44536; border-radius:4px; background:#fff1ec}
+.cs-trend[data-trend="new"]{background:var(--hl-soft); color:var(--hl-ink)}
+.cs-trend[data-trend="up"]{background:#edf8f6; color:#087565}
+.cs-heat{font-size:13px; color:var(--hl-text); font-variant-numeric:tabular-nums}
+.cs-heat meter{display:block; margin-top:6px; width:86px; height:8px}
+.cs-heat meter::-webkit-meter-bar{background:var(--hl-line); border:0}
+.cs-heat meter::-webkit-meter-optimum-value{background:var(--hl-action); border-radius:8px}
+.cs-heat meter::-moz-meter-bar{background:var(--hl-action)}
+@container(max-width:610px){
+  .cs-fields{grid-template-columns:1fr}
+  .cs-legend{display:none}
+  .cs-studio .cs-ranking{margin-top:16px}
+  .cs-ranking li{grid-template-columns:30px minmax(0,1fr) auto; gap:10px; padding:16px 0}
+  .cs-ranking .cs-main{grid-column:2 / 4}
+  .cs-ranking .cs-rank{align-self:start}
+  .cs-heat{grid-column:2}
+  .cs-heat meter{max-width:100%}
+}

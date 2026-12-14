@@ -1,0 +1,118 @@
+/* Public PR pages: scoped so creator workspaces keep their own layout. */
+.public .category .category-apply{position:absolute;z-index:3;bottom:12px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
+.public .category .category-apply:hover{background:#00b5b5}
+.public.detail-page{height:auto;overflow:auto;background:white;color:#111}
+.public.detail-page #app{height:auto;overflow:visible;padding-top:0;scroll-snap-type:none}
+.public.detail-page header{background:#111}
+.public.detail-page .detail-hero{height:600px;background-size:cover;background-position:center;overflow:hidden}
+.pr-hero-inner{height:100%;position:relative;max-width:1450px;margin:auto}
+.public.detail-page .detail-intro{position:relative;width:auto;margin:0 0 0 150px;padding:78px 0 0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;z-index:1}
+.public.detail-page .detail-intro h1{font-size:64px;line-height:1.2;font-weight:600;margin:0 0 37px}
+.public.detail-page .detail-intro p{width:530px;max-width:48%;font-size:20px;font-weight:600;line-height:34px;margin:0 0 32px}
+.public.detail-page .detail-person{height:462px;width:auto;max-width:none;right:150px;bottom:0;opacity:1}
+.pr-hero-actions{display:flex;gap:20px;flex-wrap:wrap}
+.public.detail-page .pill{display:inline-flex;align-items:center;justify-content:center;font-size:24px;line-height:32px;padding:12px 25px;border:0;border-radius:30px;background:#00c8c8;color:#fff}
+.public.detail-page .pill:disabled{background:#bbb;cursor:not-allowed}
+.public.detail-page .detail-content{width:100%;max-width:1650px;padding:0 100px;margin:120px auto 0}
+.public.detail-page .detail-section{margin:0 0 120px;font-size:18px;line-height:40px}
+.public.detail-page .detail-section h2{font-size:36px;line-height:40px;font-weight:700;text-align:center;margin:0 0 40px}
+.public.detail-page .detail-section p{margin:0;line-height:40px}
+.public.detail-page .detail-flex{display:block}
+.public.detail-page .detail-flex>div{display:flex;min-width:0}
+.public.detail-page .detail-flex>div>div{min-width:0}
+.public.detail-page .detail-section img{max-width:100%;object-fit:contain;vertical-align:middle}
+.pr-video{display:block;color:inherit;text-decoration:none}
+.pr-video-cover{position:relative;width:100%;aspect-ratio:1.852;border:3px solid #f1f1f1;border-radius:12px;overflow:hidden;background:#111}
+.public.detail-page .pr-video-cover img{width:100%;height:100%;object-fit:cover}
+.pr-video-title{position:absolute;bottom:0;left:0;right:0;padding:20px 15px 10px;background:linear-gradient(transparent,#000b);font-size:18px;line-height:25px;color:#fff;text-align:left}
+.pr-video-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:36px;color:white;opacity:0;transition:opacity .15s}
+.pr-video:hover .pr-video-play{opacity:1}
+.pr-table-scroll{max-width:100%;overflow:auto;margin-bottom:24px}
+.public.detail-page .detail-section table{border-collapse:collapse;width:100%;font-size:18px;line-height:30px;text-align:left}
+.public.detail-page .detail-section th,.public.detail-page .detail-section td{border:0;padding:20px 40px;vertical-align:middle}
+.public.detail-page .detail-section th{background:#00c8c8;color:white;font-weight:500}
+.public.detail-page .detail-section tbody tr:nth-child(odd){background:#f5f6f8}
+.public.detail-page .detail-section tbody tr:nth-child(even){background:#fff}
+.pr-benefit{display:flex;align-items:center;justify-content:center;gap:16px;background:#fff8ee;border-radius:12px;padding:24px 35px;margin-bottom:40px;font-size:24px;font-weight:600;color:#9a671d}
+.pr-benefit-icon{flex-shrink:0;border:2px solid #ffae38;border-radius:50%;height:36px;width:36px;display:grid;place-items:center;color:#ffa322;font-size:23px;line-height:1}
+.pr-contact-icon{display:inline-block;width:28px;margin-right:12px;vertical-align:middle;color:#999}
+.pr-contact-icon svg{width:100%;fill:none;stroke:currentColor;stroke-width:1.5}
+.pr-mobile-text{display:none}
+.public.detail-page .detail-end{display:flex;justify-content:center;gap:40px;padding:0 24px 40px;font-size:18px}
+.public.detail-page .detail-end a{color:#00aaaa;text-decoration:none}
+.pr-coop-lead{text-align:center;margin-bottom:40px!important}
+.pr-coop-lead button{background:none;color:#00baba;padding:0;font:inherit}
+.pr-coop-tabs{display:flex;gap:24px;margin:40px 0}
+.pr-coop-tabs button{flex:1;border-radius:8px;background:#f5f6f8;font-size:24px;padding:24px;color:#555}
+.pr-coop-tabs button[aria-selected=true]{background:#00c8c8;color:white}
+.pr-cooperation dl{margin:0 0 36px;background:#f3fafa;padding:32px 40px;border-radius:12px}
+.pr-cooperation dl>div{display:flex;margin:8px 0}
+.pr-cooperation dt{font-weight:600;width:150px;flex-shrink:0}
+.pr-cooperation dd{margin:0}
+.pr-cooperation h3{text-align:center;font-size:26px;line-height:1.6;margin:32px 0}
+.pr-cooperation ul{padding-left:24px}
+.pr-unavailable{text-align:center;color:#999}
+.pr-new-label{font-size:16px;letter-spacing:3px;margin-bottom:18px;color:#7af0e8}
+.public.detail-page .ai-hero .detail-intro p{font-weight:400}
+.public a:focus-visible,.public button:focus-visible{outline:3px solid #ffc945;outline-offset:4px}
+@media(min-width:801px) and (max-width:1200px){
+ .public.detail-page .detail-intro{margin-left:6%}
+ .public.detail-page .detail-person{right:2%;height:425px}
+ .public.detail-page .detail-intro h1{font-size:52px}
+ .public.detail-page .detail-content{padding:0 6%}
+ .public.detail-page .detail-section th,.public.detail-page .detail-section td{padding-left:24px!important;padding-right:24px!important}
+}
+@media(max-width:800px){
+ .public.detail-page .detail-hero{height:540px}
+ .public.detail-page .detail-intro{margin:0 7%;padding-top:60px;justify-content:flex-start;padding-top:120px}
+ .public.detail-page .detail-intro h1{font-size:38px;line-height:1.3;margin-bottom:20px;max-width:100%}
+ .public.detail-page .detail-intro p{font-size:16px;line-height:28px;width:100%;max-width:100%;font-weight:500}
+ .public.detail-page .detail-person{height:340px;right:-70px;opacity:.28}
+ .pr-hero-actions{gap:10px}
+ .public.detail-page .pill{font-size:16px;line-height:24px;padding:10px 18px}
+ .public.detail-page .detail-content{padding:0 30px;margin-top:70px}
+ .public.detail-page .detail-section{font-size:14px;line-height:26px;margin-bottom:60px}
+ .public.detail-page .detail-section p{line-height:26px}
+ .public.detail-page .detail-section h2{font-size:24px;line-height:32px;margin-bottom:30px}
+ .public.detail-page .detail-flex{gap:0}
+ .public.detail-page .detail-flex>div{min-width:0;gap:0}
+ .public.detail-page .detail-flex>div>div{height:auto;min-width:0}
+ .public.detail-page .detail-section table{min-width:540px;font-size:14px}
+ .public.detail-page .detail-section th,.public.detail-page .detail-section td{padding:14px!important}
+ .pr-desktop-text{display:none}.pr-mobile-text{display:block}
+ .pr-video-title{font-size:12px;line-height:18px;padding:14px 8px 6px}
+ .pr-video-cover{border-radius:6px}
+ .pr-benefit{padding:16px;gap:8px;font-size:16px;line-height:26px;margin-bottom:24px}
+ .pr-benefit-icon{width:26px;height:26px;font-size:18px}
+ .pr-coop-tabs{gap:8px;margin:24px 0}.pr-coop-tabs button{font-size:16px;padding:14px 8px}
+ .pr-cooperation dl{padding:18px}.pr-cooperation dl>div{display:block;margin:14px 0}.pr-cooperation dt{width:auto}
+ .pr-cooperation h3{font-size:19px}.public.detail-page .detail-end{font-size:14px;flex-wrap:wrap;gap:16px}
+ .public.detail-page[data-public-category=ai_drama] .detail-flex>div{flex-direction:column;gap:16px!important}
+}
+
+.public.detail-page #menu-toggle[hidden]{display:none!important}
+.public.detail-page header .pill{font-size:18px;line-height:24px;height:36px;padding:6px 20px}
+
+/* The three cooperation branches share a two-column policy panel. */
+.pr-coop-tabs{justify-content:center;gap:160px;margin:40px 0 0}
+.pr-coop-tabs button{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 0 24px;border-radius:0;background:none;color:#999;font-size:28px;line-height:40px}
+.pr-coop-tabs button img{width:56px;height:56px;filter:grayscale(1);opacity:.55}
+.pr-coop-tabs button[aria-selected=true]{background:none;color:#00c8c8}
+.pr-coop-tabs button[aria-selected=true] img{filter:none;opacity:1}
+.pr-coop-tabs button[aria-selected=true]:after{content:'';position:absolute;bottom:0;height:4px;background:#00c8c8;left:-24px;right:-24px}
+.pr-coop-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;background:#fcfefe;padding:64px 50px}
+.pr-cooperation dl{padding:0;margin:0;background:none;border-radius:0}
+.pr-cooperation dl>div{display:block;margin:0 0 40px}
+.pr-cooperation dt{font-size:24px;width:auto;line-height:32px;margin-bottom:10px}
+.pr-cooperation dd{font-size:20px;line-height:28px;color:#999}
+.pr-cooperation h3{text-align:left;font-size:24px;line-height:32px;margin:0 0 20px;font-weight:600}
+.pr-coop-revenue{min-width:0}
+.pr-coop-revenue .pr-table-scroll{border-top:2px dotted #eee;padding-top:20px}
+.public.detail-page .pr-coop-revenue .pr-table th{background:#f8f8f8;color:#111;font-weight:600}
+.public.detail-page .pr-coop-revenue .pr-table td{color:#666}
+.public.detail-page .pr-coop-revenue .pr-table th,.public.detail-page .pr-coop-revenue .pr-table td{padding:18px 16px;line-height:36px;font-size:20px}
+.public.detail-page .pr-coop-revenue .pr-table tbody tr:nth-child(odd){background:white}
+.public.detail-page .pr-coop-revenue .pr-table tbody tr:nth-child(even){background:#f8f8f8}
+.pr-coop-revenue ul{font-size:18px;line-height:32px;color:#777;margin:0 0 20px}
+@media(max-width:1000px){.pr-coop-tabs{gap:60px}.pr-coop-layout{gap:30px;padding:40px 20px}}
+@media(max-width:800px){.pr-coop-tabs{gap:32px}.pr-coop-tabs button{font-size:18px;line-height:28px}.pr-coop-tabs button img{width:40px;height:40px}.pr-coop-tabs button[aria-selected=true]:after{left:0;right:0}.pr-coop-layout{grid-template-columns:1fr;padding:28px 0;gap:20px}.pr-cooperation dt,.pr-cooperation dd{font-size:16px;line-height:26px}.pr-cooperation dl>div{margin-bottom:24px}.pr-cooperation h3{font-size:18px;line-height:28px}.pr-coop-revenue ul{font-size:14px;line-height:24px}}

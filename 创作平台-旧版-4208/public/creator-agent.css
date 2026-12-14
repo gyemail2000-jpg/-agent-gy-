@@ -1,0 +1,118 @@
+:host{all:initial;position:fixed;right:24px;bottom:24px;z-index:10020;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#202124;--accent:#00bdc5;--ink:#25272b} :host([hidden]){display:none!important}*{box-sizing:border-box}button,textarea{font:inherit}button{cursor:pointer;border:0;background:none;color:inherit}button:focus-visible,textarea:focus-visible{outline:2px solid #5b5e66;outline-offset:4px}svg{width:20px;height:20px;flex:none;vertical-align:middle}button:hover{background:#f3f3f5}button:disabled{cursor:default}.launcher{display:flex;align-items:center;background:white;border:1px solid #e3e4e7;border-radius:30px;box-shadow:0 6px 24px #1415191a;overflow:visible}.open{display:flex;align-items:center;gap:6px;padding:11px 20px 11px 10px;white-space:nowrap;font-weight:600;border-radius:30px}.open:hover{background:#f6f6f7}.open svg{color:var(--accent);width:24px;height:24px}.open .mascot{width:60px;height:auto;object-fit:contain;margin:-22px -2px -8px 0;transform-origin:60% 85%;transition:transform .24s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 4px 8px #14151917)}.launcher:hover .mascot{transform:translateY(-5px) rotate(-4deg)}.launcher:active .mascot{transform:translateY(-1px) scale(.95)}.open .mascot.is-bouncing{animation:mascot-bounce .62s ease}@keyframes mascot-bounce{0%,100%{transform:none}25%{transform:translateY(-12px) rotate(-8deg)}55%{transform:translateY(0) scale(1.06,.94)}80%{transform:translateY(-4px) rotate(3deg)}}@media(prefers-reduced-motion:reduce){.open .mascot,.launcher:hover .mascot{transition:none;transform:none}.open .mascot.is-bouncing{animation:none}}:host([data-state="open"]) .launcher{display:none}section{position:fixed;right:20px;top:88px;bottom:20px;width:400px;max-width:calc(100vw - 32px);display:flex;flex-direction:column;background:#fff;border:1px solid #e4e5e7;border-radius:18px;box-shadow:0 12px 56px #14151920;overflow:hidden}section[hidden]{display:none}header{display:flex;align-items:center;justify-content:space-between;padding:20px 16px 17px 20px;border-bottom:1px solid #ebebed}.identity{display:flex;gap:10px;align-items:center}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e6f8f8;color:#00aeb8}.mark svg{width:24px;height:24px}h2{font-size:17px;margin:0;font-weight:600}header p{font-size:11px;color:#8c999c;margin:3px 0 0}.tools{display:flex;gap:2px}.tools button{width:30px;height:32px;border-radius:6px;color:#60636b}.tools svg{width:18px}.context{display:flex;gap:7px;align-items:center;margin:16px 20px 0;font-size:12px;color:#6f8588}.context i{width:6px;height:6px;border-radius:50%;background:var(--accent)}.scroll{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:24px 20px}.welcome-icon{display:inline-grid;place-items:center;width:44px;height:44px;background:linear-gradient(140deg,#e3faf8,#eef6ff);border-radius:14px;color:#00aeb7}.welcome-icon svg{width:28px;height:28px}.welcome h3{font-size:21px;font-weight:600;margin:16px 0 8px;letter-spacing:.1px}.welcome p{margin:0;color:#899699;font-size:13px}.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.suggestions button{display:flex;align-items:center;gap:9px;text-align:left;padding:13px 10px;border:1px solid #e8eeee;border-radius:10px;background:#fbfdfd;min-width:0}.suggestions button>span{color:#32a7ad}.suggestions b{font-size:13px;font-weight:500;white-space:nowrap}.suggestions small{display:block;font-size:11px;font-weight:400;color:#93a0a2;margin-top:4px}.suggestions button>svg{display:none}.suggestions button:hover{border-color:#88dadd;background:#f0fbfb}.messages{display:flex;flex-direction:column;gap:14px;margin-top:24px}.message{font-size:13px;line-height:1.75;padding:12px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}.user{background:#e8f8f8;margin-left:32px;border-bottom-right-radius:3px;align-self:flex-end}.assistant{background:#f6f8f9;margin-right:12px;border-bottom-left-radius:3px}.message button{display:block;color:#009da6;margin-top:10px;padding:0;text-align:left;font-weight:500}footer{padding:12px 16px 14px;background:#fff}form{border:1px solid #dce5e7;border-radius:12px;padding:12px;box-shadow:0 2px 5px #173b4205}form:focus-within{border-color:#77cfd3;box-shadow:0 0 0 3px #00bdc508}textarea{display:block;resize:none;width:100%;border:0;background:transparent;outline:0!important;min-height:48px;max-height:100px;color:#2c3e42;font-size:13px}textarea::placeholder{color:#a0aaac}.composer-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.composer-bottom span{font-size:10px;color:#a1abad}.send{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--accent);color:white}.send:hover{background:#00aeb6}.send:disabled{background:#ebebed;color:#b6c3c5}.send svg{width:17px}.notice{text-align:center;font-size:10px;color:#a0aaac;margin:10px 0 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:600px){:host{right:12px}section{top:76px;bottom:12px;right:12px;width:calc(100vw - 24px)}.open{padding:11px}.open span{font-size:12px}}@media(max-height:650px){section{top:72px;bottom:12px}.scroll{padding-top:16px}.welcome-icon{display:none}.welcome h3{margin-top:0}}
+
+/* Embedded mode shares the workspace instead of covering it. */
+:host([data-layout=embedded]) section{right:0;top:var(--cc-head,var(--agent-top,64px));bottom:0;width:var(--agent-width,420px);max-width:none;border-radius:0;border:0;border-left:1px solid #e4e5e7;box-shadow:none}
+:host([data-layout=embedded]) header{padding:18px 16px}:host([data-layout=embedded]) .scroll{padding:20px 16px}:host([data-layout=embedded]) .suggestions{gap:8px}:host([data-layout=embedded]) .suggestions button{padding:12px 8px;gap:6px}:host([data-layout=embedded]) .suggestions button>span svg{width:18px}:host([data-layout=embedded]) .suggestions small{font-size:10px}
+@media(min-width:1100px) and (max-width:1199px){:host([data-layout=embedded]) .suggestions{grid-template-columns:1fr}:host([data-layout=embedded]) header p{display:none}}
+
+/* Compact titlebar: one mode toggle and one retract action. */
+header,:host([data-layout=embedded]) header{padding:16px;min-height:78px;gap:8px;cursor:grab;touch-action:none;user-select:none;background:#fff}
+:host([data-dragging=true]) header{cursor:grabbing}
+.identity{gap:10px;min-width:0}.mark{width:50px;height:40px;background:none;border-radius:0;flex:none}.mark .mascot{width:54px;height:auto;object-fit:contain;margin:-4px 0 -2px -2px;cursor:pointer;transition:transform .24s cubic-bezier(.34,1.56,.64,1)}.mark .mascot:hover{transform:translateY(-3px) rotate(-5deg)}.mark .mascot.is-bouncing{animation:mascot-bounce .62s ease}.mascot-tip{position:absolute;left:14px;top:62px;z-index:5;max-width:260px;padding:9px 13px;border-radius:12px 12px 12px 4px;background:#25272b;color:#fff;font-size:12px;line-height:1.6;box-shadow:0 8px 22px #14151925;animation:hotspot-rise .2s ease-out}@keyframes hotspot-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}h2{font-size:16px;line-height:24px;white-space:nowrap}header p{font-size:11px;line-height:18px;margin:1px 0 0;color:#92a0a3}
+.tools{gap:2px;flex:none}
+.tools button{display:grid;place-items:center;width:30px;height:32px;padding:0;margin:0;border-radius:7px;background:transparent;color:#595c63}
+.tools .layout-toggle[aria-pressed=true]{color:#232427}
+.tools button:hover{background:#f1f1f3;color:#202124}
+.tools svg{width:18px;height:18px}
+.context{margin:16px 20px 0;font-size:12px}.welcome h3{margin:8px 0 8px;font-size:20px}.scroll{padding-top:24px}
+@media(min-width:1100px) and (max-width:1199px){:host([data-layout=embedded]) header{padding:16px 12px}:host([data-layout=embedded]) header p{display:block;font-size:10px}.identity{gap:7px}h2{font-size:15px}}
+
+.modelbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;font-size:12px;color:#7b8e91}.model-label{display:flex;align-items:center;gap:6px}.modelbar select{border:1px solid #e0ebec;border-radius:6px;padding:4px 24px 4px 8px;background:#f8fbfb;color:#426167;font:inherit}.new-chat{font-size:12px;color:#6e8b90;padding:4px 6px;border-radius:5px}.context-option{display:flex;align-items:center;gap:4px;font-size:10px;color:#91a0a3;margin-top:8px;cursor:pointer}.context-option input{accent-color:#00aeb8;margin:0 3px 0 0;width:12px;height:12px}.notice a{color:#5b5e66;text-decoration:underline}.reply-meta{display:block;font-size:10px;color:#8ca2a6;margin-top:8px}.pending{color:#7e969a}.stop-square{width:10px;height:10px;border-radius:2px;background:white}
+
+/* Wide size: the assistant owns the whole workspace, from the right edge of
+   the page's left navigation to the right edge of the viewport, and down to
+   the bottom. That extra space is what makes a real conversation sidebar
+   possible; narrow mode keeps the old 400px floating/embedded behaviour. */
+:host([data-size=wide]) section{left:min(176px,12vw);right:0;bottom:0;top:var(--cc-head,64px);width:auto;min-width:0;max-width:none;border-radius:16px 0 0 0;border-right:0;border-bottom:0;border-left:1px solid #e4e5e7;box-shadow:-10px 0 48px #1415191f}
+@media(max-width:900px){:host([data-size=wide]) section{left:0;top:var(--cc-head,56px);border-radius:0}}
+
+/* Wide mode only: dim the page so the conversation reads as the focus.
+   Declared before <section> in the DOM, so it stacks underneath it. */
+.scrim{display:none;position:fixed;inset:0;background:rgba(20,21,25,.32);-webkit-backdrop-filter:saturate(.9) blur(1px);backdrop-filter:saturate(.9) blur(1px);animation:scrim-in .22s ease-out}
+:host([data-size=wide][data-state=open]) .scrim{display:block}
+@keyframes scrim-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.scrim{animation:none}}
+
+/* ---- Wide layout: conversation sidebar + main chat ---- */
+.agent-body{display:flex;flex:1;min-height:0}
+.agent-content{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;min-height:0}
+.agent-sidebar{display:none;flex:none;width:clamp(216px,15vw,260px);flex-direction:column;min-height:0;background:#f8fbfb;border-right:1px solid #e5edef}
+:host([data-size=wide]) .agent-sidebar{display:flex}
+:host([data-sidebar=closed]) .agent-sidebar{display:none}
+.agent-sidebar__head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;font-size:12px;color:#8b9b9e}
+.agent-sidebar__brand{font-weight:600;letter-spacing:.4px;color:#6f858a}
+.agent-sidebar__fold{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;color:#809498}
+.agent-sidebar__fold svg{width:16px;height:16px}
+.agent-sidebar__nav{display:flex;flex-direction:column;gap:2px;padding:6px 10px 12px;border-bottom:1px solid #e9f0f1}
+.agent-sidebar__nav button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;text-align:left;font-size:13px;color:#465e63}
+.agent-sidebar__nav button svg{width:17px;height:17px;color:#7c979b;flex:none}
+.agent-sidebar__nav button:hover,.agent-sidebar__nav button[aria-current=true]{background:#e3f6f6;color:#007f88}
+.agent-sidebar__nav button[aria-current=true]{font-weight:600}
+.agent-sidebar__history{display:flex;flex-direction:column;flex:1;min-height:0;padding:0 10px}
+.agent-sidebar__history h3{margin:0;padding:14px 10px 8px;font-size:11px;font-weight:500;letter-spacing:.4px;color:#9aa9ac}
+.agent-sidebar__list{list-style:none;margin:0;padding:0;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.agent-sidebar__list button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;text-align:left;font-size:12.5px;color:#5c7176;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agent-sidebar__list button span{overflow:hidden;text-overflow:ellipsis}
+.agent-sidebar__list button svg{width:14px;height:14px;flex:none;opacity:.6}
+.agent-sidebar__list button:hover{background:#eaf6f6;color:#0b6f77}
+.agent-sidebar__list button[aria-current=true]{background:#e3f6f6;color:#007f88;font-weight:600}
+.agent-sidebar__foot{display:flex;align-items:center;gap:9px;margin:8px 10px 14px;padding:11px 10px 0;border-top:1px solid #e9f0f1;border-radius:0;text-align:left;font-size:12px;color:#7c9196}
+.agent-sidebar__foot svg{width:15px;height:15px}
+.agent-sidebar__foot:hover{color:#00858e;background:transparent}
+.tools .sidebar-toggle{display:none}
+:host([data-size=wide]) .tools .sidebar-toggle{display:grid}
+
+/* Capability library / placeholder view, layered over the conversation. */
+.agent-view{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:28px 32px 40px;background:#fff}
+.agent-view[hidden]{display:none!important}
+.agent-view__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;max-width:1120px;width:100%;margin:0 auto 22px}
+.agent-view h3{margin:0 0 6px;font-size:20px;font-weight:600;color:#25272b}
+.agent-view__head p{margin:0;font-size:13px;color:#829497;line-height:1.7}
+.agent-view__close{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;color:#7e9296}
+.agent-view__close svg{width:18px;height:18px}
+.agent-view__body{max-width:1120px;width:100%;margin:0 auto}
+.agent-skills__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:12px}
+.agent-skill{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid #e5edef;border-radius:12px;background:#fbfdfd;text-align:left;min-width:0}
+.agent-skill:hover{border-color:#8ad8dc;background:#f1fbfb}
+.agent-skill i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#e6f8f8;color:#00a2ab}
+.agent-skill i svg{width:19px;height:19px}
+.agent-skill b{display:block;font-size:13.5px;font-weight:600;color:#2b4146}
+.agent-skill small{display:block;margin-top:5px;font-size:12px;line-height:1.6;color:#8fa1a4}
+.agent-placeholder{max-width:640px;padding:22px;border:1px dashed #d6e5e7;border-radius:12px;background:#fbfdfd;color:#5f777c;font-size:13px;line-height:1.9}
+.agent-placeholder strong{display:block;margin-bottom:6px;color:#2b4146;font-size:14px}
+.agent-sidebar__more{flex:none;margin:6px 10px 0;padding:8px 10px;border-radius:8px;text-align:left;font-size:12px;color:#00858e}
+.agent-sidebar__more:hover{background:#eaf6f6}
+.agent-sidebar__more[hidden]{display:none!important}
+.agent-sidebar__note{margin:6px 10px 0;padding:8px 10px;border-radius:8px;background:#fff7e8;color:#8a6a32;font-size:11px;line-height:1.6}
+.agent-sidebar__note[hidden]{display:none!important}
+.agent-sidebar__empty{padding:10px;color:#9aa9ac;font-size:12px}
+@media(max-width:900px){.agent-sidebar{width:200px}.agent-view{padding:20px 18px 30px}}
+
+/* In creator spaces the side and full views share a task conversation.
+   Only the rules service needs the original frame; it stays mounted on back. */
+.task-dock,.tools .expand-task,.identity .back-to-task{display:none}
+:host([data-mode=task]) .task-dock{
+  display:block;min-height:0;flex:1;overflow:hidden;
+  --hl-action:#292a2e;--hl-ink:#232427;--hl-text:#202124;--hl-soft:#f1f1f3;
+  --hl-line:#e4e5e7;--hl-muted:#686b73;--hl-radius:12px;
+}
+:host([data-mode=task]) :is(.agent-body,.service-command),
+:host(:not([data-mode=legacy])) :is(.identity p,.hotspot-push,.sidebar-toggle,.agent-sidebar),
+:host([data-mode=support]) .model-label,
+:host([data-standalone]) .layout-toggle{display:none!important}
+:host(:not([data-mode=legacy])) #agent-panel>header{
+  flex:none;min-height:60px;padding:10px 14px;gap:4px
+}
+:host(:not([data-mode=legacy])) #agent-title{font-size:16px;white-space:nowrap}
+:host(:not([data-mode=legacy]):not([data-standalone])) .expand-task{display:grid}
+:host([data-mode=support]) .identity{gap:4px}
+:host([data-mode=support]) .back-to-task{display:grid;border-radius:6px;padding:4px;color:#505259}
+:host([data-mode=support]) .back-to-task svg{transform:rotate(180deg)}
+:host([data-mode=support]) #agent-title:after{content:'规则问答';display:block;font-size:11px;font-weight:500;color:#686b73}
+@media(max-width:420px){
+  :host([data-mode=support]) .identity .mark{display:none}
+}
+
+:host([data-size=wide]) #agent-panel>header{cursor:default}
+@media(max-width:1099px){:host(:not([data-mode=legacy])) .layout-toggle{display:none!important}}
+@media(max-width:650px){:host(:not([data-mode=legacy])) .size-toggle{display:none!important}}

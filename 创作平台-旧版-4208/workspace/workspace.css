@@ -1,0 +1,51 @@
+html, body, #root { height:100%; min-width:0; margin:0; overflow:hidden; background:white; }
+.workspace-surface { height:100%; }
+.workspace-surface[hidden] { display:none; }
+.creator-tool { --ga-full-left:0px; }
+.creator-tool-content .upload-page { min-width:760px; }
+.creator-tool-content .global-agent-panel { max-width:100%; max-height:calc(100dvh - 42px); }
+#root .aw-workspace { height:100%; min-height:0; grid-template-columns:204px minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+.aw-brand { display:none; }
+.aw-rail-foot .aw-market { font-size:13px; min-height:34px; padding-inline:10px; }
+.aw-workspace.is-start .aw-thread { padding-top:clamp(20px, 4vh, 44px); }
+.aw-market + .aw-market:last-child { color:#697480; }
+@media (min-width:1180px){
+  #root .aw-workspace.has-pane { grid-template-columns:204px minmax(0,1fr) 300px; }
+}
+@media (max-width:960px){
+  #root .aw-workspace { grid-template-columns:154px minmax(0,1fr); }
+}
+@media (max-width:730px){
+  #root .aw-workspace { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+  .aw-rail { grid-template-columns:auto minmax(0,1fr); padding:5px 10px; gap:3px 8px; }
+  .aw-rail-foot { grid-column:1/-1; gap:6px; white-space:nowrap; overflow-x:auto; scrollbar-width:none; }
+  .aw-rail-foot .aw-market { font-size:12px; padding:4px; min-height:26px; }
+  .aw-empty-tasks { padding:0; }
+  .aw-thread { padding-inline:12px; }
+  .aw-thread .aw-entry-hero h2 { font-size:clamp(16px,4.5vw,22px); }
+  .aw-entry-hero img { width:48px; }
+  .aw-entry-compose-foot .aw-object-chip { max-width:calc(100% - 44px); }
+  .aw-workspace.is-start .aw-thread { padding-top:12px; }
+  .aw-entry-composer textarea { min-height:55px; }
+  .aw-entry-skill-grid { gap:6px; }
+  .aw-entry-skill { min-width:0; }
+  .aw-quick { scrollbar-width:none; }
+  .aw-thread .aw-entry-chips { justify-content:flex-start; }
+  .aw-thread .aw-entry-chips button { padding:4px; }
+  .aw-input-row textarea { min-width:0; }
+}
+
+.aw-reference-row {
+  display:flex; align-items:center; gap:6px; min-width:0; max-width:100%;
+}
+.aw-entry-compose-foot .aw-reference-row { max-width:calc(100% - 42px); }
+.aw-reference-row .aw-object-chip { flex:0 1 auto; min-width:0; max-width:54%; }
+.aw-reference {
+  display:inline-flex; gap:5px; align-items:center; min-height:28px; padding:4px 8px;
+  border-radius:8px; font-size:12px; color:#697481; background:#f5f6f7;
+  overflow:hidden; min-width:0; white-space:nowrap;
+}
+.aw-reference svg { flex:none; }
+.aw-reference span { text-overflow:ellipsis; overflow:hidden; }
+.aw-reference[aria-pressed=true] { background:#eaf7f6; color:#067371; }
+.aw-reference:hover { box-shadow:inset 0 0 0 1px currentColor; }
