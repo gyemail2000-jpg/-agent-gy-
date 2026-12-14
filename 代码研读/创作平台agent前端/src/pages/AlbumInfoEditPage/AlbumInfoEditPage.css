@@ -1,0 +1,558 @@
+.aie-page {
+  min-height: calc(100vh - 48px);
+  padding: 16px 24px 72px;
+  background: #fff;
+}
+
+.aie-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 9px 16px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 12px;
+}
+
+.aie-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.aie-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #999;
+  font-size: 12px;
+}
+
+.aie-breadcrumb button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.aie-breadcrumb strong {
+  color: #333;
+  font-weight: 500;
+}
+
+.aie-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 32px;
+  align-items: start;
+}
+
+.aie-card {
+  min-width: 0;
+}
+
+.aie-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.aie-section-title {
+  position: relative;
+  padding-left: 11px;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.aie-section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: #12bfc3;
+}
+
+.aie-section-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #12bfc3;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.aie-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.aie-label {
+  padding-top: 8px;
+  color: #333;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.aie-label em {
+  margin-left: 2px;
+  color: #ff4d4f;
+  font-style: normal;
+}
+
+.aie-content {
+  min-width: 0;
+}
+
+.aie-input-wrap,
+.aie-textarea-wrap {
+  position: relative;
+}
+
+.aie-input-wrap input {
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 52px 0 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+  color: #333;
+  font-size: 12px;
+}
+
+.aie-textarea-wrap textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px 22px;
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+  color: #333;
+  font-size: 12px;
+  line-height: 18px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.aie-input-wrap input:focus,
+.aie-textarea-wrap textarea:focus {
+  outline: none;
+  border-color: #36cbcb;
+}
+
+.aie-input-wrap > span,
+.aie-textarea-wrap > span {
+  position: absolute;
+  right: 10px;
+  color: #bbb;
+  font-size: 11px;
+}
+
+.aie-input-wrap > span {
+  top: 10px;
+}
+
+.aie-textarea-wrap > span {
+  bottom: 6px;
+}
+
+.aie-hint {
+  margin: 6px 0 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.aie-hint-recommend {
+  margin-top: 2px;
+  color: #ff4d4f;
+}
+
+/* 推荐素材图下方规范与引导 */
+.aie-spec-line {
+  margin: 8px 0 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.aie-spec-link {
+  color: #12bfc3;
+  font-size: 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.aie-spec-link:hover {
+  text-decoration: underline;
+}
+
+.aie-encourage {
+  margin: 2px 0 0;
+  color: #ff4d4f;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.aie-hint-link a {
+  margin-left: 2px;
+  color: #4d8ce8;
+  text-decoration: none;
+}
+
+/* 封面图 */
+.aie-cover-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.aie-cover {
+  flex: 0 0 auto;
+}
+
+.aie-cover-landscape {
+  width: 256px;
+  height: 144px;
+}
+
+.aie-cover-portrait {
+  width: 103px;
+  height: 144px;
+  position: relative;
+}
+
+.aie-cover-banner {
+  width: 235px;
+  height: 144px;
+}
+
+/* 待补传提示 */
+.aie-cover-need {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1px 6px;
+  border-radius: 0 4px 0 8px;
+  background: #ff7a45;
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  z-index: 2;
+}
+
+/* 推荐素材图 */
+.aie-label-recommend {
+  padding-top: 6px;
+}
+
+.aie-label-text {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.aie-recommend-badge {
+  position: absolute;
+  top: -2px;
+  left: 100%;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 3px 7px 7px 7px;
+  background: #fa5151;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.aie-label-sub {
+  margin: 6px 0 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.aie-cover-recommend {
+  width: 236px;
+  height: 144px;
+}
+
+.aie-cover-trigger-recommend {
+  color: #12bfc3;
+}
+
+.aie-cover-trigger-recommend svg {
+  color: #12bfc3;
+}
+
+.aie-cover-trigger-recommend em {
+  color: #999;
+}
+
+.aie-cover-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.aie-cover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aie-cover-preview button {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 1px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.aie-cover-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 4px;
+  background: #f5f5f5;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.aie-cover-trigger em {
+  color: #999;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.aie-cover-trigger:hover {
+  background: #efefef;
+  color: #12bfc3;
+}
+
+/* 付费类型 */
+.aie-pay-row {
+  display: flex;
+  gap: 12px;
+}
+
+.aie-pay-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 148px;
+  padding: 12px 8px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fff;
+  color: #666;
+  cursor: pointer;
+}
+
+.aie-pay-card strong {
+  color: #333;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.aie-pay-card span {
+  color: #bbb;
+  font-size: 11px;
+}
+
+.aie-pay-card.active {
+  border-color: #36cbcb;
+  background: #f2fdfd;
+}
+
+.aie-pay-card.active strong {
+  color: #12bfc3;
+}
+
+.aie-pay-tip {
+  margin-top: 10px;
+}
+
+.aie-pay-tip p {
+  margin: 0 0 4px;
+  color: #bbb;
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.aie-pay-tip a {
+  color: #ff4d4f;
+  text-decoration: underline;
+}
+
+.aie-tip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border: 1px solid #ffbb96;
+  border-radius: 50%;
+  color: #ff7a45;
+  font-size: 9px;
+  font-style: normal;
+  vertical-align: 1px;
+}
+
+/* 右侧预览 */
+.aie-side {
+  position: sticky;
+  top: 64px;
+}
+
+.aie-side-tabs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #999;
+  font-size: 11px;
+}
+
+.aie-side-tabs .active {
+  color: #333;
+  font-weight: 500;
+}
+
+.aie-phone {
+  padding: 10px;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.aie-phone-sub {
+  margin-top: 10px;
+  padding: 14px 10px;
+}
+
+.aie-phone-cover {
+  position: relative;
+  height: 150px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e9e9e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 10px;
+}
+
+.aie-phone-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aie-phone-title {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  color: #fff;
+}
+
+.aie-phone-title strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.aie-phone-title em {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 9px;
+  font-style: normal;
+}
+
+.aie-phone-lines {
+  margin-top: 10px;
+}
+
+.aie-phone-lines i {
+  display: block;
+  height: 6px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  background: #ececec;
+}
+
+.aie-phone-lines i:last-child {
+  width: 60%;
+}
+
+/* 底部按钮 */
+.aie-footer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 20px;
+}
+
+.aie-btn {
+  min-width: 96px;
+  height: 32px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  background: #f0f0f0;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.aie-btn.primary {
+  background: #36cbcb;
+  color: #fff;
+}
+
+@media (max-width: 1080px) {
+  .aie-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .aie-side {
+    display: none;
+  }
+}

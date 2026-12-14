@@ -1,0 +1,7 @@
+.nv-page { display: flex; flex-direction: column; min-height: calc(100vh - 48px); background: #fff; }
+.nv-bar { display: flex; flex: 0 0 44px; align-items: center; justify-content: space-between; height: 44px; padding: 0 24px; border-bottom: 1px solid #F0F1F3; }
+.nv-bar button { color: #0b8fa3; font-size: 12px; }
+.nv-bar button:hover { text-decoration: underline; }
+.nv-bar-tag { color: #A0ADB0; font-size: 11px; }
+.nv-canvas { display: grid; flex: 1; place-items: center; background: #FCFEFE; }
+.nv-placeholder { color: #C4CDD0; font-size: 13px; letter-spacing: .5px; }

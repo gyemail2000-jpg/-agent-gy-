@@ -1,0 +1,97 @@
+.rev-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  border: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+}
+
+.rev-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.rev-card-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.rev-more {
+  background: none;
+  border: 0;
+  color: #999;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.rev-more:hover {
+  color: #36cbcb;
+}
+
+.rev-urge-tip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e6fffb 0%, #f0fafa 100%);
+  font-size: 12px;
+  color: #4a7371;
+  margin-bottom: 16px;
+}
+
+.rev-urge-tip b {
+  color: #13a8a8;
+}
+
+.rev-urge-btn {
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #1f3a3a;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.rev-urge-btn:hover {
+  opacity: 0.88;
+}
+
+.rev-metrics {
+  display: flex;
+  gap: 24px;
+}
+
+.rev-metric {
+  flex: 1;
+  min-width: 0;
+}
+
+.rev-metric-label {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #999;
+}
+
+.rev-metric-value {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f1f1f;
+  line-height: 1;
+}
+
+.rev-metric-bonus {
+  color: #fa8c16;
+}

@@ -1,0 +1,28 @@
+/* "问助手" 通用组件样式 —— 仅提供小问号图标的默认样式；
+   AskAssistant 包裹/渲染模式下沿用宿主元素自身样式。 */
+
+.assistant-help-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 4px;
+  padding: 0;
+  border: 1px solid #d0e6e8;
+  border-radius: 50%;
+  background: #f0fafa;
+  color: #00969a;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: -3px;
+  transition: all 0.15s;
+  font-style: normal;
+}
+
+.assistant-help-icon:hover {
+  background: #36CBCB;
+  color: #fff;
+  border-color: #36CBCB;
+}

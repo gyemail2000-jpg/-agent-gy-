@@ -1,0 +1,245 @@
+/* ===== 关联专辑弹窗（公共组件） ===== */
+.aam-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.aam-modal {
+  width: 480px;
+  max-height: 80vh;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.aam-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.aam-close {
+  border: 0;
+  background: none;
+  font-size: 18px;
+  color: #999;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.aam-close:hover {
+  color: #333;
+}
+
+.aam-video {
+  padding: 8px 20px 0;
+  color: #999;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aam-tabs {
+  display: flex;
+  gap: 20px;
+  padding: 14px 20px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.aam-tabs button {
+  padding: 0 0 10px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: #999;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.aam-tabs button.active {
+  color: #36cbcb;
+  border-bottom-color: #36cbcb;
+  font-weight: 500;
+}
+
+.aam-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.aam-field {
+  margin-bottom: 14px;
+}
+
+.aam-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 13px;
+}
+
+.aam-field input,
+.aam-field select {
+  width: 100%;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #333;
+}
+
+.aam-field input:focus,
+.aam-field select:focus {
+  outline: none;
+  border-color: #36cbcb;
+}
+
+/* 创建新专辑 tab */
+.aam-create-tip {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #e6fffb;
+  color: #13a8a8;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.aam-create-btn {
+  width: 100%;
+}
+
+.aam-hint {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #e6fffb;
+  color: #13a8a8;
+  font-size: 12px;
+}
+
+.aam-error {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #fff2f0;
+  color: #cf1322;
+  font-size: 12px;
+}
+
+.aam-album-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+}
+
+.aam-album-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f7f7f7;
+  transition: background 0.15s;
+}
+
+.aam-album-option:last-child {
+  border-bottom: none;
+}
+
+.aam-album-option:hover {
+  background: #f7fdfd;
+}
+
+.aam-album-option.selected {
+  background: #e6fffb;
+}
+
+.aam-album-name {
+  flex: 1;
+  min-width: 0;
+  color: #333;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aam-album-tag {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #f0f5ff;
+  color: #2f54eb;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.aam-album-tag.collection {
+  background: #f9f0ff;
+  color: #722ed1;
+}
+
+.aam-album-tag.shell {
+  background: rgba(54, 203, 203, 0.1);
+  color: #13b5b1;
+}
+
+.aam-album-count {
+  color: #999;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.aam-album-empty {
+  padding: 24px;
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+}
+
+.aam-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.aam-btn {
+  height: 30px;
+  padding: 0 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+}
+
+.aam-btn-ghost {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.aam-btn-primary {
+  background: #36cbcb;
+  color: #fff;
+}
+
+.aam-btn-primary:disabled {
+  background: #bcecec;
+  cursor: not-allowed;
+}

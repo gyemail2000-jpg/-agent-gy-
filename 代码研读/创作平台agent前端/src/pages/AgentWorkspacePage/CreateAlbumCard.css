@@ -1,0 +1,32 @@
+.aw-create-card { max-width: 100%; }
+.aw-create-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 10px 0 12px; }
+.aw-create-field { display: grid; gap: 5px; min-width: 0; }
+.aw-create-field.is-wide { grid-column: 1 / -1; }
+.aw-create-field > span { color: var(--aw-muted); font-size: 12px; }
+.aw-create-field .required { color: #ff4d4f; font-size: 12px; vertical-align: super; margin-left: 1px; }
+.aw-create-field input, .aw-create-field select, .aw-create-field textarea { box-sizing: border-box; width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--aw-line); border-radius: 8px; color: var(--aw-ink); background: #fff; font: inherit; font-size: 13px; }
+.aw-create-field textarea { resize: vertical; }
+.aw-create-field input:focus, .aw-create-field select:focus, .aw-create-field textarea:focus { outline: none; border-color: var(--aw-primary); }
+
+.aw-create-covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.aw-create-cover { display: grid; place-items: center; height: 220px; overflow: hidden; border: 1px dashed var(--aw-tint-border); border-radius: 10px; background: #f7fcfd; cursor: pointer; }
+.aw-create-cover:hover { border-color: var(--aw-primary); background: var(--aw-soft); }
+.aw-create-cover > input { display: none; }
+.aw-create-cover > img { width: 100%; height: 100%; object-fit: cover; }
+.aw-create-cover-empty { display: grid; justify-items: center; gap: 4px; color: var(--aw-muted); font-size: 12px; }
+.aw-create-cover-empty i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--aw-accent); background: #fff; font-size: 20px; font-style: normal; }
+.aw-create-cover-empty small { color: #9aabae; font-size: 11px; }
+.cover-landscape-box, .cover-portrait-box { height: 220px; }
+
+.aw-create-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.aw-create-foot small { color: var(--aw-muted); font-size: 11px; }
+.aw-create-foot .aw-action { margin-top: 0; }
+.aw-create-done { display: flex; align-items: center; gap: 12px; margin: 10px 0 12px; padding: 10px; border: 1px solid var(--aw-line); border-radius: 10px; background: var(--aw-soft); }
+.aw-create-done img { width: 74px; height: 74px; object-fit: cover; border-radius: 8px; }
+.aw-create-done > div { display: grid; gap: 3px; min-width: 0; }
+.aw-create-done strong { font-size: 15px; overflow-wrap: anywhere; }
+.aw-create-done small { color: var(--aw-muted); font-size: 11px; }
+
+@media (max-width: 730px) {
+  .aw-create-grid, .aw-create-covers { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,39 @@
+:root {
+  --agent-icon-size: 40px;
+}
+
+.agent-icon {
+  width: var(--agent-icon-size);
+  height: var(--agent-icon-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.agent-icon svg,
+.agent-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.agent-icon--sm { --agent-icon-size: 24px; }
+.agent-icon--md { --agent-icon-size: 32px; }
+.agent-icon--lg { --agent-icon-size: 40px; }
+.agent-icon--xl { --agent-icon-size: 56px; }
+
+.agent-icon--avatar {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.agent-icon--with-bg {
+  padding: 6px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(18, 199, 207, 0.16);
+}

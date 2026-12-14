@@ -1,0 +1,109 @@
+/* IP 世界：沿用创作平台的青色主色、白卡与 8px 圆角体系 */
+.ipw-page { min-height: calc(100vh - 48px); padding-bottom: 60px; background: #F7F8FA; color: #1D2129; font-size: 13px; }
+
+.ipw-shell { max-width: 1220px; margin: 0 auto; padding: 0 34px; }
+.ipw-hero, .ipw-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.ipw-hero { justify-content: space-between; padding: 28px 0 22px; border-bottom: 1px solid #e5e8eb; }
+.ipw-hero h1 { font-size: 24px; font-weight: 650; line-height: 1.35; }
+.ipw-hero p { margin-top: 6px; color: #69737e; line-height: 1.6; }
+.ipw-hero-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 0; color: #52616b; font-size: 13px; }
+.ipw-hero-btn:hover { color: #007e82; }
+.ipw-section { margin-top: 24px; }
+.ipw-section-head, .ipw-discover-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 14px; }
+.ipw-section-head h2, .ipw-discover-head h2 { font-size: 17px; font-weight: 600; }
+.ipw-section-head span, .ipw-discover-head span { color: #6b7783; font-size: 12px; }
+.ipw-mine-row, .ipw-world-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 252px), 1fr)); gap: 12px; }
+.ipw-mine-card { display: flex; gap: 12px; min-width: 0; padding: 12px; border: 1px solid #F0F1F3; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(31, 35, 41, .04); text-align: left; transition: transform .18s, box-shadow .18s, border-color .18s; }
+.ipw-mine-card:hover { transform: translateY(-2px); border-color: #a2e0e8; box-shadow: 0 6px 18px rgba(31, 35, 41, .08); }
+.ipw-cover { flex: 0 0 60px; width: 60px; height: 80px; border-radius: 6px; object-fit: cover; background: #EEF4F5; }
+.ipw-mine-info { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.ipw-mine-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+.ipw-mine-info em { color: #86909C; font-size: 11px; font-style: normal; }
+.ipw-mine-info small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: #4E5969; font-size: 12px; line-height: 1.5; }
+
+.ipw-discover { margin-top: 34px; }
+.ipw-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0 16px; border-bottom: 1px solid #F0F1F3; }
+.ipw-cats { display: flex; flex: 1; min-width: 0; gap: 16px; overflow-x: auto; scrollbar-width: none; }
+.ipw-cats::-webkit-scrollbar { display: none; }
+.ipw-cat { position: relative; flex: 0 0 auto; padding: 0 0 10px; color: #4E5969; font-size: 12px; white-space: nowrap; }
+.ipw-cat:hover { color: #007e82; }
+.ipw-cat.is-active { color: #007e82; font-weight: 600; }
+.ipw-cat.is-active::after { position: absolute; content: ''; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #36CBCB; }
+.ipw-tools { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; padding-bottom: 8px; }
+.ipw-search { display: flex; align-items: center; gap: 6px; width: 178px; height: 30px; padding: 0 10px; border: 1px solid #E5E6EB; border-radius: 15px; background: #fff; color: #86909C; }
+.ipw-search:focus-within { border-color: #36CBCB; }
+.ipw-search input { flex: 1; min-width: 0; border: 0; outline: 0; color: #1D2129; background: transparent; font: inherit; font-size: 12px; }
+.ipw-search input::placeholder { color: #A9B0B8; }
+.ipw-search button { color: #86909C; font-size: 15px; line-height: 1; }
+.ipw-view { display: flex; gap: 2px; padding: 2px; border: 1px solid #E5E6EB; border-radius: 7px; background: #fff; }
+.ipw-view button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; color: #86909C; }
+.ipw-view button.is-active { color: #007e82; background: #ebf8f7; }
+
+.ipw-world-grid.is-list { grid-template-columns: minmax(0, 1fr); }
+.ipw-world-card { display: flex; gap: 12px; min-width: 0; padding: 12px; border: 1px solid #F0F1F3; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(31, 35, 41, .04); cursor: pointer; transition: transform .18s, box-shadow .18s, border-color .18s; }
+.ipw-world-card:hover, .ipw-world-card:focus-visible { transform: translateY(-2px); border-color: #a2e0e8; box-shadow: 0 6px 18px rgba(31, 35, 41, .08); outline: none; }
+.ipw-world-info { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.ipw-world-title { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.ipw-world-title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+.ipw-world-title span { flex: 0 0 auto; color: #86909C; font-size: 11px; }
+.ipw-world-info p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 5px; color: #4E5969; font-size: 12px; line-height: 1.55; }
+.ipw-world-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 9px; }
+.ipw-world-tag { padding: 2px 6px; border-radius: 4px; color: #007e82; background: #ebf8f7; font-size: 11px; }
+.ipw-join { height: 24px; padding: 0 10px; border: 1px solid #abdad8; border-radius: 12px; color: #007e82; background: #fff; font-size: 11px; white-space: nowrap; }
+.ipw-join:hover { background: #ebf8f7; }
+.ipw-join.is-joined { border-color: #E5E6EB; color: #86909C; background: #fff; }
+.ipw-empty { padding: 46px 0; color: #86909C; font-size: 12px; text-align: center; }
+
+/* 弹层打开时，遮罩连同顶栏和侧栏一起覆盖。 */
+.content-wrapper:has(.ipw-mask, .ipd-mask) { z-index: 1300; }
+.app:has(.ipw-mask, .ipd-mask) :is(.float-toolbar, .global-agent-fab) { display: none; }
+.ipw-mask { position: fixed; z-index: 1200; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(29, 33, 41, .42); }
+.ipw-modal { position: relative; width: min(560px, 100%); max-height: 88vh; overflow: auto; padding: 22px; border-radius: 12px; background: #fff; box-shadow: 0 18px 48px rgba(31, 35, 41, .18); }
+.ipw-modal-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; color: #86909C; }
+.ipw-modal-close:hover { color: #1D2129; background: #F2F4F6; }
+.ipw-modal-eyebrow { color: #007e82; font-size: 11px; font-weight: 600; }
+.ipw-modal h3 { margin-top: 4px; font-size: 18px; font-weight: 600; }
+.ipw-modal-note { margin-top: 6px; color: #86909C; font-size: 12px; line-height: 1.7; }
+.ipw-benefits { display: grid; gap: 10px; margin: 18px 0; }
+.ipw-benefit { display: flex; gap: 12px; padding: 12px; border: 1px solid #F0F1F3; border-radius: 8px; background: #FCFEFE; }
+.ipw-benefit-icon { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border: 1px solid #a2e0e8; border-radius: 8px; color: #007e82; background: #ebf8f7; }
+.ipw-benefit strong { font-size: 13px; font-weight: 600; }
+.ipw-benefit p { margin-top: 3px; color: #4E5969; font-size: 12px; line-height: 1.65; }
+.ipw-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 16px; border-radius: 6px; color: #fff; background: #00888b; font-size: 13px; font-weight: 600; }
+.ipw-primary:hover { filter: brightness(.95); }
+.ipw-ghost { height: 34px; padding: 0 16px; border: 1px solid #E5E6EB; border-radius: 6px; color: #4E5969; font-size: 12px; }
+.ipw-ghost:hover { border-color: #36CBCB; color: #007e82; }
+
+.ipw-form { display: grid; gap: 12px; margin-top: 18px; }
+.ipw-form label, .ipw-cover-field > span { display: block; min-width: 0; color: #4E5969; font-size: 12px; font-weight: 600; }
+.ipw-cover-field > span { margin-bottom: 6px; }
+.ipw-form .required { color: #FF4D4F; font-size: 12px; vertical-align: super; margin-left: 1px; }
+.ipw-form input, .ipw-form select, .ipw-form textarea { display: block; margin-top: 6px; width: 100%; padding: 8px 10px; border: 1px solid #E5E6EB; border-radius: 6px; color: #1D2129; background: #fff; font: inherit; font-size: 12px; font-weight: 400; resize: vertical; }
+.ipw-form input:focus, .ipw-form select:focus, .ipw-form textarea:focus { outline: none; border-color: #36CBCB; }
+.ipw-form input::placeholder, .ipw-form textarea::placeholder { color: #A9B0B8; }
+.ipw-cover-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.ipw-cover-choices button { width: 44px; height: 60px; overflow: hidden; border: 1px solid #E5E6EB; border-radius: 6px; }
+.ipw-cover-choices button.is-active { border: 2px solid #36CBCB; box-shadow: 0 2px 8px rgba(12, 140, 158, .16); }
+.ipw-cover-choices img { width: 100%; height: 100%; object-fit: cover; }
+.ipw-form-error { color: #FF4D4F; font-size: 12px; }
+.ipw-form-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+.ipw-toast { position: fixed; z-index: 1300; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 9px 16px; border-radius: 8px; color: #fff; background: rgba(29, 53, 56, .92); font-size: 12px; box-shadow: 0 8px 24px rgba(31, 35, 41, .2); }
+
+@media (max-width: 1260px) {
+  .ipw-toolbar { flex-direction: column-reverse; align-items: stretch; gap: 6px; }
+  .ipw-cats { flex: 0 0 auto; gap: 16px; }
+  .ipw-search { flex: 1; min-width: 0; width: auto; }
+}
+@media (max-width: 700px) {
+  .ipw-shell { padding: 0 14px; }
+  .ipw-hero { padding: 18px 0; }
+  .ipw-hero h1 { font-size: 21px; }
+  .ipw-hero-actions { gap: 8px; }
+  .ipw-hero-actions .ipw-primary { padding-inline: 9px; }
+  .ipw-hero-btn { font-size: 12px; }
+  .ipw-world-title { flex-wrap: wrap; gap: 3px; }
+  .ipw-world-foot { flex-wrap: wrap; }
+  .ipw-world-card, .ipw-mine-card { gap: 9px; padding: 10px; }
+  .ipw-discover { margin-top: 24px; }
+}

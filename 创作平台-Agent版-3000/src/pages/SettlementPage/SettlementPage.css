@@ -1,0 +1,716 @@
+.settlement-page {
+  padding-top: 14px;
+}
+
+.settlement-page .revenue-card {
+  margin-bottom: 16px;
+}
+
+.settlement-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.settlement-title-row h2,
+.settlement-detail-card > h2,
+.settlement-record-card > h2 {
+  margin: 0;
+  color: #222;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.settlement-detail-card > h2,
+.settlement-record-card > h2 {
+  margin-bottom: 14px;
+}
+
+.settlement-account-note {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  color: #999;
+  font-size: 12px;
+}
+
+.settlement-account-note button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #13a8a8;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.settlement-rule-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: #999;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.settlement-rule-link:hover,
+.settlement-account-note button:hover {
+  color: #36cbcb;
+}
+
+/* ===== 结算概览 ===== */
+.settlement-summary {
+  min-height: 86px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr auto;
+  align-items: center;
+  gap: 0;
+  padding: 0 24px;
+  background: #fafafa;
+  border-radius: 3px;
+}
+
+.settlement-metric {
+  text-align: center;
+}
+
+.settlement-metric span {
+  display: inline-flex;
+  align-items: center;
+  color: #999;
+  font-size: 12px;
+}
+
+.settlement-metric strong {
+  display: block;
+  margin-top: 7px;
+  color: #111;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.settlement-withdrawable em {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 9px;
+  color: #ff4d4f;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.settlement-divider {
+  width: 1px;
+  height: 28px;
+  background: #e8e8e8;
+}
+
+.settlement-withdraw-btn {
+  justify-self: end;
+  width: 76px;
+  height: 30px;
+  border: none;
+  border-radius: 16px;
+  background: #03c8c8;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+
+.settlement-withdraw-btn:hover {
+  opacity: .88;
+}
+
+/* ===== 筛选区 ===== */
+.settlement-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.settlement-filter,
+.settlement-date-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settlement-filter > span,
+.settlement-date-filter > span {
+  color: #333;
+  font-size: 13px;
+}
+
+.settlement-filter select,
+.settlement-month-picker,
+.settlement-date-filter button {
+  height: 30px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.settlement-filter select {
+  min-width: 150px;
+  outline: none;
+}
+
+.settlement-month-picker,
+.settlement-date-filter .date-range {
+  min-width: 180px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.settlement-date-filter button {
+  border: none;
+  background: #f5f5f5;
+  color: #999;
+  cursor: pointer;
+}
+
+.settlement-date-filter button.active {
+  background: #e8ffff;
+  color: #36CBCB;
+}
+
+.settlement-date-filter .date-range {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  color: #333;
+}
+
+/* ===== 表格 ===== */
+.settlement-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #eee;
+  table-layout: fixed;
+}
+
+.settlement-table th {
+  height: 42px;
+  padding: 0 12px;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.settlement-table td {
+  height: 44px;
+  padding: 0 12px;
+  border-top: 1px solid #eee;
+  color: #333;
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.settlement-table tbody tr:hover {
+  background: #faffff;
+}
+
+.settlement-period-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: #e8ffff;
+  color: #13a8a8;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.settlement-detail-link {
+  border: 0;
+  background: transparent;
+  color: #13bcbc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.settlement-detail-link:hover {
+  text-decoration: underline;
+}
+
+.settlement-order {
+  color: #999 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px !important;
+}
+
+.settlement-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  font-size: 11px;
+}
+
+.settlement-status-success {
+  color: #389e0d;
+  background: #f6ffed;
+}
+
+.settlement-status-pending {
+  color: #d48806;
+  background: #fffbe6;
+}
+
+.settlement-status-danger {
+  color: #cf1322;
+  background: #fff1f0;
+}
+
+/* ===== 翻页 ===== */
+.settlement-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.settlement-pagination button {
+  min-width: 28px;
+  height: 27px;
+  padding: 0 8px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fff;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.settlement-pagination button.active {
+  border-color: #36CBCB;
+  color: #36CBCB;
+}
+
+.settlement-pagination button:disabled {
+  color: #c7c7c7;
+  background: #fafafa;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+  .settlement-table {
+    min-width: 920px;
+  }
+
+  .settlement-detail-card,
+  .settlement-record-card {
+    overflow-x: auto;
+  }
+}
+
+/* ===== 提现账单明细弹窗 ===== */
+.bill-detail-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 760;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(17, 24, 39, 0.38);
+  animation: bill-mask-in .16s ease-out;
+}
+
+.bill-detail-modal {
+  position: relative;
+  width: min(950px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 28px 26px 24px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(17, 24, 39, 0.22);
+  animation: bill-modal-in .2s ease-out;
+}
+
+.bill-detail-modal h2 {
+  margin: 0 0 16px;
+  color: #222;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.bill-detail-close {
+  position: absolute;
+  right: 22px;
+  top: 19px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: #999;
+  font-size: 25px;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+.bill-detail-close:hover {
+  color: #333;
+}
+
+.bill-detail-summary {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.bill-summary-item {
+  min-width: 0;
+  min-height: 74px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: #f6f7f8;
+}
+
+.bill-summary-item span {
+  display: block;
+  color: #87909d;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.bill-summary-item strong {
+  display: block;
+  margin-top: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #252932;
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bill-detail-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.bill-detail-title-row h3 {
+  margin: 0;
+  color: #252932;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bill-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #10c7c7;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bill-export-btn:hover {
+  opacity: .88;
+}
+
+/* ===== 提现记录明细弹窗 ===== */
+.withdraw-detail-modal {
+  width: min(800px, calc(100vw - 48px));
+}
+
+.withdraw-detail-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.withdraw-detail-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.withdraw-period-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #666;
+  font-size: 12px;
+}
+
+.withdraw-period-filter select {
+  width: 148px;
+  height: 32px;
+  padding: 0 28px 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font-size: 12px;
+  outline: none;
+}
+
+.withdraw-period-filter select:focus {
+  border-color: #36cbcb;
+  box-shadow: 0 0 0 2px rgba(54, 203, 203, .12);
+}
+
+.withdraw-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border: 1px solid #20c7c7;
+  border-radius: 4px;
+  background: #fff;
+  color: #12abab;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.withdraw-export-btn:hover {
+  background: #efffff;
+}
+
+.withdraw-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #e8e8e8;
+  table-layout: fixed;
+}
+
+.withdraw-detail-table th {
+  height: 44px;
+  padding: 0 18px;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.withdraw-detail-table th:last-child,
+.withdraw-detail-table td:last-child {
+  width: 28%;
+  text-align: right;
+}
+
+.withdraw-detail-table td {
+  height: 66px;
+  padding: 10px 18px;
+  border-top: 1px solid #eee;
+  color: #252932;
+  font-size: 13px;
+}
+
+.withdraw-detail-table td strong,
+.withdraw-detail-table td span {
+  display: block;
+}
+
+.withdraw-detail-table td strong {
+  overflow: hidden;
+  color: #333;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.withdraw-detail-table td span {
+  margin-top: 5px;
+  color: #9aa0a8;
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .withdraw-detail-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .withdraw-detail-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.bill-detail-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bill-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #e8e8e8;
+  table-layout: fixed;
+}
+
+.bill-detail-table th {
+  height: 50px;
+  padding: 0 32px;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.bill-detail-table td {
+  height: 58px;
+  padding: 0 32px;
+  border-top: 1px solid #eee;
+  color: #333;
+  font-size: 13px;
+}
+
+.bill-detail-table th:first-child,
+.bill-detail-table td:first-child {
+  width: 48%;
+}
+
+.bill-detail-table th:nth-child(2),
+.bill-detail-table td:nth-child(2),
+.bill-detail-table th:nth-child(3),
+.bill-detail-table td:nth-child(3) {
+  text-align: center;
+}
+
+.bill-detail-urge-table {
+  min-width: 620px;
+}
+
+.bill-detail-urge-table th,
+.bill-detail-urge-table td {
+  width: 20%;
+  padding-right: 14px;
+  padding-left: 14px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.bill-detail-urge-table th:first-child,
+.bill-detail-urge-table td:first-child {
+  width: 42%;
+  text-align: left;
+}
+
+.bill-detail-urge-table th:last-child,
+.bill-detail-urge-table td:last-child {
+  width: 18%;
+}
+
+.bill-incentive-tier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid #a5eeee;
+  border-radius: 12px;
+  background: #efffff;
+  color: #0f9f9f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bill-detail-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.bill-detail-status.unavailable {
+  color: #ff4d4f;
+  background: #fff1f0;
+  border: 1px solid #ffccc7;
+}
+
+.bill-detail-status.pending {
+  color: #d48806;
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+}
+
+.bill-detail-pagination {
+  margin-top: 20px;
+}
+
+@keyframes bill-mask-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bill-modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 1050px) {
+  .bill-detail-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ===== 活动收益账单 ===== */
+.settlement-activity-bill-table th:first-child,
+.settlement-activity-bill-table td:first-child {
+  width: 170px;
+}
+
+.bill-detail-title-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+
+
+/* 全部收益包含“专辑数量 + 收益项目”，较多列时保持可读宽度 */
+.settlement-all-bill-table {
+  min-width: 1120px;
+}
+
+.settlement-all-bill-table th:nth-child(4),
+.settlement-all-bill-table td:nth-child(4),
+.settlement-activity-bill-table th:nth-child(3),
+.settlement-activity-bill-table td:nth-child(3) {
+  min-width: 110px;
+}

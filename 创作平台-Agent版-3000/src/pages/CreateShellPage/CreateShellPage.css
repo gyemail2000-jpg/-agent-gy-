@@ -1,0 +1,1451 @@
+.shell-page {
+  min-height: calc(100vh - 48px);
+  padding: 16px 24px 72px;
+  background: #f5f6f7;
+}
+
+.shell-breadcrumb {
+  max-width: 1180px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 13px;
+}
+
+.shell-breadcrumb button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #666;
+  cursor: pointer;
+}
+
+.shell-breadcrumb strong {
+  color: #333;
+  font-weight: 500;
+}
+
+.shell-steps {
+  margin: 0 auto;
+  padding: 6px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.shell-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.shell-step span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d9dde1;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.shell-step.active {
+  color: #333;
+  font-weight: 500;
+}
+
+.shell-step.active span {
+  background: #36cbcb;
+  color: #fff;
+}
+
+.shell-step-line {
+  width: 56px;
+  height: 1px;
+  background: #d9dde1;
+}
+
+.shell-layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 274px;
+  gap: 16px;
+  align-items: start;
+}
+
+.shell-main,
+.shell-preview-card,
+.shell-success-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(31, 35, 41, 0.04);
+}
+
+.shell-main {
+  padding: 8px 30px 0;
+}
+
+.shell-block {
+  padding: 20px 0 2px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.shell-block-last {
+  border-bottom: 0;
+}
+
+/* ===== 步骤条：已完成 / 可点击 ===== */
+.shell-step.done {
+  color: #36cbcb;
+}
+
+.shell-step.done span {
+  background: #36cbcb;
+  color: #fff;
+}
+
+.shell-step.clickable {
+  cursor: pointer;
+}
+
+.shell-step.clickable:hover {
+  color: #36cbcb;
+}
+
+.shell-block-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.shell-block-title i {
+  width: 3px;
+  height: 15px;
+  border-radius: 2px;
+  background: #36cbcb;
+}
+
+.shell-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.shell-row-label {
+  padding-top: 10px;
+  color: #333;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.shell-row-label em {
+  color: #ff4d4f;
+  font-style: normal;
+  margin-left: 2px;
+}
+
+.shell-count-input,
+.shell-suffix-input {
+  position: relative;
+}
+
+.shell-count-input input,
+.shell-count-input textarea,
+.shell-suffix-input input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  color: #333;
+  font: inherit;
+  font-size: 13px;
+  padding: 0 46px 0 12px;
+}
+
+.shell-count-input input,
+.shell-suffix-input input {
+  height: 36px;
+}
+
+.shell-count-input textarea {
+  height: 84px;
+  padding-top: 10px;
+  resize: none;
+}
+
+.shell-count-input input:focus,
+.shell-count-input textarea:focus,
+.shell-suffix-input input:focus {
+  outline: none;
+  border-color: #36cbcb;
+}
+
+.shell-count-input > span,
+.shell-suffix-input > span {
+  position: absolute;
+  right: 12px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.shell-count-input > span,
+.shell-suffix-input > span {
+  top: 12px;
+}
+
+.shell-count-textarea > span {
+  top: auto;
+  bottom: 10px;
+}
+
+.shell-cover-content {
+  display: grid;
+  grid-template-columns: 178px 132px;
+  gap: 12px;
+}
+
+.shell-cover-content p {
+  grid-column: 1 / -1;
+  margin: -4px 0 0;
+  color: #999;
+  font-size: 11px;
+}
+
+.shell-cover {
+  height: 98px;
+  border: 1px dashed #b5e8e8;
+  border-radius: 5px;
+  background: #f5ffff;
+  color: #36cbcb;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.shell-cover-portrait {
+  border-color: #d9d9d9;
+  background: #fafafa;
+  color: #888;
+}
+
+.shell-cover.selected,
+.shell-cover-portrait.selected {
+  border-style: solid;
+  border-color: #36cbcb;
+  background: #e6fffb;
+  color: #13a8a8;
+}
+
+.shell-cover b,
+.shell-cover strong,
+.shell-cover small {
+  display: block;
+}
+
+.shell-cover b {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.shell-cover strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.shell-cover small {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.shell-radio-group {
+  display: flex;
+  gap: 26px;
+  min-height: 36px;
+  align-items: center;
+}
+
+.shell-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.shell-radio i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.shell-radio.selected {
+  color: #333;
+}
+
+.shell-radio.selected i {
+  border: 4px solid #36cbcb;
+}
+
+.shell-row-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 7px 0 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.shell-row-hint i {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border: 1px solid #fa8c16;
+  border-radius: 50%;
+  color: #fa8c16;
+  font-size: 10px;
+  font-style: normal;
+  line-height: 12px;
+  text-align: center;
+}
+
+.shell-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shell-option-card {
+  min-height: 68px;
+  padding: 10px 8px;
+  border: 1px solid #e5e5e5;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  transition: all .15s;
+}
+
+.shell-option-card:hover,
+.shell-option-card.selected {
+  border-color: #36cbcb;
+  background: #f3ffff;
+}
+
+.shell-option-card strong,
+.shell-option-card span {
+  display: block;
+}
+
+.shell-option-card strong {
+  color: #333;
+  font-size: 13px;
+}
+
+.shell-option-card.selected strong {
+  color: #13a8a8;
+}
+
+.shell-option-card span {
+  margin-top: 7px;
+  color: #999;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.shell-footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.shell-btn {
+  height: 34px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.shell-btn-primary {
+  background: #36cbcb;
+  color: #fff;
+}
+
+.shell-btn-primary:disabled {
+  background: #bcecec;
+  cursor: not-allowed;
+}
+
+.shell-btn-secondary {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.shell-btn-secondary:disabled {
+  background: #eceff2;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.shell-placeholder-card {
+  margin: 12px auto 0;
+  padding: 56px 28px;
+  background: #fff;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(31, 35, 41, 0.04);
+}
+
+.shell-placeholder-card h2 {
+  margin: 0 0 8px;
+  color: #333;
+  font-size: 18px;
+}
+
+.shell-placeholder-card p {
+  margin: 0;
+  color: #999;
+  font-size: 13px;
+}
+
+.shell-shell-only {
+  max-width: 1180px;
+  margin-top: 24px;
+}
+
+.shell-preview-card {
+  padding: 16px;
+}
+
+.shell-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.shell-preview-header span {
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shell-preview-header b {
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #e6fffb;
+  color: #13a8a8;
+  font-size: 11px;
+}
+
+.shell-preview-phone {
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.shell-preview-cover {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e6fffb, #f5f5f5);
+  color: #aaa;
+  font-size: 12px;
+}
+
+.shell-preview-info {
+  padding: 12px;
+}
+
+.shell-preview-info h2 {
+  margin: 0 0 5px;
+  color: #333;
+  font-size: 15px;
+}
+
+.shell-preview-info p {
+  margin: 0 0 10px;
+  color: #999;
+  font-size: 12px;
+}
+
+.shell-preview-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shell-preview-meta span {
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: #f5f5f5;
+  color: #888;
+  font-size: 11px;
+}
+
+.shell-preview-summary {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.shell-preview-summary div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.shell-preview-summary span {
+  color: #999;
+}
+
+.shell-preview-summary strong {
+  color: #333;
+  font-weight: 500;
+}
+
+.shell-preview-tip {
+  color: #aaa;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.shell-success-card {
+  max-width: 620px;
+  margin: 72px auto;
+  padding: 46px;
+  text-align: center;
+}
+
+.shell-success-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #36cbcb;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.shell-success-card h1 {
+  margin: 0 0 8px;
+  color: #333;
+  font-size: 20px;
+}
+
+.shell-success-card p {
+  margin: 0 0 24px;
+  color: #999;
+  font-size: 13px;
+}
+
+.shell-success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .shell-layout { grid-template-columns: 1fr; }
+  .shell-preview-card { display: none; }
+}
+
+/* ===== 4 步骤模式：日期多选 / 下拉 / 上传 / 列表 ===== */
+.shell-day-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shell-day-chip {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid #E5E5E5;
+  border-radius: 15px;
+  background: #FFFFFF;
+  color: #666666;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+
+.shell-day-chip:hover {
+  border-color: #36CBCB;
+  color: #12ABAB;
+}
+
+.shell-day-chip.active {
+  border-color: #36CBCB;
+  background: #EAF9F9;
+  color: #12ABAB;
+}
+
+.shell-select-wrap {
+  position: relative;
+}
+
+.shell-select-wrap select {
+  width: 100%;
+  height: 36px;
+  padding: 0 30px 0 12px;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  background: #FFFFFF url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%23999' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 12px center;
+  color: #333;
+  font-size: 13px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.shell-select-wrap select:focus {
+  outline: none;
+  border-color: #36CBCB;
+  box-shadow: 0 0 0 2px rgba(54, 203, 203, 0.12);
+}
+
+.shell-upload-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 18px;
+  border: 1px dashed #A9DCDC;
+  border-radius: 4px;
+  background: #F7FFFF;
+  color: #12ABAB;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.shell-upload-trigger:hover {
+  border-color: #36CBCB;
+  background: #EFFFFF;
+}
+
+.shell-upload-large {
+  width: 100%;
+  height: 110px;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  background: #F7FFFF;
+}
+
+/* ===== 步骤 1：基础信息 / 内容信息 / 角色信息 ===== */
+.shell-cover-row {
+  flex-wrap: wrap;
+}
+
+.shell-cover-banner {
+  width: 320px;
+  height: 110px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shell-cover-banner b {
+  font-size: 24px;
+}
+
+.shell-cover-banner strong {
+  font-size: 12px;
+}
+
+.shell-text-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #333;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.shell-text-input:focus {
+  outline: none;
+  border-color: #36CBCB;
+  box-shadow: 0 0 0 2px rgba(54, 203, 203, 0.12);
+}
+
+.shell-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #333333;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.shell-checkbox-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  accent-color: #36CBCB;
+}
+
+.shell-role-box {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: 1px solid #EFEFEF;
+  border-radius: 6px;
+  background: #FBFBFB;
+}
+
+.shell-role-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.shell-role-clear {
+  border: 0;
+  background: transparent;
+  color: #12ABAB;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.shell-role-clear:hover {
+  color: #0A9EA3;
+  text-decoration: underline;
+}
+
+.shell-role-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shell-cover-role {
+  width: 160px;
+  height: 160px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shell-cover-role b {
+  font-size: 24px;
+}
+
+.shell-cover-role strong {
+  font-size: 12px;
+}
+
+.shell-cover-role small {
+  font-size: 11px;
+}
+
+.shell-role-photo p {
+  margin: 0;
+  color: #A0A0A0;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+/* 区块内子标题（如内容信息下的角色信息） */
+.shell-sub-block-title {
+  margin: 20px 0 12px;
+  padding-left: 10px;
+  border-left: 3px solid #36CBCB;
+  color: #333333;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.shell-add-role {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px dashed #A9DCDC;
+  border-radius: 4px;
+  background: #F7FFFF;
+  color: #12ABAB;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.shell-add-role:hover {
+  border-color: #36CBCB;
+  background: #EFFFFF;
+}
+
+/* ===== 是否排播开关 ===== */
+.shell-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 5px;
+  border: 1px solid #BFBFBF;
+  border-radius: 50%;
+  color: #999999;
+  font-size: 10px;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: help;
+}
+
+.shell-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: #D9D9D9;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.shell-switch.on {
+  background: #36CBCB;
+}
+
+.shell-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+  transition: transform .2s;
+}
+
+.shell-switch.on .shell-switch-knob {
+  transform: translateX(18px);
+}
+
+/* ===== 排播设置框 ===== */
+.shell-schedule-box {
+  margin: 0 0 20px 186px;
+  padding: 16px;
+  border-radius: 6px;
+  background: #F6F8FA;
+}
+
+.shell-schedule-row {
+  display: flex;
+  align-items: center;
+}
+
+.shell-schedule-row + .shell-schedule-row {
+  margin-top: 12px;
+}
+
+.shell-schedule-label {
+  width: 80px;
+  flex: 0 0 80px;
+  color: #333333;
+  font-size: 13px;
+}
+
+.shell-schedule-label em {
+  margin-right: 4px;
+  color: #FF4D4F;
+  font-style: normal;
+}
+
+.shell-multi-select-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 360px;
+}
+
+.shell-multi-select {
+  position: relative;
+}
+
+.shell-multi-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #333333;
+  font-size: 13px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.shell-multi-select-trigger .placeholder {
+  color: #BFBFBF;
+}
+
+.shell-multi-select-trigger svg {
+  flex: 0 0 auto;
+  color: #999999;
+}
+
+.shell-multi-select-panel {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  padding: 6px;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+
+.shell-multi-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: #333333;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.shell-multi-option:hover {
+  background: #F5FBFB;
+}
+
+.shell-multi-option input {
+  accent-color: #36CBCB;
+}
+
+.shell-clear-link {
+  flex: 0 0 auto;
+  margin-left: 12px;
+  border: 0;
+  background: transparent;
+  color: #BFBFBF;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.shell-clear-link:hover {
+  color: #12ABAB;
+}
+
+.shell-time-input-wrap {
+  position: relative;
+  width: 220px;
+}
+
+.shell-time-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 30px 0 12px;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #333333;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.shell-time-input:focus {
+  outline: none;
+  border-color: #36CBCB;
+  box-shadow: 0 0 0 2px rgba(54, 203, 203, .12);
+}
+
+.shell-time-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #BFBFBF;
+  pointer-events: none;
+}
+
+/* ===== 多图文封面图 ===== */
+.shell-multi-upload-item {
+  margin-bottom: 16px;
+}
+
+.shell-multi-upload-item:last-child {
+  margin-bottom: 0;
+}
+
+.shell-multi-upload-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.shell-multi-upload-title {
+  color: #333333;
+  font-size: 13px;
+}
+
+.shell-multi-upload-title em {
+  margin-left: 2px;
+  color: #FF4D4F;
+  font-style: normal;
+}
+
+.shell-multi-upload-count {
+  color: #A0A0A0;
+  font-size: 12px;
+}
+
+.shell-multi-upload-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.shell-multi-thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 88px;
+  height: 124px;
+  padding: 0;
+  border: 1px dashed #A9DCDC;
+  border-radius: 6px;
+  background: #F7FFFF;
+  color: #12ABAB;
+  font-size: 12px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.shell-multi-thumb:hover {
+  border-color: #36CBCB;
+  background: #EFFFFF;
+}
+
+.shell-multi-thumb b {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.shell-multi-thumb strong {
+  color: #333333;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.shell-multi-thumb.selected {
+  border-style: solid;
+  border-color: #36CBCB;
+  background: #EFFFFF;
+}
+
+.shell-multi-thumb.selected b {
+  color: #36CBCB;
+}
+
+.shell-multi-thumb-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #FF5A5F;
+  color: #FFFFFF;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shell-multi-thumb-remove:hover {
+  background: #E5474C;
+}
+
+.shell-multi-size {
+  color: #A0A0A0;
+  font-size: 11px;
+}
+
+.shell-multi-hint {
+  margin: 8px 0 0;
+  color: #A0A0A0;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+
+/* 步骤 2：上传按钮选中态 */
+.shell-upload-trigger.selected {
+  border-style: solid;
+  background: #EFFFFF;
+  color: #0A9EA3;
+}
+
+.shell-video-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shell-video-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #F8F8F8;
+  color: #333;
+  font-size: 13px;
+}
+
+.shell-video-list li button {
+  border: 0;
+  background: transparent;
+  color: #FF5A5F;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.shell-video-list li button:hover {
+  text-decoration: underline;
+}
+
+.shell-empty-tip {
+  margin-top: 14px;
+  padding: 22px 18px;
+  text-align: center;
+  border: 1px dashed #E5E5E5;
+  border-radius: 4px;
+  color: #999;
+  font-size: 12px;
+  background: #FAFAFA;
+}
+
+/* ===== 对齐专辑发布页（UploadPage）布局 ===== */
+/* 主卡片 + 右侧预览卡片两栏（不影响 UploadPage 自身的 upload-agent-layout） */
+.shell-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.shell-layout .upload-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 表单区整体更舒展：加宽可用宽度、加大卡片内边距 */
+.shell-layout {
+  max-width: 1520px;
+}
+
+.shell-layout .upload-card-main {
+  padding: 32px 40px;
+  box-sizing: border-box;
+}
+
+.shell-layout .shell-preview-card {
+  flex: 0 0 300px;
+  width: 300px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1180px) {
+  .shell-layout {
+    flex-direction: column;
+  }
+
+  .shell-layout .shell-preview-card {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+}
+
+/* 底部按钮：次要操作 / 禁用态 */
+.footer-btn.btn-secondary-action {
+  background: #FFFFFF;
+  border: 1px solid #36CBCB;
+  color: #36CBCB;
+}
+
+.footer-btn.btn-secondary-action:hover:not(:disabled) {
+  background: #F5FBFB;
+}
+
+.footer-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* 已上传视频列表 */
+.uploaded-video-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uploaded-video-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #F0F0F0;
+  border-radius: 4px;
+  background: #FAFAFA;
+  font-size: 12px;
+}
+
+.uploaded-video-list li + li {
+  margin-top: 8px;
+}
+
+.uploaded-video-list li button {
+  margin-left: auto;
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #FF5A5F;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.uploaded-video-list li button:hover {
+  text-decoration: underline;
+}
+
+/* 排播设置框内的清空链接（配合 UploadPage 的 schedule-box） */
+.schedule-row .shell-clear-link {
+  margin-left: 0;
+}
+
+.schedule-row .shell-multi-select-wrap {
+  flex: 1 1 auto;
+  max-width: 320px;
+}
+
+/* 是否排播开关所在行：与表单项对齐 */
+.form-item .shell-switch {
+  margin-top: 6px;
+}
+
+/* ===== 授权权利（多选 checkbox 组）===== */
+.auth-right-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+}
+
+.auth-right-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #333333;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.auth-right-item input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #36CBCB;
+}
+
+.auth-right-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #BFBFBF;
+  border-radius: 50%;
+  color: #999999;
+  font-size: 10px;
+  font-style: normal;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-right-info:hover {
+  border-color: #36CBCB;
+  color: #36CBCB;
+}
+
+/* ===== 封面图第二行：榜单封面图 + 横版卡片图 ===== */
+.shell-cover-row-2 {
+  display: flex;
+  gap: 16px;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.shell-cover-row-2 .shell-cover-banner-box {
+  flex: 1 1 auto;
+  width: auto;
+  height: 160px;
+}
+
+.shell-cover-row-2 .shell-cover-card-box {
+  flex: 0 0 180px;
+  width: 180px;
+  height: 160px;
+}
+
+/* ===== AI 创作声明（内容是否由 AIGC 生成 = 是时展开）===== */
+.aigc-declaration {
+  padding: 16px;
+  background: #FAFAFA;
+}
+
+.aigc-declaration-tip {
+  margin-top: 10px;
+  color: #8C8C8C;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.aigc-declaration-tip .tip-link {
+  margin-left: 10px;
+}
+
+/* ===== 关联话题 ===== */
+.topic-picker__selected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #E8E8E8;
+  border-radius: 4px;
+}
+
+.topic-picker__count {
+  color: #A0A0A0;
+  font-size: 12px;
+}
+
+.topic-picker__options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.topic-chip {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: #F5F5F5;
+  color: #333333;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.topic-chip:hover {
+  border-color: #A9DCDC;
+}
+
+.topic-chip.is-selected {
+  border-color: #36CBCB;
+  background: #F2FEFE;
+  color: #12ABAB;
+}
+
+.topic-chip.is-disabled {
+  color: #C0C0C0;
+}
+
+.topic-picker__more {
+  margin-left: auto;
+  color: #12ABAB;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.topic-picker__more:hover {
+  text-decoration: underline;
+}
+
+/* ===== 内容类型单选项（AI仿真人剧 / 漫剧）===== */
+.content-type-group {
+  gap: 48px;
+}
+
+.content-type-group .form-radio-item {
+  gap: 8px;
+}
+
+.content-type-group .form-radio-item input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  border-color: #d9d9d9;
+}
+
+.content-type-group .form-radio-item input[type="radio"]:checked {
+  border-color: #36CBCB;
+}
+
+.content-type-group .form-radio-item input[type="radio"]:checked::after {
+  width: 10px;
+  height: 10px;
+  background-color: #36CBCB;
+}

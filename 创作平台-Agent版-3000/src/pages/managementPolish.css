@@ -1,0 +1,145 @@
+/* 各管理页共享页边距、标题层级与选中状态。根据内容区尺寸排版，兼容收起导航。 */
+.app:is(.page-content,.page-video,.page-revenueData,.page-settlement,.page-activity,.page-taskCenter) .content-wrapper {
+  --mg-gutter: clamp(12px, 1.5vw, 24px);
+  --mg-padding: clamp(14px, 1.6vw, 24px);
+  --mg-accent: #007e82;
+  --mg-line: #e9edef;
+}
+.app :is(.content-management-page,.video-management-page,.revenue-agent-layout,.task-page) {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 16px var(--mg-gutter, 20px) 72px;
+}
+.app .activity-page {
+  width: calc(100% - 2 * var(--mg-gutter));
+  max-width: calc(1440px - 2 * var(--mg-gutter));
+  margin: 16px auto 72px;
+}
+.app :is(.cm-shell,.vm-shell,.revenue-card,.task-card,.activity-page) {
+  container-type: inline-size;
+  padding: var(--mg-padding, 18px);
+  border: 1px solid var(--mg-line, #e9edef);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.app :is(.task-card,.revenue-card) h2 { color: #1e292e; font-size: 16px; }
+.app :is(.cm-kind-btn,.cm-tab,.cm-subtab,.vm-tab,.activity-zone-tab,.settlement-date-filter button,.revenue-date-filter button).active,
+.app :is(.settlement-detail-link,.tc-task-btn-ghost,.cm-ai-chip,.cm-ai-action:not(.primary),.cm-ai-stat strong) {
+  color: var(--mg-accent);
+}
+.app :is(.cm-create,.cm-ai-action.primary,.tc-task-btn-primary,.settlement-withdraw-btn,.urge-go-btn,.revenue-download-btn) {
+  border-color: #00898b;
+  background: #00898b;
+  box-shadow: none;
+  border-radius: 7px;
+}
+.app :is(.cm-create,.cm-ai-action.primary,.tc-task-btn-primary,.settlement-withdraw-btn,.urge-go-btn,.revenue-download-btn):hover { background: #007679; }
+
+/* 作品管理 */
+.cm-shell .cm-ai-studio { margin: 0 0 18px; background: #f7f9fa; border-color: var(--mg-line); padding: 12px; flex-wrap: wrap; }
+.cm-shell .cm-ai-studio::before { content: none; }
+.cm-shell .cm-ai-badge { font-size: 14px; color: var(--mg-accent); background: none; padding: 0; }
+.cm-shell .cm-ai-studio-controls { flex-wrap: wrap; }
+.cm-shell :is(.cm-ai-target,.cm-ai-action,.cm-ai-stat) { border-radius: 7px; min-height: 30px; font-size: 12px; }
+.cm-shell .cm-toolbar { transform: none; gap: 10px; flex-wrap: wrap; }
+.cm-shell .cm-search,.vm-shell .vm-search input {
+  height: 32px;
+  background: #fff;
+  border-radius: 7px;
+  border: 1px solid #dce3e6;
+}
+.cm-shell .cm-search:focus-within,.vm-shell .vm-search input:focus { border-color: var(--mg-accent); }
+.cm-shell .cm-create { height: 32px; width: 84px; font-size: 13px; }
+.cm-shell :is(.cm-kind-btn,.cm-tab,.cm-subtab,.cm-search input) { font-size: 13px; }
+.cm-shell :is(.cm-primary-tabs,.cm-review-tabs) { flex-wrap: wrap; padding-left: 0; }
+.cm-shell .cm-list { margin-top: 16px; border-top: 1px solid var(--mg-line); }
+.cm-shell .cm-row,.vm-shell .vm-row {
+  height: auto;
+  margin: 0;
+  padding: 16px 0;
+  gap: 16px;
+  border-bottom: 1px solid var(--mg-line);
+  border-radius: 0;
+}
+.cm-shell .cm-row { grid-template-columns: 144px minmax(0, 1fr) auto; }
+.cm-shell .cm-title-line, .vm-shell .vm-title-line { height: auto; flex-wrap: wrap; }
+.cm-shell .cm-album-title,.vm-shell .vm-title { font-size: 14px; font-weight: 600; max-width: 100%; }
+.cm-shell .cm-actions, .vm-shell .vm-actions { flex-wrap: wrap; align-self: center; margin-top: 0; }
+.cm-shell .cm-actions:focus-within,.vm-shell .vm-actions:focus-within { opacity: 1; }
+.cm-shell .cm-title-backfill { height: 22px; font-size: 12px; }
+.cm-shell .cm-title-backfill svg { width: 14px; }
+.cm-shell .cm-kind-switch,.cm-shell .cm-meta-line,.vm-shell .vm-stats,
+.vm-shell .vm-toolbar,.vm-shell .vm-tabs { flex-wrap: wrap; }
+.cm-shell .cm-review-message { white-space: normal; }
+.vm-shell .vm-search, .vm-shell .vm-search input { max-width: 100%; min-width: 0; }
+
+/* 收益与结算：只滚动表格，保留筛选条件和翻页位置。 */
+.mgmt-table-scroll { width: 100%; overflow-x: auto; }
+.mgmt-table-scroll:focus-visible { outline: 2px solid #00898b; outline-offset: 2px; }
+.mgmt-table-scroll :is(.settlement-table,.revenue-table) {
+  min-width: 100%;
+  width: 100%;
+  table-layout: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.mgmt-table-scroll :is(.settlement-table,.revenue-table) :is(th,td) { padding: 0 14px; font-size: 13px; }
+.mgmt-table-scroll :is(.settlement-table,.revenue-table) th { color: #536269; background: #f6f8f9; font-weight: 500; }
+.revenue-card .urge-header { padding: 0; }
+.revenue-card .urge-body { padding: 16px 0 0; }
+.revenue-card .urge-total { background: #f5f8f8; border-color: var(--mg-line); }
+.app :is(.settlement-title-row,.settlement-account-note,.settlement-date-filter,.revenue-date-filter,.urge-header,.urge-title-wrap,.revenue-card-title-row,.settlement-pagination,.revenue-pagination,.cm-pagination) { flex-wrap: wrap; }
+.app :is(.revenue-filter,.settlement-filter) { min-width: 0; max-width: 100%; }
+.app :is(.revenue-filter,.settlement-filter) > span { flex-shrink: 0; }
+.app :is(.revenue-filter,.settlement-filter) select { min-width: 0; max-width: 100%; flex: 1; }
+
+/* 活动和任务 */
+.task-card .tc-task-icon { background: #00898b; }
+.task-card .tc-task-title { white-space: normal; line-height: 1.6; }
+.task-card :is(.tc-points-row,.tc-points-actions,.task-card-header) { flex-wrap: wrap; gap: 10px; }
+.activity-page .activity-card-title { white-space: normal; }
+.activity-page .activity-card { min-width: 0; }
+@container (max-width: 870px) {
+  .cm-shell .cm-row { grid-template-columns: 144px minmax(0, 1fr); row-gap: 6px; }
+  .vm-shell .vm-row { display: grid; grid-template-columns: 140px minmax(0, 1fr); row-gap: 6px; }
+  .cm-shell .cm-actions,.vm-shell .vm-actions { opacity: 1; grid-column: 2; justify-self: start; margin: 0; }
+  .cm-shell .cm-actions:empty,.vm-shell .vm-actions:empty { display: none; }
+  .cm-shell .cm-ai-studio-stats { width: 100%; flex-wrap: wrap; }
+  .cm-shell .cm-ai-stat { flex: 1; }
+  .activity-page .activity-grid,.task-card :is(.tc-task-grid,.tc-reward-grid) { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 585px) {
+  .cm-shell .cm-row,.vm-shell .vm-row { grid-template-columns: 100px minmax(0,1fr); column-gap: 10px; }
+  .cm-shell :is(.cm-cover-button,.cm-cover),.vm-shell .vm-cover-wrap { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .cm-shell .cm-album-title,.vm-shell .vm-title { width: 100%; white-space: normal; text-align: left; }
+  .cm-shell .cm-actions,.vm-shell .vm-actions { grid-column: 1 / -1; gap: 4px; }
+  .cm-shell .cm-ai-target { max-width: 100%; }
+  .cm-shell .cm-ai-target select { min-width: 0; }
+  .cm-shell .cm-search { width: 100%; }
+  .vm-shell .vm-tab { padding: 0 8px; }
+  .revenue-card .urge-body { flex-direction: column; }
+  .revenue-card .urge-total { width: 100%; }
+  .revenue-card .urge-header { gap: 8px; }
+  .revenue-card .urge-record-item { gap: 6px; padding-inline: 0; }
+  .revenue-card .settlement-summary { grid-template-columns: 1fr; padding: 14px; gap: 12px; }
+  .revenue-card .settlement-divider { display: none; }
+  .revenue-card .settlement-withdraw-btn { justify-self: center; }
+  .activity-page .activity-zone-tabs { gap: 12px; }
+  .activity-page .activity-zone-tab { font-size: 13px; }
+}
+@container (max-width: 390px) {
+  .activity-page .activity-card { gap: 10px; padding: 10px; }
+  .activity-page .activity-card-cover { width: 82px; flex: 0 0 82px; height: 110px; }
+  .task-card :is(.tc-task-item,.tc-reward-item) { gap: 8px; padding: 10px; flex-wrap: wrap; }
+  .task-card :is(.tc-task-info,.tc-reward-info) { flex: 1 1 135px; }
+  .revenue-card .urge-record-item { display: grid; grid-template-columns: auto auto minmax(0,1fr) auto; row-gap: 1px; }
+  .revenue-card :is(.urge-record-rank,.urge-record-cover) { grid-row: 1 / 3; }
+  .revenue-card .urge-record-title { grid-column: 3 / -1; }
+  .revenue-card .urge-record-meta { grid-column: 3; }
+  .revenue-card .urge-record-amount { grid-column: 4; }
+  .activity-page .activity-card-reward { -webkit-line-clamp: 2; }
+}
+@media (hover: none) {
+  .cm-shell .cm-actions,.vm-shell .vm-actions { opacity: 1; }
+}

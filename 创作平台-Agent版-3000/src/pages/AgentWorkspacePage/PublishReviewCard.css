@@ -1,0 +1,28 @@
+.aw-precheck { display: grid; justify-items: start; gap: 8px; margin-top: 7px; color: var(--aw-ink); font-size: 12px; }
+.aw-precheck p { margin: 0; line-height: 1.65; }
+.aw-precheck strong { font-size: 13px; }
+.aw-precheck strong small { margin-left: 6px; color: var(--aw-muted); font-size: 11px; font-weight: 400; }
+.aw-precheck ol { display: grid; gap: 5px; margin: 0; padding-left: 19px; color: var(--aw-muted); line-height: 1.6; }
+.aw-precheck-note { color: var(--aw-muted); font-size: 11px; }
+.aw-precheck-revision { display: grid; justify-items: start; gap: 7px; max-width: 460px; padding: 10px 12px; border: 1px solid var(--aw-tint-border); border-radius: 9px; background: var(--aw-soft); }
+.aw-precheck-revision ul { display: grid; gap: 3px; margin: 0; padding-left: 18px; color: var(--aw-muted); line-height: 1.6; }
+.aw-precheck-action { min-height: 30px; padding: 5px 11px; border: 1px solid var(--aw-control-border); border-radius: 8px; background: var(--aw-control-bg); color: var(--aw-control-text); font-size: 12px; font-weight: 600; transition: background-color .16s ease, border-color .16s ease; }
+.aw-precheck-action:hover:not(:disabled) { background: var(--aw-control-hover); border-color: var(--aw-control-hover-border); }
+.aw-precheck-action:disabled { opacity: .55; cursor: not-allowed; }
+.aw-precheck-passed { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px; color: var(--aw-control-text); }
+.aw-publish-package { display: grid; gap: 11px; box-sizing: border-box; width: min(100%, 490px); padding: 12px; border: 1px solid var(--aw-tint-border); border-radius: 11px; background: var(--aw-glass); box-shadow: 0 5px 18px var(--aw-tint-shadow); }
+.aw-publish-cover-pair { display: grid; grid-template-columns: minmax(0, 112px) minmax(0, 1fr); align-items: end; gap: 10px; }
+.aw-publish-cover-pair figure { min-width: 0; margin: 0; }
+.aw-publish-cover-pair img { display: block; width: 100%; max-height: 196px; border-radius: 6px; object-fit: cover; background: #10272d; }
+.aw-publish-cover-pair figure:first-child img { aspect-ratio: 9 / 16; }
+.aw-publish-cover-pair figure:last-child img { aspect-ratio: 16 / 9; }
+.aw-publish-cover-pair figcaption { padding-top: 4px; color: var(--aw-muted); font-size: 10px; }
+.aw-publish-copy { display: grid; gap: 4px; min-width: 0; }
+.aw-publish-copy > span { color: var(--aw-muted); font-size: 11px; }
+.aw-publish-copy > strong, .aw-publish-copy > p { overflow-wrap: anywhere; }
+.aw-publish-copy > p { margin-bottom: 4px; }
+.aw-precheck-receipt { display: grid; gap: 5px; max-width: 440px; }
+.aw-precheck-receipt p { overflow-wrap: anywhere; }
+.aw-precheck-receipt img { width: 72px; height: 96px; border-radius: 6px; object-fit: cover; }
+.aw-precheck-work-link { display: inline-flex; width: fit-content; padding: 6px 0; color: var(--aw-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.aw-precheck-work-link:focus-visible { outline: 2px solid var(--aw-accent); outline-offset: 2px; }

@@ -1,0 +1,349 @@
+/* ===== 视频管理页面 ===== */
+.video-management-page {
+  padding: 16px 24px 80px;
+}
+
+.vm-shell {
+  background: #FFFFFF;
+  border-radius: 6px;
+  padding: 20px 24px;
+}
+
+/* 顶部工具栏 */
+.vm-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vm-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.vm-tab {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  background: none;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+
+.vm-tab:hover {
+  color: #36CBCB;
+  background: #F0FAFA;
+}
+
+.vm-tab.active {
+  color: #36CBCB;
+  background: #F0FAFA;
+  font-weight: 500;
+}
+
+.vm-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.vm-sort select {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #666;
+  background: #FFF;
+  cursor: pointer;
+}
+
+.vm-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.vm-search input {
+  width: 220px;
+  height: 32px;
+  padding: 0 32px 0 12px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #333;
+}
+
+.vm-search input:focus {
+  outline: none;
+  border-color: #36CBCB;
+}
+
+.vm-search svg {
+  position: absolute;
+  right: 10px;
+  color: #999;
+}
+
+/* 视频列表 */
+.vm-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.vm-row {
+  display: flex;
+  gap: 16px;
+  padding: 16px 8px;
+  border-bottom: 1px solid #F5F5F5;
+  align-items: flex-start;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.vm-row:hover {
+  background: #FAFAFA;
+}
+
+.vm-row:last-child {
+  border-bottom: none;
+}
+
+.vm-cover-wrap {
+  position: relative;
+  width: 140px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.vm-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vm-cover-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #d9d9d9;
+  background: #fafafa;
+  color: #bbb;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+.vm-duration {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #FFF;
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 2px;
+}
+
+.vm-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vm-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  min-width: 0;
+}
+
+.vm-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1F1F1F;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 视频名称右侧：补传图片入口（橙色提示胶囊） */
+.vm-title-backfill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  height: 20px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-radius: 999px;
+  background: #FFF3E3;
+  color: #FA8C16;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.vm-title-backfill:hover {
+  background: #FFE7CC;
+}
+
+.vm-title-backfill svg {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+}
+
+.vm-title-backfill-arrow {
+  margin-left: 1px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* 已上架状态标记：封面左上角 */
+.vm-shelf-tag {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 3px;
+  background: #52C41A;
+  color: #FFF;
+  font-size: 11px;
+  line-height: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.vm-album {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.vm-time {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 6px;
+}
+
+.vm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #FA8C16;
+}
+
+.vm-status svg {
+  width: 13px;
+  height: 13px;
+}
+
+.vm-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.vm-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #999;
+}
+
+.vm-stat svg {
+  width: 13px;
+  height: 13px;
+}
+
+.vm-stat-urge {
+  color: #FA8C16;
+}
+
+.vm-urge-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #FA8C16;
+  background: #FFF7E6;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.vm-more {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.vm-more:hover {
+  color: #333;
+}
+
+/* 悬停操作按钮 */
+.vm-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  align-self: center;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.vm-row:hover .vm-actions {
+  opacity: 1;
+}
+
+.vm-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 4px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.vm-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vm-action-btn:hover {
+  color: #36CBCB;
+}
+
+.vm-toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  padding: 9px 18px;
+  border-radius: 6px;
+  background: rgba(31, 35, 41, 0.88);
+  color: #fff;
+  font-size: 13px;
+}

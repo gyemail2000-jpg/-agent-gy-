@@ -1,0 +1,218 @@
+.header {
+  background: #FFFFFF;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* 腾讯视频品牌 */
+.header-brand {
+  display: flex;
+  align-items: center;
+  width: 107px;
+  height: 24px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brand-logo-img {
+  display: block;
+  height: 24px;
+  width: 200px;
+  max-width: none;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  white-space: nowrap;
+}
+
+/* 分隔线 */
+.header-project-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* 项目选择 */
+.header-project {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.header-project:hover {
+  background: #F5F5F5;
+}
+
+.project-icon-svg {
+  flex-shrink: 0;
+}
+
+.project-text {
+  font-size: 13px;
+  color: #2F2F2F;
+  white-space: nowrap;
+}
+
+.project-arrow-svg {
+  flex-shrink: 0;
+}
+
+.header-left {
+  gap: 12px;
+}
+
+.header-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: #8a9698;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.header-collapse:hover {
+  color: #0b8fa3;
+  background: #F2F9FA;
+}
+
+.header-collapse:focus-visible {
+  outline: 2px solid #0fc0d2;
+  outline-offset: 2px;
+}
+
+.header-points, .global-agent-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: #454c56;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.header-points { font-size: 12px; background: #f6f7f8; height: 26px; }
+.header-points:hover, .global-agent-fab:hover { background: #eef1f3; }
+.global-agent-fab img { display: block; object-fit: contain; }
+.global-agent-fab:focus-visible { outline: 2px solid #00878a; }
+@media (max-width: 800px) {
+  .header { padding-inline: 10px; }
+  .header .header-left, .header .header-right { gap: 9px; }
+  .global-agent-fab { padding: 0; }
+  .global-agent-fab span { display: none; }
+}
+@media (max-width: 370px) {
+  .header .header-left, .header .header-right { gap: 5px; }
+  .header .header-points { padding: 0 3px; }
+  .header .header-brand { width: 88px; }
+  .header .brand-logo-img { height: 20px; width: auto; }
+}
+
+@media (max-width: 900px) {
+  .header-points span {
+    display: none;
+  }
+  .header-points {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .header .header-project,
+  .header .header-project-logo,
+  .header .user-name { display: none; }
+}
+
+/* 右侧 */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* 通知 */
+.header-notice {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.header-notice .notice-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-notice .notice-dot {
+  margin-top: 0;
+  position: absolute;
+  top: 0;
+  right: -1px;
+  width: 7px;
+  height: 7px;
+  background: #FF4D4F;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+}
+
+.header-notice .notice-text {
+  display: none;
+}
+
+/* 用户 */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #E8E8E8;
+}
+
+.user-name {
+  font-size: 13px;
+  color: #2F2F2F;
+  font-weight: 600;
+  white-space: nowrap;
+}

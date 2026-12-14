@@ -1,0 +1,537 @@
+/* ===== 发布合集页面 ===== */
+.collection-page {
+  padding: 16px 24px 80px;
+}
+
+.collection-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F1F1F;
+  margin-bottom: 20px;
+}
+
+/* 步骤条（复用专辑页样式） */
+.collection-page .steps-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.collection-page .step-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #999;
+}
+
+.collection-page .step-item.active {
+  color: #36CBCB;
+  font-weight: 500;
+}
+
+.collection-page .step-item.done {
+  color: #36CBCB;
+}
+
+.collection-page .step-number {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #E8E8E8;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.collection-page .step-item.active .step-number {
+  background: #36CBCB;
+  color: #FFF;
+}
+
+.collection-page .step-item.done .step-number {
+  background: #36CBCB;
+  color: #FFF;
+}
+
+.collection-page .step-line {
+  width: 40px;
+  height: 1px;
+  background: #E8E8E8;
+}
+
+.collection-page .step-line.done {
+  background: #36CBCB;
+}
+
+.collection-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.collection-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #999;
+}
+
+.collection-step.active {
+  color: #36CBCB;
+  font-weight: 500;
+}
+
+.collection-step-number {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #E8E8E8;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.collection-step.active .collection-step-number {
+  background: #36CBCB;
+  color: #FFF;
+}
+
+.collection-step-line {
+  width: 40px;
+  height: 1px;
+  background: #E8E8E8;
+}
+
+/* 布局 */
+.collection-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.collection-form {
+  flex: 1;
+  min-width: 0;
+  background: #FFFFFF;
+  border-radius: 6px;
+  padding: 24px 32px 32px;
+}
+
+.collection-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.collection-section-dot {
+  width: 4px;
+  height: 14px;
+  background: #36CBCB;
+  border-radius: 2px;
+}
+
+.collection-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1F1F1F;
+}
+
+.collection-tip-link {
+  margin-left: auto;
+  font-size: 12px;
+  color: #36CBCB;
+  text-decoration: none;
+}
+
+.collection-tip-link:hover {
+  text-decoration: underline;
+}
+
+/* 表单项 */
+.collection-form-item {
+  margin-bottom: 20px;
+}
+
+.collection-label {
+  display: block;
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.collection-label .required {
+  color: #FF4D4F;
+  font-size: 11px;
+  vertical-align: super;
+  margin-left: 1px;
+}
+
+.collection-input-wrap {
+  position: relative;
+}
+
+.collection-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 48px 0 12px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.collection-input:focus {
+  outline: none;
+  border-color: #36CBCB;
+}
+
+.collection-textarea {
+  width: 100%;
+  height: 80px;
+  padding: 10px 48px 10px 12px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #333;
+  box-sizing: border-box;
+  resize: none;
+}
+
+.collection-textarea:focus {
+  outline: none;
+  border-color: #36CBCB;
+}
+
+.collection-char-count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-size: 11px;
+  color: #999;
+}
+
+.collection-input-wrap .collection-char-count {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.collection-sub-tip {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #36CBCB;
+  text-decoration: none;
+}
+
+/* 单选 */
+.collection-radio-group {
+  display: flex;
+  gap: 24px;
+}
+
+.collection-radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+}
+
+.collection-radio input {
+  width: 14px;
+  height: 14px;
+  accent-color: #36CBCB;
+}
+
+/* 封面 */
+.collection-cover-group {
+  display: flex;
+  gap: 16px;
+}
+
+.collection-cover-box {
+  width: 180px;
+  height: 100px;
+  border: 1px dashed #D9D9D9;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  background: #FAFAFA;
+}
+
+.collection-cover-box:hover {
+  border-color: #36CBCB;
+}
+
+.collection-cover-plus {
+  font-size: 20px;
+  color: #36CBCB;
+  line-height: 1;
+}
+
+.collection-cover-text {
+  font-size: 12px;
+  color: #666;
+  margin-top: 6px;
+}
+
+.collection-cover-size {
+  font-size: 11px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.collection-cover-tip {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #999;
+}
+
+/* 付费类型 */
+.collection-pay-group {
+  display: flex;
+  gap: 12px;
+}
+
+.collection-pay-card {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #E8E8E8;
+  border-radius: 4px;
+  padding: 12px 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.collection-pay-card:hover {
+  border-color: #36CBCB;
+}
+
+.collection-pay-card.active {
+  border-color: #36CBCB;
+  background: #F6FFFF;
+}
+
+.collection-pay-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.collection-pay-card.active .collection-pay-title {
+  color: #36CBCB;
+}
+
+.collection-pay-desc {
+  font-size: 11px;
+  color: #999;
+}
+
+.collection-pay-card.active .collection-pay-desc {
+  color: #36CBCB;
+}
+
+.collection-pay-tip {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #FA8C16;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.collection-pay-desc-text {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+}
+
+/* 底部按钮 */
+.collection-footer {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #F0F0F0;
+}
+
+.collection-btn {
+  height: 36px;
+  padding: 0 28px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.collection-btn-cancel {
+  background: #F5F5F5;
+  color: #666;
+}
+
+.collection-btn-cancel:hover {
+  background: #E8E8E8;
+}
+
+.collection-btn-draft {
+  background: #F5F5F5;
+  color: #666;
+}
+
+.collection-btn-draft:hover {
+  background: #E8E8E8;
+}
+
+.collection-btn-submit {
+  background: #36CBCB;
+  color: #FFF;
+}
+
+.collection-btn-submit:hover {
+  opacity: 0.9;
+  box-shadow: 0 3px 10px rgba(54, 203, 203, 0.3);
+}
+
+/* 右侧预览 */
+.collection-preview {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.collection-preview-tabs {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  justify-content: flex-end;
+}
+
+.collection-preview-tab {
+  font-size: 13px;
+  color: #999;
+  cursor: pointer;
+}
+
+.collection-preview-tab.active {
+  color: #333;
+  font-weight: 500;
+}
+
+.collection-phone {
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.collection-phone-screen {
+  width: 100%;
+  height: 480px;
+  background: #F5F5F5;
+}
+
+.collection-phone-cover {
+  width: 100%;
+  height: 140px;
+  background: #E8E8E8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 12px;
+}
+
+.collection-phone-info {
+  padding: 10px 12px;
+  background: #FFF;
+}
+
+.collection-phone-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collection-phone-sub {
+  font-size: 11px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.collection-phone-body {
+  padding: 8px;
+}
+
+.collection-phone-tab {
+  font-size: 12px;
+  color: #36CBCB;
+  margin-bottom: 8px;
+}
+
+/* 封面上传预览 */
+.collection-cover-box.has-image {
+  border: 1px solid #36CBCB;
+  background: #F6FFFF;
+}
+
+.collection-cover-preview {
+  font-size: 12px;
+  color: #36CBCB;
+}
+
+/* 上传视频步骤 */
+.collection-upload-step {
+  background: #FFFFFF;
+  border-radius: 6px;
+  padding: 48px 32px;
+}
+
+.collection-upload-empty {
+  text-align: center;
+}
+
+.collection-upload-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F1F1F;
+  margin-bottom: 8px;
+}
+
+.collection-upload-desc {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 24px;
+}
+
+.collection-phone-card {
+  width: 100%;
+  height: 100px;
+  background: #E8E8E8;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}

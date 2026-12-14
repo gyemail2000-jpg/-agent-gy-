@@ -1,0 +1,28 @@
+.aw-ip-agreement { position: fixed; inset: 0; width: min(620px, calc(100% - 24px)); max-height: calc(100dvh - 28px); margin: auto; padding: 0; border: 1px solid #fff9; border-radius: 23px; overflow: auto; color: #212422; background: #fdf9f0; box-shadow: 0 25px 80px #1b261b40; }
+.aw-ip-agreement::backdrop { background: #20282080; backdrop-filter: blur(4px); }
+.aw-ip-paper { position: relative; padding: clamp(17px, 4vw, 30px); background: radial-gradient(ellipse at 100% 10%, #ffe1a4, transparent 53%), radial-gradient(ellipse at 6% 97%, #dbece4, transparent 55%), #fdf9f0; }
+.aw-ip-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 1px solid #5a543e57; border-radius: 50%; background: #fff8; font-size: 21px; line-height: 1; }
+.aw-ip-masthead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 32px 16px 0; }
+.aw-ip-masthead span { color: #725428; font-size: 11px; font-weight: 750; letter-spacing: .12em; }
+.aw-ip-masthead h2 { margin: 5px 0; font: 750 clamp(21px, 4vw, 32px)/1.2 'Songti SC', 'Noto Serif CJK SC', serif; }
+.aw-ip-masthead p { margin: 5px 0 0; font-size: 13px; }
+.aw-ip-masthead img { width: clamp(54px, 15vw, 86px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 43%; border: 2px solid #fff; border-radius: 12px; box-shadow: 0 4px 15px #67441a22; }
+.aw-ip-sheet { overflow: hidden; border: 1px solid #e1d4bd; border-radius: 14px; background: #fff; }
+.aw-ip-sheet-band { padding: 10px 13px; background: #292e28; color: #fff6de; font-size: 12px; }
+.aw-ip-sheet ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 13px; list-style: none; }
+.aw-ip-sheet li { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.aw-ip-term-icon { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 7px; color: #70511b; background: #faebc6; }
+.aw-ip-sheet strong { font-size: 12px; }
+.aw-ip-sheet p, .aw-ip-note { margin: 0; color: #54564e; font-size: 12px; line-height: 1.55; }
+.aw-ip-note { margin: 12px 0 8px; }
+.aw-ip-consent { display: flex; align-items: center; gap: 7px; width: fit-content; min-height: 34px; font-size: 13px; cursor: pointer; }
+.aw-ip-consent input { width: 16px; height: 16px; margin: 0; accent-color: var(--aw-control-check); }
+.aw-ip-sign { display: block; width: min(245px, 100%); min-height: 41px; margin: 10px auto 0; border: 1px solid var(--aw-control-border); border-radius: 9px; background: var(--aw-control-bg); color: var(--aw-control-text); font-size: 13px; font-weight: 600; transition: background-color .16s ease, border-color .16s ease; }
+.aw-ip-sign:disabled { opacity: .5; cursor: not-allowed; }
+.aw-ip-sign:not(:disabled):hover { background: var(--aw-control-hover); border-color: var(--aw-control-hover-border); }
+.aw-ip-agreement :focus-visible { outline: 2px solid var(--aw-control-focus); outline-offset: 2px; }
+@media (max-width: 410px) {
+  .aw-ip-sheet ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .aw-ip-sheet li { grid-template-columns: 29px minmax(0, 1fr); align-items: center; column-gap: 7px; }
+  .aw-ip-sheet li p { grid-column: 2; }
+}

@@ -1,0 +1,21 @@
+.aw-film-launch { display: grid; gap: 8px; margin-top: 12px; color: #415f55; font-size: 12px; }
+.aw-film-launch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.aw-shot-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.aw-shot-options label { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 8px; border: 1px solid #d8e2e8; border-radius: 16px; background: #fff9; color: var(--aw-control-text); font-size: 11px; cursor: pointer; }
+.aw-shot-options label.is-selected { border-color: var(--aw-control-hover-border); background: var(--aw-control-bg); }
+.aw-shot-options label span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aw-shot-options label small { flex-shrink: 0; color: var(--aw-muted); }
+.aw-shot-options input { appearance: none; display: grid; place-items: center; flex: 0 0 12px; width: 12px; height: 12px; margin: 0; border: 1px solid #b6c6d1; border-radius: 3px; background: #fff; }
+.aw-shot-options input:checked { border-color: var(--aw-control-check); background: var(--aw-control-check); }
+.aw-shot-options input:checked::after { content: '✓'; color: #fff; font: 700 9px/1 sans-serif; }
+.aw-shot-options input:focus-visible, .aw-film-inline-actions :focus-visible { outline: 2px solid var(--aw-control-focus); outline-offset: 2px; }
+.aw-film-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 33px; padding: 5px 11px; border: 1px solid var(--aw-control-border); border-radius: 8px; background: var(--aw-control-bg); color: var(--aw-control-text); font-size: 12px; font-weight: 600; text-decoration: none; transition: background-color .16s ease, border-color .16s ease; }
+.aw-film-button:hover:not(:disabled) { background: var(--aw-control-hover); border-color: var(--aw-control-hover-border); }
+.aw-film-button:disabled { opacity: .52; cursor: not-allowed; }
+.aw-film-inline { display: grid; justify-items: start; gap: 5px; margin-top: 8px; }
+.aw-film-inline p { margin: 0; color: var(--aw-muted); font-size: 12px; }
+.aw-film-inline progress { display: block; width: min(100%, 258px); accent-color: #27725f; }
+.aw-film-player { display: block; width: min(100%, 258px); aspect-ratio: 9 / 16; border-radius: 10px; background: #132621; }
+.aw-film-inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--aw-muted); font-size: 11px; }
+.aw-film-inline-actions a, .aw-film-inline-actions button { color: var(--aw-accent); text-decoration: underline; text-underline-offset: 2px; font-size: 11px; }
+.aw-film-inline-actions button:disabled { opacity: .52; cursor: not-allowed; }

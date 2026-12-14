@@ -1,0 +1,504 @@
+.ve-page {
+  min-height: calc(100vh - 48px);
+  padding: 16px 24px 72px;
+  background: #f5f6f7;
+}
+
+.ve-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 9px 16px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 12px;
+}
+
+.ve-breadcrumb {
+  max-width: 1080px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #999;
+  font-size: 12px;
+}
+
+.ve-breadcrumb button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ve-breadcrumb strong {
+  color: #333;
+  font-weight: 500;
+}
+
+.ve-card {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 32px 28px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(31, 35, 41, 0.05);
+}
+
+.ve-card-title {
+  margin-bottom: 16px;
+  color: #1f1f1f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ve-video-no {
+  margin-bottom: 14px;
+  color: #1f1f1f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 表单：图片字段在上，文本字段在下 */
+.ve-form {
+  max-width: 760px;
+}
+
+/* 推荐素材图：名称右上方的红色推荐标签 */
+.ve-label-text {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ve-recommend-badge {
+  position: absolute;
+  top: -10px;
+  left: 100%;
+  margin-left: 3px;
+  padding: 0 5px;
+  border-radius: 3px 7px 7px 7px;
+  background: #fa5151;
+  color: #fff;
+  font-size: 10px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+/* 推荐素材图：上传框在左，规范在右 */
+.ve-backfill {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.ve-backfill-box {
+  flex: 0 0 auto;
+}
+
+.ve-backfill-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 200px;
+  height: 126px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 4px;
+  background: #f5f5f5;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ve-backfill-trigger svg {
+  width: 22px;
+  height: 22px;
+  color: #12bfc3;
+}
+
+.ve-backfill-trigger em {
+  color: #999;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.ve-backfill-trigger:hover {
+  background: #efefef;
+}
+
+.ve-backfill-preview {
+  position: relative;
+  width: 200px;
+  height: 126px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.ve-backfill-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ve-backfill-ops {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 2px 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.ve-backfill-ops button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.ve-backfill-ops button.danger {
+  color: #ffb3b3;
+}
+
+.ve-spec-block {
+  margin-top: 8px;
+}
+
+.ve-spec-line {
+  margin: 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.ve-spec-link {
+  color: #12bfc3;
+  font-size: 11px;
+  line-height: 18px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ve-spec-link:hover {
+  text-decoration: underline;
+}
+
+.ve-encourage {
+  margin: 8px 0 0;
+  color: #ff4d4f;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.ve-fields {
+  flex: 1;
+  min-width: 0;
+}
+
+.ve-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.ve-label {
+  padding-top: 8px;
+  color: #333;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ve-label em {
+  margin-left: 2px;
+  color: #ff4d4f;
+  font-style: normal;
+}
+
+.ve-content {
+  min-width: 0;
+}
+
+.ve-content-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ve-video-file { display: grid; gap: 9px; min-width: 0; overflow-wrap: anywhere; }
+.ve-video-player { display: block; width: min(100%, 200px); aspect-ratio: 9 / 16; border-radius: 8px; background: #18292d; }
+
+.ve-inline {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* 封面设置 */
+.ve-cover {
+  position: relative;
+  width: 130px;
+  height: 80px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f5f5f5;
+  flex: 0 0 auto;
+}
+
+.ve-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ve-cover-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #bbb;
+  font-size: 11px;
+}
+
+.ve-cover-mask {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 9px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 11px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+/* 文本 / 链接 */
+.ve-text {
+  padding-top: 7px;
+  color: #333;
+  font-size: 12px;
+}
+
+.ve-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #999;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ve-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  box-sizing: border-box;
+  margin-left: 3px;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  color: #bbb;
+  font-size: 9px;
+  font-style: normal;
+  vertical-align: 1px;
+}
+
+/* 标题输入 */
+.ve-input-wrap {
+  position: relative;
+}
+
+.ve-input-wrap input {
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 46px 0 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+  color: #333;
+  font-size: 12px;
+}
+
+.ve-input-wrap input:focus {
+  outline: none;
+  border-color: #36cbcb;
+}
+
+.ve-input-wrap > span {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  color: #bbb;
+  font-size: 11px;
+}
+
+.ve-hint {
+  margin: 6px 0 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.ve-hint-top {
+  margin: 0 0 10px;
+  color: #999;
+  font-size: 11px;
+}
+
+/* 关联话题 */
+.ve-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.ve-topic {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #666;
+  font-size: 11px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.ve-topic.active {
+  color: #36cbcb;
+}
+
+.ve-topic-hot {
+  margin-right: 2px;
+  font-size: 10px;
+}
+
+.ve-topic-more {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #12bfc3;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* 开关 */
+.ve-switch {
+  display: inline-flex;
+  padding-top: 6px;
+  cursor: pointer;
+}
+
+.ve-switch input {
+  display: none;
+}
+
+.ve-switch i {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  background: #e5e5e5;
+  transition: background 0.15s;
+}
+
+.ve-switch i::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s;
+}
+
+.ve-switch input:checked + i {
+  background: #36cbcb;
+}
+
+.ve-switch input:checked + i::after {
+  left: 16px;
+}
+
+.ve-switch-hint {
+  margin-left: 8px;
+  padding-top: 7px;
+  color: #999;
+  font-size: 11px;
+}
+
+/* 创作声明 */
+.ve-declares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding-top: 6px;
+}
+
+.ve-declare {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #666;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ve-declare input {
+  width: 12px;
+  height: 12px;
+  accent-color: #36cbcb;
+}
+
+/* 底部按钮 */
+.ve-footer {
+  max-width: 1080px;
+  margin: 16px auto 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ve-btn {
+  min-width: 84px;
+  height: 32px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 16px;
+  background: #f0f0f0;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ve-btn.primary {
+  background: #36cbcb;
+  color: #fff;
+}

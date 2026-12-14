@@ -1,0 +1,124 @@
+/* IP 世界详情：左侧目录 + 中间设定档案 + 右侧 IP 对话 */
+.app:has(.ipd-page) .global-agent-fab, .app:has(.ipd-page) .float-toolbar { display: none; }
+
+.ipd-page { display: flex; flex-direction: column; height: calc(100dvh - 48px); background: #fff; color: #1D2129; font-size: 13px; }
+.ipd-topbar { display: flex; flex: 0 0 48px; align-items: center; justify-content: space-between; gap: 12px; height: 48px; padding: 0 18px; border-bottom: 1px solid #F0F1F3; background: #fff; }
+.ipd-topbar-left, .ipd-topbar-actions { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ipd-back { color: #007e82; font-size: 12px; white-space: nowrap; }
+.ipd-back:hover { text-decoration: underline; }
+.ipd-crumb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #86909C; font-size: 12px; }
+.ipd-tag { flex: 0 0 auto; padding: 2px 7px; border-radius: 4px; color: #007e82; background: #E6FAFA; font-size: 11px; }
+.ipd-topbar-actions button { height: 28px; padding: 0 11px; border: 1px solid #E5E6EB; border-radius: 6px; color: #4E5969; background: #fff; font-size: 12px; white-space: nowrap; }
+.ipd-topbar-actions button:hover { border-color: #36CBCB; color: #007e82; }
+.ipd-topbar-actions .ipd-join { border-color: #36CBCB; color: #fff; background: #00888b; }
+.ipd-topbar-actions .ipd-join.is-joined { border-color: #E5E6EB; color: #86909C; background: #fff; }
+.ipd-progress { color: #86909C; font-size: 11px; white-space: nowrap; }
+
+.ipd-columns { display: grid; flex: 1; grid-template-columns: 180px minmax(0, 1fr) clamp(290px, 23vw, 354px); min-height: 0; }
+.ipd-outline { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid #F0F1F3; background: #fafbfc; }
+.ipd-outline-title { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 14px 8px; }
+.ipd-outline-title strong { font-size: 12px; font-weight: 600; }
+.ipd-outline-title span { color: #86909C; font-size: 11px; }
+.ipd-outline-search { display: flex; align-items: center; gap: 6px; height: 28px; margin: 0 12px 10px; padding: 0 8px; border: 1px solid #E5E6EB; border-radius: 6px; color: #86909C; background: #fff; }
+.ipd-outline-search:focus-within { border-color: #36CBCB; }
+.ipd-outline-search input { flex: 1; min-width: 0; border: 0; outline: 0; color: #1D2129; background: transparent; font: inherit; font-size: 11px; }
+.ipd-outline-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
+.ipd-outline-group { display: grid; gap: 2px; margin-bottom: 12px; }
+.ipd-outline-group > span { padding: 4px 6px; color: #86909C; font-size: 11px; }
+.ipd-outline-group button { padding: 6px 8px; border-radius: 6px; color: #4E5969; font-size: 12px; text-align: left; }
+.ipd-outline-group button:hover { color: #007e82; background: #E6FAFA; }
+.ipd-outline-group button.is-active { color: #007e82; background: #E6FAFA; font-weight: 600; }
+.ipd-outline-empty { padding: 12px 6px; color: #86909C; font-size: 11px; }
+.ipd-outline-foot { flex: 0 0 auto; padding: 10px 14px; border-top: 1px solid #F0F1F3; color: #86909C; font-size: 11px; }
+
+.ipd-doc-scroll { min-width: 0; overflow-y: auto; scroll-behavior: smooth; background: #fff; }
+.ipd-doc { overflow-wrap: anywhere; max-width: 840px; margin: 0 auto; padding: 26px 34px 72px; }
+.ipd-doc-head { display: flex; gap: 14px; padding-bottom: 22px; border-bottom: 1px solid #F0F1F3; }
+.ipd-head-cover { flex: 0 0 76px; width: 76px; height: 100px; border-radius: 6px; object-fit: cover; background: #EEF4F5; }
+.ipd-head-info { min-width: 0; }
+.ipd-head-info h1 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.ipd-head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ipd-head-tags span { padding: 2px 7px; border: 1px solid #E8F4F5; border-radius: 4px; color: #007e82; background: #F5FDFD; font-size: 11px; }
+.ipd-head-meta { margin-top: 7px; color: #86909C; font-size: 11px; }
+.ipd-head-desc { margin-top: 6px; color: #4E5969; font-size: 12px; line-height: 1.75; }
+.ipd-chapter { margin-top: 26px; scroll-margin-top: 12px; }
+.ipd-chapter h2 { padding-left: 9px; border-left: 3px solid #36CBCB; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.ipd-chapter p { margin-top: 10px; color: #4E5969; font-size: 14px; line-height: 1.9; }
+.ipd-chapter-cols { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 18px; }
+.ipd-chapter-text { min-width: 0; }
+.ipd-gallery { align-self: start; padding: 10px; border: 1px solid #EDF2F2; border-radius: 8px; background: #FAFCFC; box-shadow: 0 1px 4px rgba(31, 35, 41, .04); }
+.ipd-gallery-img { position: relative; overflow: hidden; border-radius: 6px; }
+.ipd-gallery-img img { display: block; width: 100%; height: 106px; object-fit: cover; }
+.ipd-gallery-img span { position: absolute; top: 5px; right: 5px; padding: 1px 5px; border-radius: 3px; color: #fff; background: rgba(29, 53, 56, .55); font-size: 10px; }
+.ipd-gallery > strong { display: block; margin: 9px 0 6px; font-size: 12px; font-weight: 600; }
+.ipd-gallery > div:not(.ipd-gallery-img) { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid #F0F4F4; font-size: 11px; }
+.ipd-gallery > div:not(.ipd-gallery-img):last-child { border-bottom: 0; }
+.ipd-gallery > div:not(.ipd-gallery-img) span { color: #6b7783; white-space: nowrap; }
+.ipd-gallery em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #4E5969; font-style: normal; }
+.ipd-table { margin-top: 10px; border-top: 1px solid #F0F1F3; }
+.ipd-table > div { display: flex; gap: 18px; padding: 9px 2px; border-bottom: 1px solid #F5F6F7; font-size: 12px; }
+.ipd-table span { flex: 0 0 84px; color: #86909C; }
+.ipd-table strong { color: #1D2129; font-weight: 500; }
+.ipd-terms { display: grid; gap: 12px; margin-top: 12px; }
+.ipd-term-group { display: flex; align-items: flex-start; gap: 12px; }
+.ipd-term-group > strong { flex: 0 0 42px; padding-top: 5px; color: #007e82; font-size: 12px; }
+.ipd-term-group > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.ipd-term-group button { padding: 4px 9px; border: 1px solid #E8F0F1; border-radius: 5px; color: #4E5969; background: #FAFCFC; font-size: 12px; }
+.ipd-term-group button:hover { border-color: #36CBCB; color: #007e82; background: #E6FAFA; }
+.ipd-works { margin-top: 10px; }
+.ipd-works li { position: relative; padding: 5px 0 5px 14px; color: #4E5969; font-size: 12.5px; line-height: 1.7; }
+.ipd-works li::before { position: absolute; left: 2px; top: 13px; width: 4px; height: 4px; border-radius: 50%; content: ''; background: #36CBCB; }
+
+.ipd-mask { position: fixed; z-index: 1200; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(29, 33, 41, .42); }
+.ipd-term-modal { display: grid; gap: 12px; width: min(400px, 100%); padding: 22px; max-height: 90dvh; overflow-y: auto; border-radius: 12px; background: #fff; box-shadow: 0 18px 48px rgba(31, 35, 41, .18); }
+.ipd-term-modal h3 { font-size: 16px; font-weight: 600; }
+.ipd-term-modal > p { margin-top: -6px; color: #86909C; font-size: 12px; line-height: 1.7; }
+.ipd-term-modal label { display: block; min-width: 0; color: #4E5969; font-size: 12px; font-weight: 600; }
+.ipd-term-modal .required { color: #FF4D4F; font-size: 12px; vertical-align: super; margin-left: 1px; }
+.ipd-term-modal input, .ipd-term-modal select { display: block; margin-top: 6px; width: 100%; padding: 8px 10px; border: 1px solid #E5E6EB; border-radius: 6px; color: #1D2129; font: inherit; font-size: 12px; font-weight: 400; }
+.ipd-term-modal input:focus, .ipd-term-modal select:focus { outline: none; border-color: #36CBCB; }
+.ipd-term-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.ipd-term-foot button { height: 32px; padding: 0 14px; border: 1px solid #E5E6EB; border-radius: 6px; color: #4E5969; font-size: 12px; }
+.ipd-term-foot button[type='submit'] { border-color: #36CBCB; color: #fff; background: #00888b; }
+.ipd-term-foot button:disabled { opacity: .5; }
+.ipd-notice { position: fixed; z-index: 1300; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 9px 16px; border-radius: 8px; color: #fff; background: rgba(29, 53, 56, .92); font-size: 12px; box-shadow: 0 8px 24px rgba(31, 35, 41, .2); }
+
+@media (max-width: 1200px) {
+  .ipd-columns { grid-template-columns: 164px minmax(0, 1fr) 270px; }
+  .ipd-doc { padding: 22px 20px 60px; }
+}
+@media (max-width: 1110px) {
+  .ipd-chapter-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ipd-gallery { display: grid; grid-template-columns: 100px minmax(0, 1fr); column-gap: 12px; }
+  .ipd-gallery-img { grid-row: 1 / span 4; align-self: start; }
+  .ipd-gallery > strong { margin-top: 0; }
+}
+@media (max-width: 945px) {
+  .ipd-columns { grid-template-columns: minmax(0, 1fr) 248px; grid-template-rows: auto minmax(0, 1fr); }
+  .ipd-outline { grid-column: 1 / -1; flex-direction: row; align-items: center; min-width: 0; border: none; border-bottom: 1px solid #edf0f2; }
+  .ipd-outline-title, .ipd-outline-foot, .ipd-outline-group > span { display: none; }
+  .ipd-outline-search { flex: 0 0 108px; min-width: 0; margin: 6px 8px; }
+  .ipd-outline-body, .ipd-outline-group { display: flex; align-items: center; margin: 0; padding: 0; }
+  .ipd-outline-body { min-width: 0; overflow-x: auto; white-space: nowrap; }
+  .ipd-outline-group { flex-shrink: 0; }
+  .ipd-progress { display: none; }
+  .ipd-head-cover { flex-basis: 60px; width: 60px; height: 80px; }
+  .ipd-head-info h1 { font-size: 18px; }
+}
+@media (max-width: 760px) {
+  .ipd-page { height: auto; min-height: calc(100dvh - 48px); }
+  .ipd-columns { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .ipd-outline { display: none; }
+  .ipd-doc-scroll { overflow: visible; }
+  .ipd-doc { padding: 18px 14px 32px; }
+  .ipd-page .ipc-panel { height: min(660px, 85dvh); min-height: 420px; border-left: 0; border-top: 1px solid #F0F1F3; }
+  .ipd-topbar { flex: 0 0 auto; height: auto; flex-wrap: wrap; padding: 10px 12px; }
+  .ipd-topbar-actions { flex-wrap: wrap; gap: 6px; }
+  .ipd-topbar-actions button { padding-inline: 7px; }
+  .ipd-table > div { gap: 10px; }
+  .ipd-table span { flex-basis: 65px; }
+}
+@media (max-width: 540px) {
+  .ipd-gallery { grid-template-columns: 72px minmax(0, 1fr); column-gap: 9px; }
+  .ipd-doc-head { gap: 10px; }
+}

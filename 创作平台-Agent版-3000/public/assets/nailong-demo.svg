@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280">
+  <rect width="420" height="280" fill="#fff0c1"/>
+  <circle cx="344" cy="58" r="106" fill="#ffdd7a"/>
+  <circle cx="350" cy="62" r="79" fill="none" stroke="#fff3cf" stroke-width="2"/>
+  <path d="M0 211h420M0 222h420" stroke="#e3b34e" stroke-opacity=".55"/>
+  <text x="30" y="132" fill="#5c4326" font-family="sans-serif" font-size="54" font-weight="700">奶龙</text>
+  <text x="32" y="173" fill="#76522b" font-family="sans-serif" font-size="19" letter-spacing="2">IP WORLD · DEMO</text>
+</svg>

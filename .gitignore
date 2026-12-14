@@ -1,0 +1,38 @@
+# Local dependencies and generated files
+node_modules/
+dist/
+.vite/
+coverage/
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+*.log
+
+# Local service state and credentials
+.sites-runtime/
+.workrally/
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.p12
+*.key
+*.sqlite*
+*.db
+
+# Independent Sites checkouts, old builds and presentation material
+/sites/
+/output/
+/创作平台-Agent版-3000/docs/
+/代码研读/创作平台agent前端/docs/
+/创作平台-旧版-4208/docs/
+/代码研读/创作平台Agent前端研读.md
+
+# Keep only the source and tests for the shared builds
+/work/*
+!/work/分享版发布/
+/work/分享版发布/*
+!/work/分享版发布/*.js
+!/work/分享版发布/*.mjs

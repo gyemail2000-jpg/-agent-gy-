@@ -1,0 +1,309 @@
+.task-page {
+  padding: 16px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.task-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 4px rgba(31, 35, 41, 0.04);
+}
+
+.task-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.task-card-header h2 {
+  margin: 0;
+  color: #1f1f1f;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.task-card-sub {
+  color: #999;
+  font-size: 12px;
+}
+
+/* ===== 算力补贴 ===== */
+.tc-points-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.tc-points-label {
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.tc-points-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #FA8C16;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tc-points-value svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tc-points-news {
+  margin-top: 8px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.tc-points-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.tc-link-btn {
+  height: 30px;
+  padding: 0 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tc-link-btn:hover {
+  border-color: #36cbcb;
+  color: #36cbcb;
+}
+
+.tc-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #e6fffb;
+  color: #13a8a8;
+  font-size: 12px;
+}
+
+.tc-notice-btn {
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #36cbcb;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ===== 催更任务 ===== */
+.tc-task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tc-task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  transition: border-color 0.15s;
+}
+
+.tc-task-item:hover {
+  border-color: #b5e8e8;
+}
+
+.tc-task-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1890ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tc-task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tc-task-title {
+  color: #333;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tc-task-points {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+  color: #FA8C16;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tc-task-points svg {
+  width: 12px;
+  height: 12px;
+}
+
+.tc-task-btn {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 12px;
+  cursor: pointer;
+  border: none;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.tc-task-btn-primary {
+  background: #36cbcb;
+  color: #fff;
+}
+
+.tc-task-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.tc-task-btn-ghost {
+  background: #fff;
+  border: 1px solid #b5e8e8;
+  color: #36cbcb;
+}
+
+.tc-task-btn-ghost:hover {
+  background: #e6fffb;
+}
+
+.tc-task-btn-disabled {
+  background: #f0f0f0;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* ===== 奖励专区 ===== */
+.tc-reward-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tc-reward-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  transition: border-color 0.15s;
+}
+
+.tc-reward-item:hover {
+  border-color: #b5e8e8;
+}
+
+.tc-reward-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #e6fffb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tc-reward-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tc-reward-title {
+  color: #333;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tc-reward-from {
+  margin-top: 3px;
+  color: #999;
+  font-size: 11px;
+}
+
+/* 未达成奖励 */
+.tc-reward-item.locked {
+  background: #fafafa;
+}
+
+.tc-reward-progress {
+  margin-top: 8px;
+}
+
+.tc-progress-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: #f0f0f0;
+  overflow: hidden;
+}
+
+.tc-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #5adcdc, #36cbcb);
+  transition: width 0.3s ease;
+}
+
+.tc-progress-text {
+  margin-top: 5px;
+  color: #999;
+  font-size: 11px;
+}
+
+/* 解锁提示 toast */
+.tc-toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  padding: 9px 18px;
+  border-radius: 6px;
+  background: rgba(31, 35, 41, 0.88);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 900px) {
+  .tc-task-grid,
+  .tc-reward-grid {
+    grid-template-columns: 1fr;
+  }
+}

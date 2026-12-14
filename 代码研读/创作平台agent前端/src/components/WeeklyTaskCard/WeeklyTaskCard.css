@@ -1,0 +1,175 @@
+.wtc-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  border: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+}
+
+.wtc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.wtc-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.wtc-more {
+  background: none;
+  border: 0;
+  color: #999;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.wtc-more:hover {
+  color: #36cbcb;
+}
+
+/* 顶部双指标 */
+.wtc-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #fff7ed 0%, #fffaf3 100%);
+  margin-bottom: 14px;
+}
+
+.wtc-points-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #666;
+}
+
+.wtc-points-line strong {
+  font-size: 18px;
+  color: #1f1f1f;
+  font-weight: 700;
+}
+
+.wtc-points-sub {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #999;
+}
+
+.wtc-summary-right {
+  text-align: right;
+}
+
+.wtc-total {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fa8c16;
+  line-height: 1;
+}
+
+.wtc-total-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #999;
+}
+
+/* 任务列表 */
+.wtc-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wtc-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #f7f7f7;
+}
+
+.wtc-task:last-child {
+  border-bottom: none;
+}
+
+.wtc-task-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #1890ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wtc-task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wtc-task-title {
+  font-size: 13px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wtc-task-progress {
+  color: #999;
+  margin-left: 4px;
+}
+
+.wtc-task-points {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  color: #fa8c16;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wtc-btn {
+  height: 28px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-size: 12px;
+  cursor: pointer;
+  border: none;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.wtc-btn-claim {
+  background: #36cbcb;
+  color: #fff;
+}
+
+.wtc-btn-claim:hover {
+  opacity: 0.9;
+}
+
+.wtc-btn-todo {
+  background: #fff;
+  border: 1px solid #b5e8e8;
+  color: #36cbcb;
+}
+
+.wtc-btn-todo:hover {
+  background: #e6fffb;
+}
+
+.wtc-btn-done {
+  background: #f0f0f0;
+  color: #aaa;
+  cursor: not-allowed;
+}

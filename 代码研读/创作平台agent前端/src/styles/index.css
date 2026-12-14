@@ -1,0 +1,42 @@
+/* 全局样式重置和变量 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* 浅青蓝色主题 - 匹配截图 */
+  --primary: #36CBCB;
+  --primary-light: #E6FAFA;
+  --primary-gradient: #36CBCB;
+  
+  /* 文字颜色 */
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  
+  /* 背景颜色 */
+  --bg-page: #F7F8FA;
+  --bg-white: #FFFFFF;
+  --border-color: #F0F0F0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+ul, li {
+  list-style: none;
+}

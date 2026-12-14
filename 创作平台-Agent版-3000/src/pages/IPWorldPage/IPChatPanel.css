@@ -1,0 +1,49 @@
+/* IP 对话：右侧固定对话框，沿用平台青色主色与白卡 */
+.ipc-panel { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow-y: auto; border-left: 1px solid #F0F1F3; background: #f8f9fa; }
+.ipc-head { padding: 18px 16px 10px; text-align: center; }
+.ipc-head-mark { display: block; margin: 0 auto; width: 58px; height: auto; aspect-ratio: 360 / 250; object-fit: contain; }
+.ipc-head h3 { margin-top: 8px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.ipc-head p { margin-top: 7px; color: #6b7580; font-size: 11.5px; line-height: 1.8; }
+.ipc-quick { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 4px 12px 12px; }
+.ipc-quick button { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border: 1px solid #EDF2F2; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(31, 35, 41, .04); text-align: left; }
+.ipc-quick button:hover:not(:disabled) { border-color: #a2e0e8; box-shadow: 0 4px 12px rgba(12, 140, 158, .1); }
+.ipc-quick button:disabled { opacity: .55; }
+.ipc-quick button > span { min-width: 0; }
+.ipc-quick strong { display: block; font-size: 12px; font-weight: 600; }
+.ipc-quick small { display: block; overflow: hidden; margin-top: 3px; color: #6b7580; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.ipc-quick i { flex: 0 0 auto; color: #0b8fa3; font-size: 12px; font-style: normal; }
+.ipc-messages { display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 74px; overflow-y: auto; padding: 0 12px 12px; }
+.ipc-empty { padding: 16px 0; color: #A9B0B8; font-size: 11px; text-align: center; }
+.ipc-msg { max-width: 94%; padding: 9px 11px; border-radius: 10px; font-size: 12px; line-height: 1.7; word-break: break-word; }
+.ipc-msg.user { align-self: flex-end; color: #1d3037; background: #e5f5f4; }
+.ipc-msg.assistant { align-self: flex-start; border: 1px solid #EDF2F2; color: #2c3a3d; background: #fff; }
+.ipc-msg.agent-md .agent-md-p { margin-bottom: 6px; }
+.ipc-msg.agent-md .agent-md-list { margin-bottom: 0; }
+.ipc-typing { color: #6b7580; font-size: 11px; }
+.ipc-input { position: relative; flex: 0 0 auto; padding: 10px 12px 12px; border-top: 1px solid #F0F1F3; background: #fff; }
+.ipc-input textarea { width: 100%; min-height: 54px; padding: 8px 10px; border: 1px solid #E5E6EB; border-radius: 8px; color: #1D2129; font: inherit; font-size: 12px; resize: vertical; }
+.ipc-input textarea:focus { outline: none; border-color: #36CBCB; }
+.ipc-input textarea::placeholder { color: #A9B0B8; }
+.ipc-input-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.ipc-library-btn { color: #6b7580; font-size: 11px; }
+.ipc-library-btn:hover, .ipc-library-btn[aria-expanded='true'] { color: #0b8fa3; }
+.ipc-send { width: 28px; height: 28px; border-radius: 8px; color: #fff; background: #00888b; font-size: 16px; }
+.ipc-send:disabled { opacity: .45; }
+.ipc-library { position: absolute; right: 12px; bottom: 100%; left: 12px; max-height: 200px; overflow-y: auto; padding: 10px; border: 1px solid #E8F0F1; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px rgba(31, 35, 41, .12); }
+.ipc-library-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
+.ipc-library-head strong { font-weight: 600; }
+.ipc-library-head button { color: #6b7580; font-size: 15px; line-height: 1; }
+.ipc-library-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.ipc-library-list button { padding: 3px 8px; border: 1px solid #E8F0F1; border-radius: 12px; color: #007e82; background: #F5FDFD; font-size: 11px; }
+.ipc-library-list button:hover { border-color: #36CBCB; background: #E6FAFA; }
+
+.ipc-panel:has(.ipc-msg) .ipc-head p, .ipc-panel:has(.ipc-msg) .ipc-quick small { display: none; }
+.ipc-panel:has(.ipc-msg) .ipc-quick { display: flex; flex-wrap: wrap; gap: 5px; }
+.ipc-panel:has(.ipc-msg) .ipc-quick button { padding: 5px 8px; }
+.ipc-panel:has(.ipc-msg) .ipc-quick i { display: none; }
+@media (max-height: 690px) {
+  .ipc-head { padding: 10px; }
+  .ipc-head-mark { width: 44px; }
+  .ipc-head p, .ipc-quick small { display: none; }
+  .ipc-quick button { padding-block: 6px; }
+}

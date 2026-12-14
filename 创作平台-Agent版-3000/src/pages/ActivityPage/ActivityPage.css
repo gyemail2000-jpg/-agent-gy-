@@ -1,0 +1,254 @@
+.activity-page {
+  margin: 16px 24px 72px;
+  padding: 20px 24px 24px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(31, 35, 41, .04);
+  box-sizing: border-box;
+}
+
+/* ===== 专区 tab ===== */
+.activity-zone-tabs {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-bottom: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #F0F1F3;
+}
+
+.activity-zone-tab {
+  position: relative;
+  padding: 0 0 14px;
+  border: 0;
+  background: transparent;
+  color: #4E5969;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color .15s;
+}
+
+.activity-zone-tab:hover {
+  color: #1D2129;
+}
+
+.activity-zone-tab.active {
+  color: #1D2129;
+  font-weight: 600;
+}
+
+.activity-zone-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: #36CBCB;
+}
+
+/* ===== 分类筛选 ===== */
+.activity-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.activity-mine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid #E5E6EB;
+  border-radius: 15px;
+  background: #FFFFFF;
+  color: #4E5969;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+
+.activity-mine:hover {
+  border-color: #36CBCB;
+  color: #12ABAB;
+}
+
+.activity-mine.active {
+  border-color: #36CBCB;
+  background: #E6F9F9;
+  color: #12ABAB;
+  font-weight: 600;
+}
+
+/* ===== 活动列表 ===== */
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.activity-card {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #F0F1F3;
+  border-radius: 8px;
+  background: #FFFFFF;
+  transition: box-shadow .18s, border-color .18s, transform .18s;
+}
+
+.activity-card:hover {
+  border-color: #E3F7F7;
+  box-shadow: 0 6px 18px rgba(31, 35, 41, .08);
+  transform: translateY(-2px);
+}
+
+.activity-card-cover {
+  position: relative;
+  flex: 0 0 108px;
+  width: 108px;
+  height: 144px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #F2F3F5;
+}
+
+.activity-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.activity-joined {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: rgba(54, 203, 203, .92);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 20px;
+}
+
+.activity-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-tag {
+  align-self: flex-start;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  background: #E9F8EE;
+  color: #12A150;
+}
+
+.tag-动漫 {
+  background: #FFF3E6;
+  color: #FF8A00;
+}
+
+.tag-短剧 {
+  background: #FFECEC;
+  color: #F5222D;
+}
+
+.tag-游戏 {
+  background: #EBF1FF;
+  color: #4A7DFF;
+}
+
+.tag-生活 {
+  background: #F5ECFD;
+  color: #9B51E0;
+}
+
+.tag-娱乐 {
+  background: #E9F8EE;
+  color: #12A150;
+}
+
+.activity-card-title {
+  margin: 8px 0 0;
+  color: #1D2129;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-card-desc {
+  margin: 6px 0 0;
+  color: #86909C;
+  font-size: 13px;
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.activity-card-views {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  color: #86909C;
+  font-size: 12px;
+}
+
+.activity-card-reward {
+  margin: 6px 0 0;
+  color: #1D2129;
+  font-size: 13px;
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.activity-card-reward b {
+  color: #1D2129;
+  font-weight: 600;
+}
+
+.activity-card-deadline {
+  margin: auto 0 0;
+  padding-top: 8px;
+  color: #FF7D00;
+  font-size: 12px;
+}
+
+.activity-empty {
+  padding: 60px 0;
+  text-align: center;
+  color: #86909C;
+  font-size: 13px;
+  background: #FAFAFA;
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .activity-page {
+    margin: 16px 16px 72px;
+    padding: 16px;
+  }
+
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+}

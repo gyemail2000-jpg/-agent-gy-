@@ -1,0 +1,582 @@
+.sma-page {
+  min-height: calc(100vh - 48px);
+  padding: 16px 24px 72px;
+  background: #f5f6f7;
+}
+
+.sma-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 9px 16px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 12px;
+}
+
+.sma-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.sma-page-title {
+  margin-bottom: 12px;
+  color: #1f1f1f;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sma-tabs {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ececec;
+}
+
+.sma-tab {
+  position: relative;
+  padding: 0 0 10px;
+  border: 0;
+  background: none;
+  color: #999;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sma-tab.active {
+  color: #12bfc3;
+  font-weight: 600;
+}
+
+.sma-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: #12bfc3;
+}
+
+.sma-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 24px;
+  align-items: start;
+  padding-top: 16px;
+}
+
+.sma-main {
+  background: #fff;
+  border-radius: 6px;
+  padding: 16px 20px 24px;
+  box-shadow: 0 2px 10px rgba(31, 35, 41, 0.05);
+}
+
+.sma-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #f7f8fa;
+  color: #8a8f99;
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.sma-notice svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.sma-section {
+  margin-top: 18px;
+}
+
+.sma-section + .sma-section {
+  padding-top: 18px;
+  border-top: 1px solid #f2f2f2;
+}
+
+.sma-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sma-section-title {
+  position: relative;
+  padding-left: 11px;
+  color: #1f1f1f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sma-section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: #12bfc3;
+}
+
+.sma-section-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #12bfc3;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sma-row {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.sma-label {
+  padding-top: 8px;
+  color: #333;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.sma-label em {
+  margin-left: 2px;
+  color: #ff4d4f;
+  font-style: normal;
+}
+
+.sma-content {
+  min-width: 0;
+}
+
+.sma-input-wrap,
+.sma-textarea-wrap {
+  position: relative;
+}
+
+.sma-input-wrap input {
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 52px 0 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+  color: #333;
+  font-size: 12px;
+}
+
+.sma-textarea-wrap textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px 22px;
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+  color: #333;
+  font-size: 12px;
+  line-height: 18px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.sma-input-wrap input:focus,
+.sma-textarea-wrap textarea:focus {
+  outline: none;
+  border-color: #36cbcb;
+}
+
+.sma-input-wrap > span,
+.sma-textarea-wrap > span {
+  position: absolute;
+  right: 10px;
+  color: #bbb;
+  font-size: 11px;
+}
+
+.sma-input-wrap > span {
+  top: 10px;
+}
+
+.sma-textarea-wrap > span {
+  bottom: 6px;
+}
+
+.sma-hint {
+  margin: 6px 0 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.sma-radio-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 7px;
+}
+
+.sma-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #333;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sma-radio input {
+  width: 13px;
+  height: 13px;
+  accent-color: #36cbcb;
+}
+
+/* 封面图 */
+.sma-cover-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.sma-cover-box {
+  flex: 0 0 auto;
+}
+
+.sma-cover-landscape {
+  width: 302px;
+}
+
+.sma-cover-portrait {
+  width: 121px;
+}
+
+.sma-cover-banner {
+  width: 278px;
+}
+
+/* 推荐素材图：三列等分，避免第三张溢出 */
+.sma-cover-row-recommend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.sma-cover-row-recommend .sma-cover-box {
+  width: 100%;
+  height: 144px;
+}
+
+.sma-cover-row-recommend .sma-cover-trigger,
+.sma-cover-row-recommend .sma-cover-preview {
+  height: 100%;
+}
+
+.sma-cover-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 170px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 4px;
+  background: #f5f5f5;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sma-cover-trigger svg {
+  color: #999;
+}
+
+.sma-cover-trigger em {
+  color: #999;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.sma-cover-trigger:hover {
+  background: #efefef;
+  color: #12bfc3;
+}
+
+.sma-cover-trigger:hover svg {
+  color: #12bfc3;
+}
+
+.sma-cover-preview {
+  position: relative;
+  width: 100%;
+  height: 170px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.sma-cover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sma-cover-preview button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  padding: 1px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* 推荐素材图：与封面图、付费类型同列 */
+.sma-recommend-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 3px 7px 7px 7px;
+  background: #fa5151;
+  color: #fff;
+  font-size: 10px;
+  line-height: 15px;
+  vertical-align: 1px;
+}
+
+/* 推荐素材图名称下方的提示 */
+.sma-recommend-hint {
+  display: block;
+  margin: 4px 0 0;
+  color: #999;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.sma-spec-link {
+  color: #12bfc3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sma-spec-link:hover {
+  text-decoration: underline;
+}
+
+/* 付费类型 */
+.sma-pay-row {
+  display: flex;
+  gap: 12px;
+}
+
+.sma-pay-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 132px;
+  padding: 10px 8px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fff;
+  color: #666;
+  cursor: pointer;
+}
+
+.sma-pay-card strong {
+  color: #333;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sma-pay-card span {
+  color: #bbb;
+  font-size: 11px;
+}
+
+.sma-pay-card.active {
+  border-color: #36cbcb;
+  background: #f2fdfd;
+}
+
+.sma-pay-card.active strong {
+  color: #12bfc3;
+}
+
+.sma-warn {
+  margin: 10px 0 0;
+  color: #ff4d4f;
+  font-size: 11px;
+  line-height: 17px;
+}
+
+/* 右侧 */
+.sma-side {
+  position: sticky;
+  top: 64px;
+}
+
+.sma-side-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(31, 35, 41, 0.05);
+}
+
+.sma-side-tab {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #999;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sma-side-tab.active {
+  color: #12bfc3;
+  font-weight: 600;
+}
+
+.sma-preview {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(31, 35, 41, 0.05);
+}
+
+.sma-preview-tabs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #999;
+  font-size: 11px;
+}
+
+.sma-preview-tabs .active {
+  color: #333;
+  font-weight: 500;
+}
+
+.sma-phone {
+  padding: 12px 12px 16px;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.sma-phone-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  border-radius: 4px;
+  background: #e9e9e9;
+  color: #aaa;
+  font-size: 10px;
+  text-align: center;
+  padding: 0 10px;
+  overflow: hidden;
+}
+
+.sma-phone-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sma-phone-title {
+  margin-top: 10px;
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sma-phone-sub {
+  margin-top: 4px;
+  color: #999;
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sma-phone-lines {
+  margin-top: 10px;
+}
+
+.sma-phone-lines i {
+  display: block;
+  height: 6px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  background: #ececec;
+}
+
+.sma-phone-lines i:last-child {
+  width: 60%;
+}
+
+/* 底部按钮 */
+.sma-footer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 20px;
+}
+
+.sma-btn {
+  min-width: 96px;
+  height: 32px;
+  padding: 0 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  background: #fff;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sma-btn.primary {
+  border-color: #36cbcb;
+  background: #36cbcb;
+  color: #fff;
+}
+
+@media (max-width: 1080px) {
+  .sma-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sma-side {
+    display: none;
+  }
+}
