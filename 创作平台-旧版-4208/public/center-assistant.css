@@ -3,7 +3,7 @@ body.admin[data-page] #app:has(.ca-page){position:fixed;inset:var(--cc-head) 0 0
 body.admin[data-page][data-space] #workspace:has(.ca-page){margin:0;padding:0;height:100%;min-height:0;min-width:0;width:100%;max-width:none}
 body:has(.ca-page) :is(.sidebar,.support,#workspace footer){display:none!important}
 .ca-page{height:100%;background:white}
-body:not(.admin[data-space="kairos"])>#huolong-workspace{display:none!important}
+body:not(.admin[data-space="kairos"]:has(#app .ca-page))>#huolong-workspace{display:none!important}
 .ca-services-back{border-bottom:1px solid #e9ecee;padding:6px 14px;flex:none}
 .ca-shell .ca-services-back button{color:#087d81;font-weight:550;font-size:13px}
 .ca-shell,.ca-shell *{box-sizing:border-box}

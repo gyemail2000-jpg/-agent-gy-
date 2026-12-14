@@ -131,9 +131,11 @@ export function createWorkspaceHost(refresh) {
     if (origin) latest = origin
     if (!latest) latest = {label:'创作AI', path:home}
     if (changed && !full && !origin?.book) service = false
-    if (!parent || service) {
+    // Moving a live, fixed iframe into a hidden shadow tree can leave its old
+    // layout on screen in Chrome. Park it in place until the dock reopens.
+    if (!parent || service || (!full && parent.hidden)) {
       if (frame) frame.style.display = 'none'
-      if (parent) parent.style.display = ''
+      if (parent && !parent.hidden) parent.style.display = ''
       return false
     }
     if (!pending?.explicit && origin?.album && previousAlbum !== origin.album) {

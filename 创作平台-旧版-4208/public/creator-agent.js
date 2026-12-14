@@ -140,9 +140,14 @@
     const space=document.querySelector('#space-select');
     q('.context span').textContent=integrated?'整合工作台':space?.selectedOptions[0]?.textContent||'创作平台';
     syncLayout();
+    // The task module stays loaded across tabs, even when its panel is closed.
+    const showTasks=!host.hidden&&!panel.hidden&&host.dataset.mode==='task';
+    const reopening=showTasks&&taskMount.hidden;
+    taskMount.hidden=!showTasks;
     if(!host.hidden&&state==='open'){
-      if(host.dataset.mode==='task')mountTasks();
-      else ensureService();
+      if(!showTasks)ensureService();
+      else if(reopening&&tasks)tasks.then(module=>module?.refreshAI());
+      else mountTasks();
     }
   }
   function navigate(key){
