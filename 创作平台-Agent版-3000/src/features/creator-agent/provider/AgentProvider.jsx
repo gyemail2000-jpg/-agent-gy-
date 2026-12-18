@@ -26,6 +26,9 @@ import React, {
   useState,
 } from 'react'
 import { converseStream } from '../api/agentClient'
+import { PUBLISH_INTAKE_GREETING, isPublishIntakeIntent, parseAlbumIntake, intakeCard } from '../publishIntake'
+import { createHandoffSession, handoffCard, handoffAskCard, supportClosedCard } from '../serviceSupport'
+import { buildPreAuditReport, preAuditCard } from '../preAudit'
 
 const AgentContext = createContext(null)
 
@@ -111,6 +114,8 @@ const buildConversation = (scene) => ({
   createdAt: Date.now(),
   updatedAt: Date.now(),
   title: '',
+  // 后端 converse 返回的 session_id，随会话持久化，供切换会话时继承多轮上下文
+  serverSessionId: null,
 })
 
 const mergeContext = (baseCtx, overrideCtx) => {
@@ -149,13 +154,8 @@ const loadActiveId = () => {
   }
 }
 
-const loadMode = () => {
-  try {
-    const v = localStorage.getItem(LS_MODE)
-    if (v === 'sidebar' || v === 'floating' || v === 'fullscreen') return v
-  } catch { /* ignore */ }
-  return 'sidebar'
-}
+// 常驻侧边栏是唯一形态：删除形态切换后，忽略历史持久化的浮窗/全屏偏好
+const loadMode = () => 'sidebar'
 
 const loadFloatPos = () => {
   try {
@@ -192,6 +192,20 @@ export function AgentProvider({
 
   const [activeScene, setActiveScene] = useState(initialSceneRef.current)
   const [open, setOpen] = useState(false)
+  // 对话页解析出的专辑资料草稿：供「去专辑管理页面」跨场景继承
+  // 转人工会话：工单/排队状态与会话摘要，AI 自动回复在此期间暂停
+  const [handoffSession, setHandoffSession] = useState(null)
+  const [publishIntake, setPublishIntake] = useState(null)
+  const savePublishIntake = useCallback((draft) => setPublishIntake(draft), [])
+  const clearPublishIntake = useCallback(() => setPublishIntake(null), [])
+  // 侧栏「一键进对话页做 AI 预审」的信号，由工作台消费
+  const [preAuditStartSignal, setPreAuditStartSignal] = useState(0)
+  const requestPreAuditStart = useCallback(() => setPreAuditStartSignal((value) => value + 1), [])
+  const consumePreAuditStart = useCallback(() => {
+    if (!preAuditStartSignal) return false
+    setPreAuditStartSignal(0)
+    return true
+  }, [preAuditStartSignal])
 
   // ----- 多会话状态 -----
   const [conversations, setConversations] = useState(() => {
@@ -234,6 +248,8 @@ export function AgentProvider({
   useEffect(() => { activeIdRef.current = activeConversationId }, [activeConversationId])
 
   const lastRequestRef = useRef(null)
+  // 业务页入口可自带确定性答案，后端不可用时用它兜底，保证侧栏仍然给出结果
+  const fallbackReplyRef = useRef('')
   const lastSceneKeyRef = useRef(initialSceneRef.current.key)
 
   // v2 后端 session id（每次 /converse 复用；新会话由后端 meta 事件返回）
@@ -289,6 +305,13 @@ export function AgentProvider({
     catch { /* ignore */ }
   }, [floatingPos])
 
+  // ----- 内部：把后端 session id 记到当前会话（随 localStorage 持久化）-----
+  const bindServerSessionId = useCallback((sessionId) => {
+    setConversations((prev) => prev.map((c) =>
+      c.id === activeIdRef.current ? { ...c, serverSessionId: sessionId } : c
+    ))
+  }, [])
+
   // ----- 内部：更新当前会话的 messages -----
   const updateActiveMessages = useCallback((updater) => {
     setConversations((prev) => prev.map((c) => {
@@ -323,6 +346,8 @@ export function AgentProvider({
       const fresh = buildConversation(scene)
       setConversations((prev) => [...prev, fresh].slice(-MAX_CONVERSATIONS))
       setActiveConversationId(fresh.id)
+      activeIdRef.current = fresh.id  // 同步指向新会话，避免切页瞬间的消息落到旧会话
+      serverSessionIdRef.current = null  // 新会话不继承旧场景的后端 id
     } else {
       // 复用：替换场景元数据 + 重置 greeting + 给一条 meta 提示
       setConversations((prev) => prev.map((c) => {
@@ -354,6 +379,14 @@ export function AgentProvider({
   // useCallback 的依赖数组里访问到尚未初始化的 const → TDZ → 整个 Provider 抛错 → 页面空白。
   const appendDraft = useCallback((draft) => {
     updateActiveMessages((prev) => [...prev, { id: genId(), role: 'draft', draft }])
+  }, [updateActiveMessages])
+
+  /**
+   * 结构化卡片：业务页入口可插入"可选列表 / 动作按钮 / 报告说明"卡片。
+   * card 只放声明式数据（prompt / navigate / handoff），不含函数，可随会话持久化。
+   */
+  const appendCard = useCallback((card) => {
+    updateActiveMessages((prev) => [...prev, { id: genId(), role: 'card', card }])
   }, [updateActiveMessages])
 
   const markDraftApplied = useCallback((messageId) => {
@@ -396,6 +429,27 @@ export function AgentProvider({
       navigateApp('publish')
     }
   }, [navigateApp])
+
+  /** 侧栏就地执行的 AI 预审：注入当前场景上下文 → 预审中 → 已完成 + 报告卡（不依赖后端）。 */
+  const lastPreAuditReportRef = useRef(null)
+  const runPreAuditLocal = useCallback((scope = 'album', opts = {}) => {
+    const scene = activeSceneRef.current || initialSceneRef.current
+    const baseContext = scene?.getContext?.() || {}
+    const context = { ...baseContext, ...(opts.context || {}) }
+    const recheck = opts.recheck ? lastPreAuditReportRef.current : null
+    const report = buildPreAuditReport({ scope, context, preset: opts.preset || null, recheck })
+    lastPreAuditReportRef.current = report
+    const pendingId = genId()
+    updateActiveMessages((prev) => [...prev, {
+      id: pendingId, role: 'assistant', text: '预审中…正在按维度核对资料与平台规则', streaming: false,
+    }])
+    setTimeout(() => {
+      updateActiveMessages((prev) => prev.flatMap((message) => message.id === pendingId
+        ? [{ ...message, text: `已完成。${report.summary}` }, { id: genId(), role: 'card', card: preAuditCard(report) }]
+        : [message]))
+    }, 280)
+    return report
+  }, [updateActiveMessages])
 
   /**
    * 内部统一的"发送 + 接收事件流"。
@@ -448,6 +502,13 @@ export function AgentProvider({
       })
     }
 
+    // 兜底超时：本地桥接要等模型生成完才发首个 SSE 事件，超时必须覆盖整个生成耗时
+    // （脚本 localChat 用 AbortSignal.timeout(105000)，这里留 5s 余量）；收到首个事件即清除。
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null
+    const firstEventTimer = ctrl
+      ? setTimeout(() => { try { ctrl.abort() } catch { /* ignore */ } }, 110000)
+      : null
+
     try {
       await converseStream({
         sessionId: serverSessionId,
@@ -456,14 +517,17 @@ export function AgentProvider({
         userInput: text,
         pageContext: ctx,
         brandName: resolvedBrandName,
+        signal: ctrl?.signal,
         onEvent: (eventName, payload) => {
+          if (firstEventTimer) clearTimeout(firstEventTimer)
           // 宿主可复用同一条事件流（如 Agent 工作台把能力镜像到自己的对话栏）
           onEvent?.(eventName, payload)
           switch (eventName) {
             case 'meta':
-              // 后端如果新建了 session，记下 id 复用
+              // 后端如果新建了 session，记下 id 并绑定到当前会话，供切换后继承
               if (sessionId === undefined && payload?.session_id) {
                 serverSessionIdRef.current = payload.session_id
+                bindServerSessionId(payload.session_id)
               }
               break
             case 'intent':
@@ -497,9 +561,12 @@ export function AgentProvider({
               break
             case 'error': {
               const msg = payload?.message || '请求失败'
+              const fallback = fallbackReplyRef.current
               updateActiveMessages((prev) => prev.map((m) =>
                 m.id === assistantId
-                  ? { ...m, error: msg, text: m.text || `（${msg}）` }
+                  ? fallback
+                    ? { ...m, streaming: false, error: '', text: fallback }
+                    : { ...m, error: msg, text: m.text || `（${msg}）` }
                   : m
               ))
               break
@@ -516,14 +583,18 @@ export function AgentProvider({
         },
       })
     } catch (err) {
-      const msg = err?.message || '请求失败'
-      onEvent?.('error', { message: msg, stage: 'request' })
+      const msg = ctrl?.signal.aborted ? '暂时连不上创作助手，请稍后重试' : (err?.message || '请求失败')
+      const fallback = fallbackReplyRef.current
+      if (!fallback) onEvent?.('error', { message: msg, stage: 'request' })
       updateActiveMessages((prev) => prev.map((m) =>
         m.id === assistantId
-          ? { ...m, streaming: false, error: msg, text: m.text || `（请求失败：${msg}）` }
+          ? fallback
+            ? { ...m, streaming: false, error: '', text: fallback }
+            : { ...m, streaming: false, error: msg, text: m.text || `（请求失败：${msg}）` }
           : m
       ))
     } finally {
+      if (firstEventTimer) clearTimeout(firstEventTimer)
       setSending(false)
     }
 
@@ -533,7 +604,8 @@ export function AgentProvider({
 
   const send = useCallback(async (rawText, ctxOverride, options = {}) => {
     const text = (rawText || '').trim()
-    if (!text || sending) return
+    if (!text || sending || handoffSession) return
+    fallbackReplyRef.current = options.fallbackReply || ''
 
     const scene = activeSceneRef.current || initialSceneRef.current
     const profile = scene.profile || 'home'
@@ -546,14 +618,42 @@ export function AgentProvider({
       role: 'user',
       text: options.displayText || text,
       attachments: Array.isArray(options.attachments) ? options.attachments : [],
+      ...(options.welcome ? { welcome: true } : {}),
     }
     updateActiveMessages((prev) => [...prev, userMsg])
+
+    // 专辑上传场景（页面自动带入技能）：文件 / 文字就地解析，给出字段卡与【应用】回填入口
+    if (scene.skill?.id === 'album-upload') {
+      const attached = Array.isArray(ctx?.attachments) ? ctx.attachments : []
+      if (isPublishIntakeIntent(text) && !attached.length) {
+        updateActiveMessages((prev) => [...prev, {
+          id: genId(), role: 'assistant', text: PUBLISH_INTAKE_GREETING, streaming: false,
+        }])
+      } else {
+        const parsed = parseAlbumIntake({ text, attachments: attached })
+        updateActiveMessages((prev) => [...prev,
+          { id: genId(), role: 'assistant', text: parsed.summary, streaming: false },
+          { id: genId(), role: 'card', card: intakeCard(parsed) },
+        ])
+      }
+      lastRequestRef.current = null
+      return
+    }
+
+    // 业务页入口自带确定性答案时直接呈现，不等待后端，保证侧栏入口始终即时可用
+    if (options.fallbackReply) {
+      updateActiveMessages((prev) => [...prev, {
+        id: genId(), role: 'assistant', text: options.fallbackReply, streaming: false,
+      }])
+      lastRequestRef.current = null
+      return
+    }
 
     // v2 后端从 SQLite 取历史，前端不必再传；保留 lastRequestRef 用于重试
     lastRequestRef.current = { text, ctx, profile, sceneKey, userMsgId: userMsg.id, sessionId: options.sessionId }
     const assistantId = await runChat({ text, ctx, profile, sceneKey, onEvent: options.onEvent, sessionId: options.sessionId })
     if (lastRequestRef.current) lastRequestRef.current.assistantMsgId = assistantId
-  }, [sending, runChat, updateActiveMessages])
+  }, [sending, handoffSession, runChat, updateActiveMessages])
 
   const retryLast = useCallback(async () => {
     if (sending) return
@@ -572,7 +672,7 @@ export function AgentProvider({
   const resetConversation = useCallback(() => {
     updateActiveMessages([])
     setConversations((prev) => prev.map((c) =>
-      c.id === activeIdRef.current ? { ...c, title: '', updatedAt: Date.now() } : c
+      c.id === activeIdRef.current ? { ...c, title: '', serverSessionId: null, updatedAt: Date.now() } : c
     ))
     lastRequestRef.current = null
     serverSessionIdRef.current = null  // 后端新建一个 session
@@ -595,9 +695,8 @@ export function AgentProvider({
     if (!conv) return
     setActiveConversationId(id)
     lastRequestRef.current = null
-    // 注：当前实现下，切到旧会话时后端会话 id 暂时无法继承（前端会话 id ≠ 后端 sess-xxx）。
-    // 留作后续把前端 conv.id 与后端 session_id 对齐的扩展点。
-    serverSessionIdRef.current = null
+    // 继承该会话此前绑定的后端 id，让切换后继续复用多轮上下文
+    serverSessionIdRef.current = conv.serverSessionId || null
     lastSceneKeyRef.current = conv.sceneKey
   }, [])
 
@@ -618,14 +717,24 @@ export function AgentProvider({
   }, [])
 
   /**
-   * 转人工：仅做对话引导，真实工单系统/客服 IM 由后续阶段对接。
+   * 转人工：携带会话摘要生成工单/排队卡，暂停 AI 自动回复；真实工单系统/客服 IM 由后续阶段对接。
    */
   const triggerHandoff = useCallback(() => {
+    if (handoffSession) return
     const scene = activeSceneRef.current || initialSceneRef.current
-    const handoffPrompt = scene.handoff?.prompt || initialSceneRef.current.handoff.prompt
+    const session = createHandoffSession(messages, scene)
+    setHandoffSession(session)
     setOpen(true)
-    send(handoffPrompt)
-  }, [send])
+    appendCard(handoffCard(session))
+  }, [handoffSession, messages, appendCard])
+
+  const endHandoff = useCallback(() => {
+    setHandoffSession(null)
+    appendCard(supportClosedCard())
+  }, [appendCard])
+
+  const resolveSupport = useCallback(() => appendCard(supportClosedCard()), [appendCard])
+  const appendSupportAsk = useCallback(() => appendCard(handoffAskCard()), [appendCard])
 
   // ===== 跨场景回填机制（注册接口）=====
   // v2 架构下：用户发消息 → 后端 /converse → 推 fill_form 事件 → runChat 在事件里直接 appendDraft
@@ -668,12 +777,17 @@ export function AgentProvider({
 
       // 卡片
       appendDraft,
+      appendCard,
       applyDraftFields,
       markDraftApplied,
       removeMessage,
 
-      // 转人工
+      // 转人工（工单/排队状态、会话摘要、返回 AI）
+      handoffSession,
       triggerHandoff,
+      endHandoff,
+      resolveSupport,
+      appendSupportAsk,
 
       // 站内跳转
       navigateApp,
@@ -682,6 +796,17 @@ export function AgentProvider({
       registerApplyDraft,
       consumePendingDraft,
       pendingDraftSeq,
+
+      // 专辑资料解析结果的跨场景继承
+      publishIntake,
+      savePublishIntake,
+      clearPublishIntake,
+
+      // AI 预审：就地执行与一键进对话页信号
+      runPreAuditLocal,
+      preAuditStartSignal,
+      requestPreAuditStart,
+      consumePreAuditStart,
 
       // 显隐
       open,
@@ -701,9 +826,11 @@ export function AgentProvider({
       activeScene, switchScene,
       messages, sending, send, retryLast, resetConversation,
       conversations, activeConversationId, newConversation, switchConversation, deleteConversation,
-      appendDraft, applyDraftFields, markDraftApplied, removeMessage,
-      triggerHandoff, navigateApp, open,
+      appendDraft, appendCard, applyDraftFields, markDraftApplied, removeMessage,
+      triggerHandoff, endHandoff, resolveSupport, appendSupportAsk, navigateApp, open, handoffSession,
       registerApplyDraft, consumePendingDraft, pendingDraftSeq,
+      publishIntake, savePublishIntake, clearPublishIntake,
+      runPreAuditLocal, preAuditStartSignal, requestPreAuditStart, consumePreAuditStart,
       panelMode, floatingPos, resolvedShellLayout, resolvedBrandName,
     ]
   )
@@ -730,6 +857,7 @@ export function useAgentScene(scene) {
   const stablePlaceholder = scene?.placeholder
   const stableQuickJson = JSON.stringify(scene?.quickQuestions || [])
   const stableHandoffJson = JSON.stringify(scene?.handoff || null)
+  const stableSkillJson = JSON.stringify(scene?.skill || null)
 
   const stablePageActionsJson = JSON.stringify(
     (scene?.pageActions || []).map((a) => ({ label: a.label, prompt: a.prompt, intent: a.intent }))
@@ -756,16 +884,20 @@ export function useAgentScene(scene) {
       placeholder: stablePlaceholder,
       quickQuestions: JSON.parse(stableQuickJson),
       handoff: handoff,
+      skill: JSON.parse(stableSkillJson),
       pageActions: pageActionsMeta.map((a, i) => ({
         ...a,
-        onClick: (api) => actionsHandlersRef.current[i]?.(api),
+        // 只有页面动作自带 onClick 才包装；纯 prompt 动作交给面板注入预设提示词
+        ...(actionsHandlersRef.current[i]
+          ? { onClick: (api) => actionsHandlersRef.current[i](api) }
+          : {}),
       })),
       getContext: () => getContextRef.current?.(),
       getExtras: () => extrasRef.current,
     })
   }, [
     stableKey, stableProfile, stableDisplay, stableGreeting,
-    stablePlaceholder, stableQuickJson, stableHandoffJson,
+    stablePlaceholder, stableQuickJson, stableHandoffJson, stableSkillJson,
     stablePageActionsJson, switchScene,
   ])
 }

@@ -169,10 +169,10 @@ function BoltIcon() {
 function GiftIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <rect x="2.5" y="6" width="13" height="3.5" rx="1" fill="#36CBCB" />
-      <path d="M3.5 9.5V15H14.5V9.5" stroke="#36CBCB" strokeWidth="1.3" />
-      <path d="M9 6V15" stroke="#36CBCB" strokeWidth="1.3" />
-      <path d="M9 6C7 6 5.5 5 5.5 3.8C5.5 2.6 6.8 2 7.6 2.6C8.6 3.4 9 6 9 6ZM9 6C11 6 12.5 5 12.5 3.8C12.5 2.6 11.2 2 10.4 2.6C9.4 3.4 9 6 9 6Z" stroke="#36CBCB" strokeWidth="1.3" />
+      <rect x="2.5" y="6" width="13" height="3.5" rx="1" fill="#10C0D2" />
+      <path d="M3.5 9.5V15H14.5V9.5" stroke="#10C0D2" strokeWidth="1.3" />
+      <path d="M9 6V15" stroke="#10C0D2" strokeWidth="1.3" />
+      <path d="M9 6C7 6 5.5 5 5.5 3.8C5.5 2.6 6.8 2 7.6 2.6C8.6 3.4 9 6 9 6ZM9 6C11 6 12.5 5 12.5 3.8C12.5 2.6 11.2 2 10.4 2.6C9.4 3.4 9 6 9 6Z" stroke="#10C0D2" strokeWidth="1.3" />
     </svg>
   )
 }

@@ -29,7 +29,7 @@
 }
 
 .wtc-more:hover {
-  color: #36cbcb;
+  color: #10c0d2;
 }
 
 /* 顶部双指标 */
@@ -150,7 +150,7 @@
 }
 
 .wtc-btn-claim {
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
 }
 
@@ -161,7 +161,7 @@
 .wtc-btn-todo {
   background: #fff;
   border: 1px solid #b5e8e8;
-  color: #36cbcb;
+  color: #10c0d2;
 }
 
 .wtc-btn-todo:hover {

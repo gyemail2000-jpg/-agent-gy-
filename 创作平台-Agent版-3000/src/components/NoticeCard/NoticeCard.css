@@ -28,7 +28,7 @@
 }
 
 .notice-more:hover {
-  color: #36cbcb;
+  color: #10c0d2;
 }
 
 .notice-list {
@@ -48,7 +48,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #36cbcb;
+  background: #10c0d2;
   flex-shrink: 0;
   margin-top: 8px;
 }
@@ -62,7 +62,7 @@
 }
 
 .notice-item:hover .notice-text {
-  color: #36cbcb;
+  color: #10c0d2;
 }
 
 .notice-date {

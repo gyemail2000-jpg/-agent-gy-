@@ -1,0 +1,284 @@
+.adp-page {
+  min-height: calc(100vh - 48px);
+  padding: 20px 0 32px;
+}
+
+.adp-shell {
+  width: min(1200px, calc(100% - 36px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.adp-card {
+  background: #fff;
+  border: 1px solid #eef0f2;
+  border-radius: 10px;
+  padding: 16px 18px 18px;
+  box-sizing: border-box;
+}
+
+.adp-card-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b3336;
+  margin-bottom: 12px;
+}
+
+.adp-card-title svg { color: #a6b0b3; }
+
+.adp-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.adp-card-title-row .adp-card-title { margin-bottom: 0; }
+
+.adp-head-actions { display: flex; align-items: center; gap: 14px; }
+
+.adp-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid #a8e6e9;
+  border-radius: 4px;
+  background: #f2fdfd;
+  color: #00969a;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.adp-ai-btn:hover { background: #10C0D2; border-color: #10C0D2; color: #fff; }
+
+/* ===== 4 个累计指标 ===== */
+.adp-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.adp-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #eef1f2;
+  border-radius: 6px;
+  background: #fafbfb;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+
+.adp-metric:hover { border-color: #a8e6e9; }
+
+.adp-metric.active {
+  border-color: #10C0D2;
+  background: #f2fdfd;
+  box-shadow: inset 0 0 0 1px #10C0D233;
+}
+
+.adp-metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3b4749;
+}
+
+.adp-metric-label i {
+  width: 3px;
+  height: 11px;
+  border-radius: 2px;
+  background: #10C0D2;
+}
+
+.adp-metric-sub { font-size: 11px; color: #9aa4a8; }
+
+.adp-metric-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222b2d;
+  line-height: 1.2;
+}
+
+/* ===== 图表工具行 ===== */
+.adp-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 6px;
+}
+
+.adp-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #5c686b;
+}
+
+.adp-legend i {
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  background: #10C0D2;
+}
+
+.adp-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #5c686b;
+}
+
+.adp-tool-select,
+.adp-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid #e6eaea;
+  border-radius: 4px;
+  background: #fff;
+  color: #5c686b;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.adp-tool-select span { color: #9aa4a8; }
+.adp-tool-select:hover { border-color: #10C0D2; color: #00969a; }
+
+.adp-download {
+  border-color: #10C0D2;
+  background: #10C0D2;
+  color: #fff;
+  font-weight: 600;
+}
+
+.adp-download:hover { background: #0da9ba; }
+
+.adp-bars {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
+}
+
+.adp-axis-text {
+  fill: #a6b0b3;
+  font-size: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* ===== 专辑数据明细 ===== */
+.adp-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.adp-detail-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b3336;
+}
+
+.adp-link {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #10C0D2;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.adp-link:hover { color: #00969a; text-decoration: underline; }
+
+.adp-detail-desc {
+  margin: 8px 0 14px;
+  font-size: 11px;
+  color: #a6b0b3;
+}
+
+.adp-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #eef0f2;
+  border-radius: 6px;
+}
+
+.adp-table {
+  width: 100%;
+  min-width: 940px;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: #3c4749;
+  white-space: nowrap;
+}
+
+.adp-table th {
+  height: 38px;
+  padding: 0 10px;
+  background: #f7f8f9;
+  color: #7a8589;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.adp-table th svg { vertical-align: -2px; color: #b0b9bc; }
+
+.adp-table td {
+  height: 58px;
+  padding: 8px 10px;
+  border-top: 1px solid #f1f3f4;
+}
+
+.adp-table td:first-child { white-space: normal; }
+
+.adp-album-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 210px;
+}
+
+.adp-album-cell img {
+  flex-shrink: 0;
+  width: 36px;
+  height: 26px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.adp-album-cell span {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #3c4749;
+}
+
+.adp-two-line { white-space: pre-line; line-height: 1.5; color: #6d787b; }
+
+@media (max-width: 900px) {
+  .adp-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adp-tools { flex-wrap: wrap; justify-content: flex-end; }
+}

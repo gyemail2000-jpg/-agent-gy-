@@ -59,7 +59,7 @@
 
 .settlement-rule-link:hover,
 .settlement-account-note button:hover {
-  color: #36cbcb;
+  color: #10c0d2;
 }
 
 /* ===== 结算概览 ===== */
@@ -185,7 +185,7 @@
 
 .settlement-date-filter button.active {
   background: #e8ffff;
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .settlement-date-filter .date-range {
@@ -305,8 +305,8 @@
 }
 
 .settlement-pagination button.active {
-  border-color: #36CBCB;
-  color: #36CBCB;
+  border-color: #10C0D2;
+  color: #10C0D2;
 }
 
 .settlement-pagination button:disabled {
@@ -482,8 +482,8 @@
 }
 
 .withdraw-period-filter select:focus {
-  border-color: #36cbcb;
-  box-shadow: 0 0 0 2px rgba(54, 203, 203, .12);
+  border-color: #10c0d2;
+  box-shadow: 0 0 0 2px rgba(16, 192, 210, .12);
 }
 
 .withdraw-export-btn {

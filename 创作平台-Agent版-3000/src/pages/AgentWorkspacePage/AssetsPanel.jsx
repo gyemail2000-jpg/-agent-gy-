@@ -68,7 +68,7 @@ function FormatIcon({ format }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={FORMAT_ICONS[format]} /></svg>
 }
 
-export default function AssetsPanel({ assets, context, onBack, onOpen }) {
+export default function AssetsPanel({ assets, onBack, onOpen }) {
   const [format, setFormat] = useState('全部')
   const [query, setQuery] = useState('')
   const [preview, setPreview] = useState(null)
@@ -82,24 +82,24 @@ export default function AssetsPanel({ assets, context, onBack, onOpen }) {
 
   return (
     <section className="aw-assets-market" aria-labelledby="aw-assets-title">
-      <div className="aw-skill-top"><button type="button" className="aw-market-back" onClick={onBack}>← 返回对话</button><span className="aw-skill-context" title={context}>当前对象 · {context}</span></div>
+      <div className="aw-skill-top"><button type="button" className="aw-market-back" onClick={onBack}>← 返回对话</button></div>
       <header className="aw-assets-head">
-        <div><h1 id="aw-assets-title">资产与产物</h1><p>按内容形式归档工作台生成的文件、图片、视频与数据表。</p></div>
+        <div><h1 id="aw-assets-title">创作资产</h1><p>按内容形式归档工作台生成的文件、图片、视频与数据表。</p></div>
         <div className="aw-assets-summary">
-          <span>{all.length} 项产物</span>
+          <span>{all.length} 项资产</span>
           {ASSET_FORMATS.slice(1).map((item) => <span key={item}>{item} {countOf(item)}</span>)}
         </div>
       </header>
       <div className="aw-skill-toolbar">
-        <div className="aw-skill-filters" role="group" aria-label="产物内容形式">
+        <div className="aw-skill-filters" role="group" aria-label="资产内容形式">
           {ASSET_FORMATS.map((item) => <button key={item} type="button" aria-pressed={format === item} onClick={() => setFormat(item)}>{item}</button>)}
         </div>
         <span role="status">{visible.length} 项</span>
       </div>
-      <div className="aw-assets-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4 4" /></svg><input type="search" aria-label="搜索产物" placeholder="搜索文件名，如：封面、改写、留存" value={query} onChange={(event) => setQuery(event.target.value)} /></div>
+      <div className="aw-assets-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4 4" /></svg><input type="search" aria-label="搜索资产" placeholder="搜索文件名，如：封面、改写、留存" value={query} onChange={(event) => setQuery(event.target.value)} /></div>
 
       {groups.map((group) => (
-        <section className="aw-assets-group" key={group.name} aria-label={`${group.name}产物`}>
+        <section className="aw-assets-group" key={group.name} aria-label={`${group.name}资产`}>
           <div className="aw-assets-group-head"><span className="aw-assets-group-icon"><FormatIcon format={group.name} /></span><h2>{group.name}</h2><small>{group.items.length} 项</small></div>
           {group.name === '图片' || group.name === '视频' ? (
             <div className="aw-assets-media-grid">
@@ -129,7 +129,7 @@ export default function AssetsPanel({ assets, context, onBack, onOpen }) {
           )}
         </section>
       ))}
-      {!groups.length && <div className="aw-skill-empty"><strong>没有匹配的产物</strong><p>换个关键词，或切换内容形式看看。</p></div>}
+      {!groups.length && <div className="aw-skill-empty"><strong>没有匹配的资产</strong><p>换个关键词，或切换内容形式看看。</p></div>}
 
       {preview && <div className="aw-assets-preview" role="dialog" aria-label={preview.name} onClick={() => setPreview(null)}>
         <div className="aw-assets-preview-card" onClick={(event) => event.stopPropagation()}>

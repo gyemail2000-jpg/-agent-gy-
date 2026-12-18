@@ -11,7 +11,6 @@
 .aw-skill-top, .aw-skill-toolbar, .aw-skill-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .aw-market-back { padding: 6px 0; background: var(--aw-glass); color: var(--aw-muted); font-size: 13px; white-space: nowrap; }
 .aw-market-back:hover { color: var(--aw-accent); }
-.aw-skill-context { font-size: 13px; color: var(--aw-muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Skill 市场：紧凑头部，右侧搜索 */
 .aw-skill-head { flex-wrap: wrap; margin: 12px 0 14px; }

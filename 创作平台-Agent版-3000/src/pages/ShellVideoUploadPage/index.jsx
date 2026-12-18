@@ -1,4 +1,5 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { useAgent, preAuditPromptCard } from '../../features/creator-agent'
 import './ShellVideoUploadPage.css'
 
 const mockUploadedVideos = [
@@ -27,6 +28,7 @@ const mockUploadedVideos = [
 const declareOptions = ['剧情演绎，仅供娱乐', '取材网络，谨慎甄别', '个人观点，仅供参考', '未成年人请勿学习模仿', '内容由AI生成']
 
 function ShellVideoUploadPage({ album, onBack, onSubmit }) {
+  const { appendCard, setOpen, runPreAuditLocal } = useAgent()
   const [phase, setPhase] = useState('upload') // 'upload' | 'edit'
   const [videos, setVideos] = useState([])
   const [agreed, setAgreed] = useState(false)
@@ -94,6 +96,25 @@ function ShellVideoUploadPage({ album, onBack, onSubmit }) {
     updateVideo(activeExtraId, { extraImage: URL.createObjectURL(file) })
     setActiveExtraId(null)
   }
+
+  // AI 预审：就地注入本页视频资料上下文，返回报告卡，不离开页面
+  const videoContext = {
+    videoSpec: {
+      videos: videos.map((item) => ({
+        title: item.title, file: Boolean(item.fileName), cover: Boolean(item.cover), declares: Boolean(item.declares?.length),
+      })),
+      episodeOrder: videos.length > 0, subtitle: videos.length > 0,
+    },
+  }
+  const runPreAudit = () => runPreAuditLocal('video', { context: videoContext })
+  const preAuditAsked = useRef(false)
+  useEffect(() => {
+    if (preAuditAsked.current || phase !== 'edit' || !videos.length) return
+    if (!videos.every((item) => item.title.trim() && item.declares?.length)) return
+    preAuditAsked.current = true
+    appendCard(preAuditPromptCard('video', videoContext))
+    setOpen(true)
+  }, [phase, videos, appendCard, setOpen])
 
   const handleSubmit = () => {
     const invalid = videos.find((v) => !v.title.trim())
@@ -462,6 +483,7 @@ function ShellVideoUploadPage({ album, onBack, onSubmit }) {
             <div className="svu-footer">
               <button type="button" className="svu-btn" onClick={() => showToast('已保存', '草稿已保存。')}>保存草稿</button>
               <button type="button" className="svu-btn" onClick={onBack}>取消</button>
+              <button type="button" className="svu-btn" onClick={runPreAudit}>AI预审</button>
               <button type="button" className="svu-btn primary" onClick={handleSubmit}>提交</button>
             </div>
           </>

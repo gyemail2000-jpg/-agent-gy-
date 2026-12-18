@@ -1,0 +1,109 @@
+.agent-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 26px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* 气泡提示 */
+.agent-fab-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 240px;
+  padding: 9px 10px 9px 13px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E3EFF2;
+  box-shadow: 0 8px 24px #10C0D21F;
+  animation: agent-fab-hint-in .22s ease-out;
+}
+
+@keyframes agent-fab-hint-in {
+  from { opacity: 0; transform: translateY(6px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.agent-fab-hint-text {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #33474C;
+}
+
+.agent-fab-hint-close {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+  color: #9AAEB2;
+  background: transparent;
+  transition: background .15s, color .15s;
+}
+
+.agent-fab-hint-close:hover {
+  color: #5E7478;
+  background: #F1F6F7;
+}
+
+/* 主按钮 */
+.agent-fab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px 0 14px;
+  border-radius: 24px;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  background: #10C0D2;
+  box-shadow: 0 8px 22px #10C0D24D;
+  transition: transform .16s, box-shadow .16s, background .16s;
+}
+
+.agent-fab-btn:hover {
+  background: #0DA9BA;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px #10C0D259;
+}
+
+.agent-fab-btn:active {
+  transform: translateY(0);
+}
+
+.agent-fab-mascot {
+  width: 32px;
+  height: 22px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px #0A7C8826);
+}
+
+/* 提示弹出时，按钮轻微呼吸，引导点击 */
+.agent-fab.has-hint .agent-fab-btn {
+  animation: agent-fab-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes agent-fab-pulse {
+  0%, 100% { box-shadow: 0 8px 22px #10C0D24D; }
+  50% { box-shadow: 0 8px 26px #10C0D280; }
+}
+
+@media (max-width: 540px) {
+  .agent-fab {
+    right: 14px;
+    bottom: 16px;
+  }
+  .agent-fab-btn {
+    height: 44px;
+    padding: 0 16px 0 12px;
+  }
+  .agent-fab-hint {
+    max-width: 200px;
+  }
+}

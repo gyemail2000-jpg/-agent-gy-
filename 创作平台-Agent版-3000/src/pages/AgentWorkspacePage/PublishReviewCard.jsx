@@ -2,7 +2,7 @@ import React from 'react'
 import { PRECHECK_SCOPE } from './publishReview'
 import './PublishReviewCard.css'
 
-export default function PublishReviewCard({ stage = 'prompt', precheck, materials, error, busy, onReview, onApply, onPublish }) {
+export default function PublishReviewCard({ stage = 'prompt', precheck, materials, error, busy, onReview, onApply, onPublish, onPreAudit }) {
   const workLink = materials?.sourceVideoId ? `#/video-edit/${encodeURIComponent(materials.sourceVideoId)}` : ''
   return (
     <div className="aw-precheck" aria-label="发布引导">
@@ -43,6 +43,9 @@ export default function PublishReviewCard({ stage = 'prompt', precheck, material
             {workLink && <><span className="aw-precheck-note">作品链接</span><a className="aw-precheck-work-link" href={workLink}>查看作品并编辑视频 →</a></>}
             <small className="aw-precheck-note">已保存为本地作品，尚未提交到平台；链接仅在保存该作品的浏览器中可用。</small>
           </div>}
+      {['prompt', 'reviewed', 'revised'].includes(stage) && (
+        <button type="button" className="aw-preaudit-link" disabled={busy} onClick={onPreAudit}>AI预审 →</button>
+      )}
     </div>
   )
 }

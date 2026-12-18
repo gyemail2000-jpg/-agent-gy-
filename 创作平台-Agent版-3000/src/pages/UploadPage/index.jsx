@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { AskAssistant, useAgent, useAgentScene } from '../../features/creator-agent'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { AskAssistant, useAgent, useAgentScene, PUBLISH_INTAKE_SKILL, PUBLISH_INTAKE_GREETING, intakeCard, stepAdvice, preAuditPromptCard } from '../../features/creator-agent'
 import { DEMO_ALLOW_INCOMPLETE_NEXT } from '../../config/demoFlags'
 import AssociateAlbumModal from '../../components/AssociateAlbumModal'
 import {
@@ -377,7 +377,18 @@ function UploadPage({ publishType = 'album', upgradeAlbum = null, editAlbum = nu
     return true
   }
 
-  const { send, setOpen, registerApplyDraft, consumePendingDraft, pendingDraftSeq } = useAgent()
+  const { send, setOpen, appendCard, publishIntake, clearPublishIntake, runPreAuditLocal, registerApplyDraft, consumePendingDraft, pendingDraftSeq } = useAgent()
+  const videoContextRef = useRef({})
+  const preAuditAsked = useRef(false)
+  const reportVideoContext = useCallback((context) => {
+    videoContextRef.current = context
+    // 视频资料填完后，助手自动询问是否要做一次 AI 预审（只问一次）
+    if (!preAuditAsked.current && context?.videos?.length) {
+      preAuditAsked.current = true
+      appendCard(preAuditPromptCard('video', { videoSpec: context }))
+      setOpen(true)
+    }
+  }, [appendCard, setOpen])
 
   // ===== 计算 4 步骤 × 子模块进度看板（基于真实已填字段）=====
   const basicReady = !!(albumForm.title && albumForm.subTitle && albumForm.intro && albumForm.subjectType && albumForm.coverLandscape && albumForm.coverPortrait && albumForm.coverBanner)
@@ -488,12 +499,12 @@ function UploadPage({ publishType = 'album', upgradeAlbum = null, editAlbum = nu
     key: 'publish',
     profile: 'publish',
     displayName: '发布作品',
+    skill: PUBLISH_INTAKE_SKILL,
     greeting:
-      '已切到发布作品。把作品信息一次性告诉我，我会直接帮你填到左侧表单——例如：\n' +
-      '"标题《重生九零：小辣妻办厂记》，副标题"她重回九零办厂做首富"，言情题材，24 集每集 3 分钟，' +
-      '周三周五晚 8 点更新每次 2 集，男女主苏暖、陆景珩，投资成本 50 万，备案号 网微剧备字（2026）第0182号，自有版权。"\n' +
-      '我会列出识别到的字段，你点【应用】就批量回填；当然也可以单独问我每一步要填什么、合作模式区别等。',
-    placeholder: '把标题/题材/集数/更新时间/角色/成本…一次说完，我直接帮你填表',
+      '已切到发布作品，已为你带入「专辑上传」技能。' + PUBLISH_INTAKE_GREETING + '。\n' +
+      '我会列出识别到的字段（已识别 / 缺失或待确认 / 来源），你点【应用】就批量回填到左侧表单；' +
+      '也可以把作品信息一次性说出来，例如"标题《重生九零：小辣妻办厂记》，言情题材，24 集每集 3 分钟，周三周五 20:00 更新"。',
+    placeholder: '发作品文件，或粘贴标题/题材/集数/角色/成本…',
     quickQuestions: [
       '帮我填表：标题《重生九零：小辣妻办厂记》，言情题材，24 集每集 3 分钟，周三周五 20:00 更新',
       '我应该选独家还是非独家？',
@@ -512,6 +523,10 @@ function UploadPage({ publishType = 'album', upgradeAlbum = null, editAlbum = nu
         label: '提交前自查',
         prompt: '请基于我已经填写的所有信息，做一次提交前的合规自查：从真实性、价值导向、视觉风格、制作质量、推荐价值、内容厚度、商业推广 7 个维度看，哪些项可能影响过审？',
       },
+      {
+        label: 'AI预审',
+        onClick: () => runPreAuditLocal(publishType === 'short-video' || currentStep >= 4 ? 'video' : 'album'),
+      },
     ],
     handoff: {
       label: '联系人工客服',
@@ -523,6 +538,7 @@ function UploadPage({ publishType = 'album', upgradeAlbum = null, editAlbum = nu
       albumForm: albumFormRef.current,
       qualificationForm: qualificationFormRef.current,
       publishForm: publishFormRef.current,
+      videoSpec: videoContextRef.current,
     }),
   })
 
@@ -591,6 +607,11 @@ function UploadPage({ publishType = 'album', upgradeAlbum = null, editAlbum = nu
     }
     setCompletedSteps((prev) => (prev.includes(currentStep) ? prev : [...prev, currentStep]))
     setCurrentStep(currentStep + 1)
+    // 每填完一步给一次确定性建议：还缺哪些必填项、简介/标签/封面/合作信息怎么改
+    appendCard({ kind: 'notice', title: `第 ${currentStep} 步已填完`, body: stepAdvice(currentStep, { albumForm, qualificationForm, publishForm }) })
+    // 前三步专辑资料填完，自动询问是否做一次 AI 预审
+    if (currentStep === 3) appendCard(preAuditPromptCard('album'))
+    setOpen(true)
   }
 
   const handlePrev = () => {
@@ -903,6 +924,25 @@ function UploadPage({ publishType = 'album', upgradeAlbum = null, editAlbum = nu
     }
   }, [pendingDraftSeq, consumePendingDraft, setOpen])
 
+  // 首轮：自动带入「专辑上传」技能后，给出文件解析引导（确定性，不依赖后端）
+  const intakeGreeted = useRef(false)
+  useEffect(() => {
+    if (intakeGreeted.current) return
+    intakeGreeted.current = true
+    setOpen(true)
+    appendCard({ kind: 'notice', title: '专辑上传 · 文件解析', desc: PUBLISH_INTAKE_GREETING })
+  }, [appendCard, setOpen])
+
+  // 从 Agent 对话「去专辑管理页面」继承解析结果：就地给出字段卡与【应用】按钮
+  const consumedIntake = useRef(null)
+  useEffect(() => {
+    if (!publishIntake || consumedIntake.current === publishIntake.id) return
+    consumedIntake.current = publishIntake.id
+    setOpen(true)
+    appendCard(intakeCard(publishIntake, { inherited: true }))
+    clearPublishIntake()
+  }, [publishIntake, appendCard, clearPublishIntake, setOpen])
+
   /**
    * 助手发起点：用自然语言提问，让助手基于业务知识 + 当前上下文给出具体答案。
    * 助手会从内置的业务知识里取出真实规则（尺寸、字符上限、付费规则等），结合用户上下文回答。
@@ -1118,6 +1158,9 @@ function UploadPage({ publishType = 'album', upgradeAlbum = null, editAlbum = nu
                 <div className="sv-diagnose-title">诊断助手</div>
                 <div className="sv-diagnose-desc">发布前可以诊断一下作品中可能存在的质量问题，帮助您提升作品质量哦~</div>
                 <button className="sv-diagnose-btn">一键诊断</button>
+                <button className="sv-diagnose-btn" onClick={() => runPreAuditLocal('video', {
+                  context: { videoSpec: { title: svTitle, videoFile: svUploaded } },
+                })}>AI预审</button>
               </div>
             </div>
           </div>
@@ -1397,7 +1440,7 @@ function UploadPage({ publishType = 'album', upgradeAlbum = null, editAlbum = nu
                 episodesCount={albumForm.episodesCount}
               />
             )}
-            {currentStep === 4 && <StepFourContent />}
+            {currentStep === 4 && <StepFourContent onContext={reportVideoContext} />}
           </div>
         </div>
       </div>
@@ -1409,6 +1452,9 @@ function UploadPage({ publishType = 'album', upgradeAlbum = null, editAlbum = nu
         )}
         <button className="footer-btn btn-cancel" onClick={() => onBack && onBack()}>取消</button>
         <button className="footer-btn btn-draft" onClick={handleSaveDraft}>保存草稿</button>
+        {currentStep === 4 && (
+          <button className="footer-btn btn-precheck" onClick={() => runPreAuditLocal('video')}>AI预审</button>
+        )}
         <button 
           className="footer-btn btn-submit"
           onClick={handleNext}
@@ -2435,7 +2481,7 @@ function StepThreeContent({ form, updateField, episodesCount }) {
               </div>
             </div>
             <div className="form-hint-text mt-8" style={{color: '#999'}}>
-              检测到您的自媒体空间账号为<span style={{color: '#36CBCB'}}>xxxx</span>，专辑将自动同步分发。
+              检测到您的自媒体空间账号为<span style={{color: '#10C0D2'}}>xxxx</span>，专辑将自动同步分发。
             </div>
             <div className="form-hint-text form-hint-orange mt-4">
               <span className="hint-icon">
@@ -2734,7 +2780,7 @@ function StepThreeContent({ form, updateField, episodesCount }) {
 }
 
 /* 第四步内容 - 上传视频 */
-function StepFourContent() {
+function StepFourContent({ onContext }) {
   const createVideoItem = (file, id) => ({
     id,
     title: getFileBaseName(file.name),
@@ -2750,6 +2796,16 @@ function StepFourContent() {
     isHighlight: false,
   })
   const [videos, setVideos] = useState([])
+
+  // 上报精简的视频资料上下文（不含 File 对象），供侧栏 AI 预审就地注入
+  useEffect(() => {
+    onContext?.({ videos: videos.map((item) => ({
+      title: item.title,
+      file: Boolean(item.file),
+      cover: Boolean(item.cover || item.coverFile),
+      declares: Boolean(item.declares?.length || item.isOriginal),
+    })) })
+  }, [videos, onContext])
 
   const handleAddVideo = (files) => {
     const selected = Array.from(files || [])

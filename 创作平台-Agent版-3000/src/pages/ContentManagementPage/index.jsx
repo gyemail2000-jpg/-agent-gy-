@@ -301,7 +301,7 @@ const statusTabsByKind = {
   预告片专辑: ['全部', '待上架', '已上架', '已下架'],
   正片专辑: ['全部', '待上架', '已上架', '已下架'],
 }
-const albumKinds = ['全部', '剧壳专辑', '预告片专辑', '正片专辑']
+const albumKinds = ['全部', '剧壳专辑', '正片专辑']
 const reviewTabs = ['全部', '审核中', '未通过']
 
 const statusToneMap = {
@@ -340,16 +340,15 @@ function canBackfillImages(album) {
   return Boolean(album && album.albumStatus === '已上架' && Array.isArray(album.videos) && album.videos.length > 0)
 }
 
-function ContentManagementPage({ onOpenDetail, onPublish, onUploadVideo, onShellUploadVideo, onBackfillVideo, backfilledAlbum, onSupplement, onCreativeAnalysis }) {
+function ContentManagementPage({ onOpenDetail, onPublish, onUploadVideo, onShellUploadVideo, onBackfillVideo, backfilledAlbum, onSupplement }) {
   const [albumKind, setAlbumKind] = useState('全部')
   const [primaryTab, setPrimaryTab] = useState('全部')
   const [reviewTab, setReviewTab] = useState('全部')
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('最新创建时间')
-  const [aiTargetIndex, setAiTargetIndex] = useState(0)
   const [upgradeAlbum, setUpgradeAlbum] = useState(null)
   const [albumList, setAlbumList] = useState(albumRows)
-  const { send, setOpen } = useAgent()
+  const { send, setOpen, appendCard } = useAgent()
 
   // 补图页提交后回写该专辑下的封面
   useEffect(() => {
@@ -407,7 +406,7 @@ function ContentManagementPage({ onOpenDetail, onPublish, onUploadVideo, onShell
     profile: 'review',
     displayName: '内容管理',
     greeting:
-      '已切到内容管理。我会基于当前列表里的专辑状态来解释审核进展、驳回原因、合同/资料阻塞，给出处理建议。',
+      '已切到内容管理。我能帮你看懂审核进度、定位驳回卡点、补齐待完善资料、生成剧本，并告诉你哪部专辑该先处理。',
     placeholder: '问问审核进度、驳回原因、卡审、合同影响…',
     quickQuestions: [
       '哪些专辑需要我处理？',
@@ -418,7 +417,11 @@ function ContentManagementPage({ onOpenDetail, onPublish, onUploadVideo, onShell
     pageActions: [
       {
         label: '盘点待处理专辑',
-        prompt: '请基于当前列表，告诉我哪些专辑现在需要我优先处理？分别该怎么处理？',
+        prompt: '哪些专辑需要我处理？',
+      },
+      {
+        label: '专辑资料补齐',
+        onClick: () => askMissingAlbums(),
       },
     ],
     handoff: {
@@ -444,98 +447,81 @@ function ContentManagementPage({ onOpenDetail, onPublish, onUploadVideo, onShell
     send(`请解释这个专辑当前状态，并告诉我接下来要做什么。（专辑名：《${row.title}》）`)
   }
 
-  const aiTargetValue = filteredRows.length ? Math.min(aiTargetIndex, filteredRows.length - 1) : 0
-  const aiTarget = filteredRows.length ? filteredRows[aiTargetValue] : null
-  const startCreativeAnalysis = (row, options = {}) => {
-    if (row) onCreativeAnalysis?.(row, options)
+  // 审核未通过：注入提示词，并在侧栏给出定位卡点、规则与整改方案
+  const askReviewReject = (row) => {
+    setOpen(true)
+    const reason = row.message || '审核结果未通过，需按平台规则核对标题、简介与封面素材'
+    const answer = `**《${row.title}》审核未通过 · 分析结果**\n\n` +
+      `1. **未通过卡点**：${reason}\n` +
+      `2. **对应规则**：专辑查重与资料一致性规则 —— 剧名、简介、封面或正片内容与站内已有专辑高度重复时不予通过；标题与简介不得含绝对化、诱导性表述，封面与素材图需和剧集内容对应、清晰无水印。\n` +
+      `3. **整改路径**：① 若属被重复收录，先在审核提示中点「一键维权」提交确权；② 若属同名不同内容，补写差异化简介、更换封面与首集素材，明确人物关系与剧情差异；③ 重新提交审核，状态回到「审核中」后再安排上架。\n` +
+      `4. **可直接使用的改写建议**：保留主标题「${row.title}」，副标题改为一句客观描述剧情与人设差异的简介，避免与站内重复专辑的简介雷同。\n\n` +
+      `当前筛选：未通过。`
+    send(
+      `我的专辑《${row.title}》审核未通过。请帮我分析具体是哪一条没通过、对应什么规则、需要怎么改；如果涉及标题、简介或封面的改写，请直接给出改后版本。`,
+      undefined,
+      { fallbackReply: answer },
+    ).then(() => appendCard({
+      kind: 'notice',
+      title: `审核结果 · 《${row.title}》`,
+      desc: '卡点与整改方案已给出。可以直接对这部专辑做一次发布前 AI 预审，报告会带上已有的驳回结论。',
+      actions: [{
+        label: 'AI预审 →', intent: 'navigate', preAudit: true, scope: 'album',
+        context: { albumForm: { title: row.title }, reviewStatus: row.reviewStatus, message: reason },
+      }],
+    }))
+  }
+
+  // 资料待完善：补齐缺失字段
+  const askFillAlbumInfo = (row) => {
+    setOpen(true)
+    send(`我的专辑《${row.title}》资料待完善。请列出还缺哪些资料，并按平台要求生成可以直接填入的内容（标题、简介、标签等）。`)
+  }
+
+  // 便捷技能「专辑资料补齐」：返回待补齐专辑列表，选择后跳到对应专辑资料页，并给出补齐建议
+  const askMissingAlbums = () => {
+    setOpen(true)
+    const rows = filteredRows.length ? filteredRows : albumRows
+    const missing = rows.filter((row) => row.reviewStatus === '资料待完善')
+    const titles = missing.map((row) => `《${row.title}》`).join('、')
+    const answer = `**待补齐资料专辑**\n\n` +
+      `当前有 ${missing.length} 部专辑需要补齐资料：${titles || '暂无'}。\n\n` +
+      `**补齐建议**：\n` +
+      `1. 在下方列表选择一部专辑，跳转到对应专辑资料页；\n` +
+      `2. 按页面要求补齐标题、简介、封面与标签，保持剧名与简介一致、封面清晰无水印；\n` +
+      `3. 提交后状态回到「审核中」，通过后再安排上架。\n\n` +
+      `当前筛选：${primaryTab} / ${reviewTab}。`
+    send('哪些专辑需要我补齐资料', undefined, { fallbackReply: answer }).then(() => {
+      appendCard({
+        kind: 'list',
+        title: '待补齐资料专辑',
+        desc: '选择一部专辑，跳转到对应专辑资料页补齐资料。',
+        items: missing.map((row) => ({
+          label: `《${row.title}》`,
+          meta: '资料待完善',
+          navigate: `supplement/${encodeURIComponent(row.title)}`,
+        })),
+      })
+    })
   }
 
   return (
     <div className="content-management-page">
       <section className="cm-shell" aria-label="内容管理">
-        {/* 页面顶部通栏：AI 创作工作台主入口 */}
-        <section className="cm-ai-studio" aria-label="AI 创作工作台">
-          <div className="cm-ai-studio-lead">
-            <span className="cm-ai-badge">
-              <SparkleIcon />
-              AI 创作工作台
-            </span>
-          </div>
-
-          <div className="cm-ai-studio-controls">
-            <label className="cm-ai-target">
-              <span>针对专辑</span>
-              <select
-                value={aiTargetValue}
-                disabled={!filteredRows.length}
-                onChange={(event) => setAiTargetIndex(Number(event.target.value))}
-              >
-                {!filteredRows.length && <option value={0}>暂无匹配专辑</option>}
-                {filteredRows.map((row, index) => (
-                  <option key={`${row.title}-${index}`} value={index}>
-                    {row.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              className="cm-ai-action primary"
-              disabled={!aiTarget}
-              onClick={() => startCreativeAnalysis(aiTarget, { tab: 'overview' })}
-            >
-              开始创作分析 <span aria-hidden="true">→</span>
-            </button>
-            <button
-              type="button"
-              className="cm-ai-action"
-              disabled={!aiTarget}
-              onClick={() => startCreativeAnalysis(aiTarget, { tab: 'overview', scriptOpen: true })}
-            >
-              上传剧本精拆
-            </button>
-            <button
-              type="button"
-              className="cm-ai-action"
-              disabled={!aiTarget}
-              onClick={() => startCreativeAnalysis(aiTarget, { tab: 'brief' })}
-            >
-              生成下一集
-            </button>
-          </div>
-
-          <div className="cm-ai-studio-stats">
-            <button
-              type="button"
-              className="cm-ai-stat"
-              disabled={!aiTarget}
-              title="创作健康度 76/100 · 点击打开定位与数据侧写"
-              onClick={() => startCreativeAnalysis(aiTarget, { tab: 'overview' })}
-            >
-              <strong>76<em>/100</em></strong>
-            </button>
-            <button
-              type="button"
-              className="cm-ai-stat"
-              disabled={!aiTarget}
-              title="3 项可执行优化 · 点击打开优化方向清单"
-              onClick={() => startCreativeAnalysis(aiTarget, { tab: 'optimize' })}
-            >
-              <strong>3<em> 项</em></strong>
-            </button>
-            <button
-              type="button"
-              className="cm-ai-stat"
-              disabled={!aiTarget}
-              title={`第 ${(aiTarget?.updated || 0) + 1} 集创作简报 · 点击带简报去生成`}
-              onClick={() => startCreativeAnalysis(aiTarget, { tab: 'brief' })}
-            >
-              <strong>第 {(aiTarget?.updated || 0) + 1} 集</strong>
-            </button>
-          </div>
-        </section>
-
         <div className="cm-topbar">
+          <div className="cm-kind-switch" role="tablist" aria-label="专辑状态">
+            <span className="cm-kind-label">专辑状态：</span>
+            {albumKinds.map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                className={`cm-kind-btn ${albumKind === kind ? 'active' : ''}`}
+                onClick={() => switchAlbumKind(kind)}
+              >
+                {kind}
+              </button>
+            ))}
+          </div>
           <div className="cm-toolbar">
             <label className="cm-search" aria-label="搜索专辑">
               <input
@@ -558,19 +544,6 @@ function ContentManagementPage({ onOpenDetail, onPublish, onUploadVideo, onShell
         </div>
 
         <div className="cm-tabs">
-          <div className="cm-kind-switch" role="tablist" aria-label="专辑状态">
-            <span className="cm-kind-label">专辑状态：</span>
-            {albumKinds.map((kind) => (
-              <button
-                key={kind}
-                type="button"
-                className={`cm-kind-btn ${albumKind === kind ? 'active' : ''}`}
-                onClick={() => switchAlbumKind(kind)}
-              >
-                {kind}
-              </button>
-            ))}
-          </div>
           <div className="cm-primary-tabs" role="tablist" aria-label="上架状态">
             {visibleTabs.map((tab) => (
               <button
@@ -608,41 +581,40 @@ function ContentManagementPage({ onOpenDetail, onPublish, onUploadVideo, onShell
                   <button type="button" className="cm-album-title" onClick={() => onOpenDetail(row)}>
                     {row.title}
                   </button>
-                  {canBackfillImages(row) && (
-                    <button
-                      type="button"
-                      className="cm-title-backfill"
-                      onClick={() => onOpenDetail(row)}
-                    >
-                      <BackfillIcon />
-                      补传素材图
-                      <span className="cm-title-backfill-arrow">›</span>
-                    </button>
-                  )}
-                  {row.shellOnly && <span className="cm-shell-tag">剧壳</span>}
                   {row.sync && <SyncIcon />}
                   {row.reviewStatus && (
+                    <span className={`cm-status cm-status-${statusToneMap[row.reviewStatus] || 'neutral'}`}>
+                      {row.reviewStatus}
+                    </span>
+                  )}
+                  {row.reviewStatus === '未通过' && (
                     <button
                       type="button"
-                      className={`cm-status cm-status-${statusToneMap[row.reviewStatus] || 'neutral'}`}
-                      onClick={() => askAgent(row)}
+                      className="cm-ai-review"
+                      title="让 AI 分析这条审核结果具体卡在哪、怎么改"
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        askReviewReject(row)
+                      }}
                     >
-                      {row.reviewStatus}
+                      <SparkleIcon />
+                      AI 分析审核结果
                     </button>
                   )}
-                  <button
-                    type="button"
-                    className="cm-ai-chip"
-                    title="打开这部专辑的 AI 创作分析"
-                    onClick={(event) => {
-                      event.stopPropagation()
-                      startCreativeAnalysis(row, { tab: 'overview' })
-                    }}
-                  >
-                    <SparkleIcon />
-                    AI 分析
-                    <span className="cm-ai-chip-arrow" aria-hidden="true">›</span>
-                  </button>
+                  {row.reviewStatus === '资料待完善' && (
+                    <button
+                      type="button"
+                      className="cm-ai-review"
+                      title="让 AI 补齐这部专辑还缺的资料"
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        askFillAlbumInfo(row)
+                      }}
+                    >
+                      <SparkleIcon />
+                      AI 生成专辑资料
+                    </button>
+                  )}
                 </div>
                 <div className="cm-created">{row.createdAt} 创建</div>
                 {(row.playCount !== undefined || row.listCount !== undefined || row.message || row.urgeCount) && (
@@ -958,15 +930,6 @@ function UrgeTipIcon() {
       <circle cx="7" cy="7" r="5.4" fill="currentColor" />
       <path d="M7 3.8V7.3" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" />
       <circle cx="7" cy="9.8" r=".75" fill="#FFFFFF" />
-    </svg>
-  )
-}
-
-function BackfillIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="8" fill="#FA8C16" />
-      <path d="M8 11.2V5.1M8 5.1 5.5 7.6M8 5.1l2.5 2.5" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

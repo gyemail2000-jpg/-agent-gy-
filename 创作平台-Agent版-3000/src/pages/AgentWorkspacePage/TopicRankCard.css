@@ -24,7 +24,7 @@
 .aw-topic-tag.is-new { color: var(--aw-accent); background: var(--aw-soft); }
 .aw-topic-row small { color: #717a86; font-size: 12px; white-space: nowrap; }
 
-.aw-topic-pager { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--aw-line); color: #717a86; font-size: 12px; }
+.aw-topic-pager { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--aw-line); color: #717a86; font-size: 12px; }
 .aw-topic-pager > div { display: flex; align-items: center; gap: 8px; }
 .aw-topic-pager button { width: 22px; height: 22px; border: 1px solid #e6edef; border-radius: 50%; color: var(--aw-accent); background: #fff; font-size: 15px; line-height: 1; }
 .aw-topic-pager button:hover:not(:disabled) { background: var(--aw-soft); }

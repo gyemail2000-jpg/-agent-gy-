@@ -7,9 +7,9 @@
 
 :root {
   /* 浅青蓝色主题 - 匹配截图 */
-  --primary: #36CBCB;
-  --primary-light: #E6FAFA;
-  --primary-gradient: #36CBCB;
+  --primary: #10C0D2;
+  --primary-light: #E6F8FB;
+  --primary-gradient: #10C0D2;
   
   /* 文字颜色 */
   --text-primary: #333333;

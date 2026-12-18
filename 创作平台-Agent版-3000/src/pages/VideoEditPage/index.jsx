@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { readWorkrallyVideo } from '../AgentWorkspacePage/workrallyPreview'
+import { useAgent, preAuditPromptCard } from '../../features/creator-agent'
 import './VideoEditPage.css'
 
 const MAX_TOPICS = 3
@@ -20,6 +21,7 @@ const declareOptions = ['剧情演绎，仅供娱乐', '取材网络，谨慎甄
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024
 
 function VideoEditPage({ video, onBack, onSubmit }) {
+  const { appendCard, setOpen, runPreAuditLocal } = useAgent()
   const [cover, setCover] = useState(video?.cover || '')
   const [newCover, setNewCover] = useState(null)
   const [title, setTitle] = useState(video?.title || '')
@@ -92,6 +94,22 @@ function VideoEditPage({ video, onBack, onSubmit }) {
   const toggleDeclare = (option) => {
     setDeclares((prev) => (prev.includes(option) ? prev.filter((d) => d !== option) : [...prev, option]))
   }
+
+  // AI 预审：就地注入本页视频资料上下文，返回报告卡，不离开页面
+  const videoContext = {
+    videoSpec: {
+      title: title.trim(), cover: Boolean(cover || newCover), declares: declares.length > 0,
+      videoFile: Boolean(video?.sourceVideoId || videoUrl || video?.fileName), subtitle: true, episodeOrder: true,
+    },
+  }
+  const runPreAudit = () => runPreAuditLocal('video', { context: videoContext })
+  const preAuditAsked = useRef(false)
+  useEffect(() => {
+    if (preAuditAsked.current || !title.trim() || !(cover || newCover) || !declares.length) return
+    preAuditAsked.current = true
+    appendCard(preAuditPromptCard('video', videoContext))
+    setOpen(true)
+  }, [title, cover, newCover, declares, appendCard, setOpen])
 
   const handleSubmit = () => {
     if (!title.trim()) {
@@ -307,6 +325,7 @@ function VideoEditPage({ video, onBack, onSubmit }) {
 
       <div className="ve-footer">
         <button type="button" className="ve-btn" onClick={onBack}>取消</button>
+        <button type="button" className="ve-btn" onClick={runPreAudit}>AI预审</button>
         <button type="button" className="ve-btn primary" onClick={handleSubmit}>提交</button>
       </div>
     </div>

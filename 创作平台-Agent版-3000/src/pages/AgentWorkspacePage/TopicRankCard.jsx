@@ -31,7 +31,6 @@ export default function TopicRankCard({ message, update, onPick, busy }) {
         {!rows.length && <p className="aw-card-note">暂无相关方向</p>}
       </div>
       <div className="aw-topic-pager">
-        <span>共 {pages.reduce((total, list) => total + list.length, 0)} 个方向</span>
         <div>
           <button type="button" aria-label="上一页" disabled={page === 1} onClick={() => turn(page - 1)}>‹</button>
           <span>{page} / {pages.length}</span>

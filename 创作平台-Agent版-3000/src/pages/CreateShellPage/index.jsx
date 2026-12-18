@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { AskAssistant } from '../../features/creator-agent'
+import { AskAssistant, useAgent, useAgentScene, preAuditPromptCard } from '../../features/creator-agent'
 import {
   SingleImageUpload,
   MultiImageUpload,
@@ -187,6 +187,7 @@ const AUTH_RIGHTS = [
 ]
 
 function CreateShellPage({ publishType = 'collection', onShellOnly, onContinue, onUpload, onAddTrailer, onBack, supplementMode = false, editMode = false, supplementAlbum = null }) {
+  const { appendCard, setOpen: setAgentOpen, runPreAuditLocal } = useAgent()
   const [form, setForm] = useState(initialForm)
   const [albumForm, setAlbumForm] = useState(initialAlbumForm)
   // 补充专辑资料：剧壳基础资料已填，直接从第 2 步「合作信息」开始
@@ -203,6 +204,36 @@ function CreateShellPage({ publishType = 'collection', onShellOnly, onContinue, 
   const maxStep = steps.length
   const stepKeyOf = (id) => steps.find((s) => s.id === id)?.key
   const currentKey = stepKeyOf(step)
+  const isPublishStep = currentKey === 'publish'
+
+  // AI 预审：注册发布场景，侧栏动作条可就地注入本页表单上下文并给出报告卡
+  useAgentScene({
+    key: 'createShell',
+    profile: 'publish',
+    displayName: '创建专辑 / 剧壳',
+    pageActions: [
+      { label: 'AI预审', onClick: () => runPreAuditLocal(currentKey === 'video' ? 'video' : 'album') },
+    ],
+    getContext: () => ({
+      currentStep: step,
+      albumForm: {
+        title: form.title, subTitle: form.subTitle, intro: form.intro,
+        coverLandscape: Boolean(form.coverLandscape), coverPortrait: Boolean(form.coverPortrait),
+        episodesCount: form.episodesCount, subjectType: albumForm.subjectType, episodeDuration: albumForm.episodeDuration,
+      },
+      qualificationForm: { cost: albumForm.cost, recordNumber: albumForm.recordNumber },
+      publishForm: { coopNature: form.cooperationNature },
+    }),
+  })
+
+  // 资料填完进入最后阶段时，助手自动询问是否做一次 AI 预审（只问一次）
+  const preAuditAsked = useRef(false)
+  useEffect(() => {
+    if (preAuditAsked.current || !isPublishStep) return
+    preAuditAsked.current = true
+    appendCard(preAuditPromptCard('album'))
+    setAgentOpen(true)
+  }, [isPublishStep, appendCard, setAgentOpen])
 
   const updateField = (field, value) => {
     setForm((previous) => ({ ...previous, [field]: value }))
@@ -537,7 +568,10 @@ function CreateShellPage({ publishType = 'collection', onShellOnly, onContinue, 
         )}
         <button className="footer-btn btn-cancel" onClick={() => onBack && onBack()}>取消</button>
         {!editMode && <button className="footer-btn btn-draft">保存草稿</button>}
-        {!supplementMode && !editMode && (
+        {isPublishStep && (
+          <button className="footer-btn btn-precheck" onClick={() => runPreAuditLocal('album')}>AI预审</button>
+        )}
+        {!supplementMode && !editMode && !isPublishStep && (
           <>
             <button className="footer-btn btn-secondary-action" onClick={handleShellOnly}>
               仅创建剧壳

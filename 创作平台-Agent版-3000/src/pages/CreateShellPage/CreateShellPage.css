@@ -64,7 +64,7 @@
 }
 
 .shell-step.active span {
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
 }
 
@@ -106,11 +106,11 @@
 
 /* ===== 步骤条：已完成 / 可点击 ===== */
 .shell-step.done {
-  color: #36cbcb;
+  color: #10c0d2;
 }
 
 .shell-step.done span {
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
 }
 
@@ -119,7 +119,7 @@
 }
 
 .shell-step.clickable:hover {
-  color: #36cbcb;
+  color: #10c0d2;
 }
 
 .shell-block-title {
@@ -136,7 +136,7 @@
   width: 3px;
   height: 15px;
   border-radius: 2px;
-  background: #36cbcb;
+  background: #10c0d2;
 }
 
 .shell-row {
@@ -193,7 +193,7 @@
 .shell-count-input textarea:focus,
 .shell-suffix-input input:focus {
   outline: none;
-  border-color: #36cbcb;
+  border-color: #10c0d2;
 }
 
 .shell-count-input > span,
@@ -232,7 +232,7 @@
   border: 1px dashed #b5e8e8;
   border-radius: 5px;
   background: #f5ffff;
-  color: #36cbcb;
+  color: #10c0d2;
   cursor: pointer;
   transition: all .15s;
 }
@@ -246,7 +246,7 @@
 .shell-cover.selected,
 .shell-cover-portrait.selected {
   border-style: solid;
-  border-color: #36cbcb;
+  border-color: #10c0d2;
   background: #e6fffb;
   color: #13a8a8;
 }
@@ -304,7 +304,7 @@
 }
 
 .shell-radio.selected i {
-  border: 4px solid #36cbcb;
+  border: 4px solid #10c0d2;
 }
 
 .shell-row-hint {
@@ -349,7 +349,7 @@
 
 .shell-option-card:hover,
 .shell-option-card.selected {
-  border-color: #36cbcb;
+  border-color: #10c0d2;
   background: #f3ffff;
 }
 
@@ -392,7 +392,7 @@
 }
 
 .shell-btn-primary {
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
 }
 
@@ -549,7 +549,7 @@
   height: 42px;
   margin: 0 auto 14px;
   border-radius: 50%;
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
   display: flex;
   align-items: center;
@@ -600,12 +600,12 @@
 }
 
 .shell-day-chip:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   color: #12ABAB;
 }
 
 .shell-day-chip.active {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #EAF9F9;
   color: #12ABAB;
 }
@@ -629,8 +629,8 @@
 
 .shell-select-wrap select:focus {
   outline: none;
-  border-color: #36CBCB;
-  box-shadow: 0 0 0 2px rgba(54, 203, 203, 0.12);
+  border-color: #10C0D2;
+  box-shadow: 0 0 0 2px rgba(16, 192, 210, 0.12);
 }
 
 .shell-upload-trigger {
@@ -650,7 +650,7 @@
 }
 
 .shell-upload-trigger:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #EFFFFF;
 }
 
@@ -697,8 +697,8 @@
 
 .shell-text-input:focus {
   outline: none;
-  border-color: #36CBCB;
-  box-shadow: 0 0 0 2px rgba(54, 203, 203, 0.12);
+  border-color: #10C0D2;
+  box-shadow: 0 0 0 2px rgba(16, 192, 210, 0.12);
 }
 
 .shell-checkbox-row {
@@ -714,7 +714,7 @@
   width: 14px;
   height: 14px;
   cursor: pointer;
-  accent-color: #36CBCB;
+  accent-color: #10C0D2;
 }
 
 .shell-role-box {
@@ -784,7 +784,7 @@
 .shell-sub-block-title {
   margin: 20px 0 12px;
   padding-left: 10px;
-  border-left: 3px solid #36CBCB;
+  border-left: 3px solid #10C0D2;
   color: #333333;
   font-size: 13px;
   font-weight: 600;
@@ -803,7 +803,7 @@
 }
 
 .shell-add-role:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #EFFFFF;
 }
 
@@ -838,7 +838,7 @@
 }
 
 .shell-switch.on {
-  background: #36CBCB;
+  background: #10C0D2;
 }
 
 .shell-switch-knob {
@@ -952,7 +952,7 @@
 }
 
 .shell-multi-option input {
-  accent-color: #36CBCB;
+  accent-color: #10C0D2;
 }
 
 .shell-clear-link {
@@ -988,8 +988,8 @@
 
 .shell-time-input:focus {
   outline: none;
-  border-color: #36CBCB;
-  box-shadow: 0 0 0 2px rgba(54, 203, 203, .12);
+  border-color: #10C0D2;
+  box-shadow: 0 0 0 2px rgba(16, 192, 210, .12);
 }
 
 .shell-time-icon {
@@ -1061,7 +1061,7 @@
 }
 
 .shell-multi-thumb:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #EFFFFF;
 }
 
@@ -1078,12 +1078,12 @@
 
 .shell-multi-thumb.selected {
   border-style: solid;
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #EFFFFF;
 }
 
 .shell-multi-thumb.selected b {
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .shell-multi-thumb-remove {
@@ -1216,8 +1216,8 @@
 /* 底部按钮：次要操作 / 禁用态 */
 .footer-btn.btn-secondary-action {
   background: #FFFFFF;
-  border: 1px solid #36CBCB;
-  color: #36CBCB;
+  border: 1px solid #10C0D2;
+  color: #10C0D2;
 }
 
 .footer-btn.btn-secondary-action:hover:not(:disabled) {
@@ -1302,7 +1302,7 @@
   height: 14px;
   margin: 0;
   cursor: pointer;
-  accent-color: #36CBCB;
+  accent-color: #10C0D2;
 }
 
 .auth-right-info {
@@ -1322,8 +1322,8 @@
 }
 
 .auth-right-info:hover {
-  border-color: #36CBCB;
-  color: #36CBCB;
+  border-color: #10C0D2;
+  color: #10C0D2;
 }
 
 /* ===== 封面图第二行：榜单封面图 + 横版卡片图 ===== */
@@ -1405,7 +1405,7 @@
 }
 
 .topic-chip.is-selected {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #F2FEFE;
   color: #12ABAB;
 }
@@ -1441,11 +1441,11 @@
 }
 
 .content-type-group .form-radio-item input[type="radio"]:checked {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
 }
 
 .content-type-group .form-radio-item input[type="radio"]:checked::after {
   width: 10px;
   height: 10px;
-  background-color: #36CBCB;
+  background-color: #10C0D2;
 }

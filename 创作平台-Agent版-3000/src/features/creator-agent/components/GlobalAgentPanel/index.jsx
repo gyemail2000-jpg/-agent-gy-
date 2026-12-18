@@ -7,6 +7,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAgent } from '../../provider/AgentProvider'
 import { renderMarkdown } from '../markdown'
+import { SUPPORT_ROUND_LIMIT, countSupportRounds, shouldEarlyHandoff } from '../../serviceSupport'
 import './GlobalAgentPanel.css'
 
 // 侧边模式尺寸限制
@@ -35,7 +36,7 @@ function loadSize() {
   }
 }
 
-function GlobalAgentPanel({ supportActions }) {
+function GlobalAgentPanel({ supportActions, onJumpToAgent, onOpenAgentConversation }) {
   const {
     activeScene,
     messages,
@@ -44,27 +45,23 @@ function GlobalAgentPanel({ supportActions }) {
     retryLast,
     resetConversation,
     triggerHandoff,
+    handoffSession,
+    endHandoff,
+    resolveSupport,
+    appendSupportAsk,
     open,
     setOpen,
     // 多会话
-    conversations,
     activeConversationId,
-    newConversation,
-    switchConversation,
-    deleteConversation,
     // 形态
     panelMode,
-    setPanelMode,
     floatingPos,
     setFloatingPos,
     shellLayout,
-    brandName,
   } = useAgent()
 
   const [inputValue, setInputValue] = useState('')
   const [extrasOpen, setExtrasOpen] = useState(false)
-  const [modeMenuOpen, setModeMenuOpen] = useState(false)
-  const [historyOpen, setHistoryOpen] = useState(false)
   const [pendingAttachments, setPendingAttachments] = useState([])
   const [attachmentError, setAttachmentError] = useState('')
   const chatRef = useRef(null)
@@ -236,27 +233,20 @@ function GlobalAgentPanel({ supportActions }) {
     el.scrollTop = el.scrollHeight
   }, [activeConversationId])
 
-  // ===== 关菜单：点其它地方关闭 =====
-  useEffect(() => {
-    if (!modeMenuOpen && !historyOpen) return
-    const onDoc = (e) => {
-      if (e.target.closest('.ga-mode-menu, .ga-mode-trigger, .ga-history-panel, .ga-history-trigger')) return
-      setModeMenuOpen(false)
-      setHistoryOpen(false)
-    }
-    document.addEventListener('mousedown', onDoc)
-    return () => document.removeEventListener('mousedown', onDoc)
-  }, [modeMenuOpen, historyOpen])
-
   const handleSubmit = (event) => {
     event.preventDefault()
-    if ((!inputValue.trim() && pendingAttachments.length === 0) || sending) return
+    if ((!inputValue.trim() && pendingAttachments.length === 0) || sending || handoffSession) return
     const attachments = pendingAttachments
     const text = inputValue.trim() || `请扫描我上传的 ${attachments.length} 个材料，并指出关键信息、风险点和下一步处理建议。`
     const attachmentContext = buildAttachmentContext(attachments)
     setInputValue('')
     setPendingAttachments([])
     setAttachmentError('')
+    // 主动要求转人工或涉及敏感争议：不受 3 轮限制
+    if (shouldEarlyHandoff(text)) {
+      triggerHandoff()
+      return
+    }
     send(text, { attachments: attachmentContext }, {
       attachments: attachmentContext.map(({ contentText, ...item }) => item),
     })
@@ -274,7 +264,18 @@ function GlobalAgentPanel({ supportActions }) {
   const extras = activeScene?.getExtras?.()
   const lastMessage = messages[messages.length - 1]
   const showRetry = !sending && lastMessage?.role === 'assistant' && lastMessage?.error
-  const canSend = !sending && (inputValue.trim() || pendingAttachments.length > 0)
+  const canSend = !sending && !handoffSession && (inputValue.trim() || pendingAttachments.length > 0)
+  // 客服流程：只统计「用户有效提问 → AI 有效回复」的配对，欢迎语 / 寒暄 / 重复追问不计轮
+  const supportRounds = countSupportRounds(messages)
+  const showHumanSupport = supportRounds >= SUPPORT_ROUND_LIMIT && !handoffSession
+
+  // 3 轮后自动给询问卡（同一客服会话只插入一次）
+  useEffect(() => {
+    if (!showHumanSupport) return
+    const boundary = messages.findLastIndex((m) => m.role === 'card' && m.card?.kind === 'support')
+    const asked = messages.slice(boundary + 1).some((m) => m.role === 'card' && m.card?.kind === 'handoff-ask')
+    if (!asked) appendSupportAsk?.()
+  }, [showHumanSupport, messages, appendSupportAsk])
 
   const handlePickFiles = () => {
     fileInputRef.current?.click()
@@ -329,47 +330,23 @@ function GlobalAgentPanel({ supportActions }) {
             <img src="/assets/creator-mascot.png" alt="" />
           </div>
           <div className="ga-titles">
-            <h2>{brandName}</h2>
+            <h2>创作 Agent</h2>
             {activeScene?.displayName && (
               <span className="ga-scene-tag">{activeScene.displayName}</span>
             )}
           </div>
         </div>
         <div className="ga-header-actions">
-          <div className="ga-popover-anchor">
-            <button
-              type="button"
-              className={`ga-icon-btn ga-mini ga-mode-trigger ${modeMenuOpen ? 'is-active' : ''}`}
-              title="切换形态"
-              onClick={() => { setModeMenuOpen((v) => !v); setHistoryOpen(false) }}
-            >
-              {panelMode === 'sidebar' && <ModeSidebarIcon />}
-              {panelMode === 'floating' && <ModeFloatingIcon />}
-              {panelMode === 'fullscreen' && <ModeFullscreenIcon />}
+          {onJumpToAgent && (
+            <button type="button" className="ga-open-agent" title="打开 Agent 主页面" onClick={onJumpToAgent}>
+              打开 Agent
             </button>
-            {modeMenuOpen && (
-              <ModeMenu
-                current={panelMode}
-                onPick={(mode) => { setPanelMode(mode); setModeMenuOpen(false) }}
-              />
-            )}
-          </div>
-
+          )}
           <button
             type="button"
-            className="ga-icon-btn ga-mini"
-            title="清空当前对话"
-            onClick={resetConversation}
-            disabled={sending}
-          >
-            <ClearIcon />
-          </button>
-
-          <button
-            type="button"
-            className={`ga-icon-btn ga-mini ga-history-trigger ${historyOpen ? 'is-active' : ''}`}
+            className="ga-icon-btn ga-mini ga-history-trigger"
             title="历史对话"
-            onClick={() => { setHistoryOpen((v) => !v); setModeMenuOpen(false) }}
+            onClick={() => onOpenAgentConversation?.()}
           >
             <HistoryIcon />
           </button>
@@ -384,17 +361,6 @@ function GlobalAgentPanel({ supportActions }) {
           </button>
         </div>
       </header>
-
-      {/* 历史对话面板：直接挂在 panel 上，独立定位避免被按钮位置牵制 */}
-      {historyOpen && (
-        <HistoryPanel
-          conversations={conversations}
-          activeId={activeConversationId}
-          onPick={(id) => { switchConversation(id); setHistoryOpen(false) }}
-          onDelete={(id) => deleteConversation(id)}
-          onNew={() => { newConversation(); setHistoryOpen(false) }}
-        />
-      )}
 
       {extras && (
         <div className="ga-toolstrip">
@@ -426,8 +392,12 @@ function GlobalAgentPanel({ supportActions }) {
         )}
       </section>
 
-      {(pageActions.length > 0 || handoff || supportActions) && (
+      {(handoffSession || pageActions.length > 0 || handoff || supportActions) && (
         <div className="ga-actions-bar">
+          {handoffSession ? (
+            <button type="button" className="ga-action intent-handoff" onClick={endHandoff}>返回 AI 助手</button>
+          ) : (
+          <>
           {pageActions.map((action) => (
             <button
               key={action.label}
@@ -449,10 +419,29 @@ function GlobalAgentPanel({ supportActions }) {
             </button>
           ))}
           {supportActions}
+          {showHumanSupport && (
+            <button
+              type="button"
+              className="ga-action intent-handoff"
+              disabled={sending}
+              onClick={() => triggerHandoff()}
+            >
+              转人工
+            </button>
+          )}
+          </>
+          )}
         </div>
       )}
 
       <form className="ga-input" onSubmit={handleSubmit}>
+        {activeScene?.skill && (
+          <div className="ga-scene-skill" aria-label="当前技能">
+            <span className="ga-scene-skill-icon">✦</span>
+            <strong>{activeScene.skill.title}</strong>
+            <small title={activeScene.skill.desc}>{activeScene.skill.desc}</small>
+          </div>
+        )}
         {pendingAttachments.length > 0 && (
           <div className="ga-attachments">
             {pendingAttachments.map((item) => (
@@ -483,7 +472,7 @@ function GlobalAgentPanel({ supportActions }) {
             type="button"
             className="ga-attach-btn"
             onClick={handlePickFiles}
-            disabled={sending || pendingAttachments.length >= MAX_ATTACHMENTS}
+            disabled={sending || Boolean(handoffSession) || pendingAttachments.length >= MAX_ATTACHMENTS}
             title="上传图片或文件给助手扫描"
           >
             <AttachmentIcon />
@@ -492,12 +481,14 @@ function GlobalAgentPanel({ supportActions }) {
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             placeholder={
-              pendingAttachments.length > 0
-                ? '输入扫描要求，或直接发送…'
-                : activeScene?.placeholder || '问问当前页面的状态、规则或下一步该做什么…'
+              handoffSession
+                ? '人工客服处理中，点上方「返回 AI 助手」后可继续提问…'
+                : pendingAttachments.length > 0
+                  ? '输入扫描要求，或直接发送…'
+                  : activeScene?.placeholder || '问问当前页面的状态、规则或下一步该做什么…'
             }
             rows={2}
-            disabled={sending}
+            disabled={sending || Boolean(handoffSession)}
             onKeyDown={onKeyDown}
           />
           <button type="submit" disabled={!canSend}>
@@ -586,7 +577,6 @@ function ModeMenu({ current, onPick }) {
   const items = [
     { key: 'sidebar', label: '侧边栏', Icon: ModeSidebarIcon },
     { key: 'floating', label: '浮窗', Icon: ModeFloatingIcon },
-    { key: 'fullscreen', label: '全屏', Icon: ModeFullscreenIcon },
   ]
   return (
     <div className="ga-mode-menu" role="menu">
@@ -766,6 +756,9 @@ function Message({ message }) {
   if (message.role === 'draft') {
     return <DraftCard message={message} />
   }
+  if (message.role === 'card') {
+    return <AgentCard message={message} />
+  }
   if (message.role === 'assistant') {
     return <AssistantMessage message={message} />
   }
@@ -779,6 +772,62 @@ function Message({ message }) {
               <AttachmentIcon />
               {item.name}
             </span>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ===== 业务页注入的结构化卡片：可选列表 / 动作按钮 / 说明文本 =====
+function AgentCard({ message }) {
+  const { send, navigateApp, triggerHandoff, endHandoff, resolveSupport, applyDraftFields, runPreAuditLocal } = useAgent()
+  const card = message.card || {}
+  const items = Array.isArray(card.items) ? card.items : []
+  const actions = Array.isArray(card.actions) ? card.actions : []
+
+  const run = (item) => {
+    if (item.handoff) return triggerHandoff()
+    if (item.handoffBack) return endHandoff()
+    if (item.supportResolved) return resolveSupport()
+    if (item.preAudit) return runPreAuditLocal(item.scope || 'album', { context: item.context || {}, recheck: item.recheck })
+    if (item.apply) return applyDraftFields(item.fields || [])
+    if (item.navigate) return navigateApp(item.navigate)
+    if (item.prompt) return send(item.prompt, undefined, { fallbackReply: item.fallbackReply || '' })
+  }
+
+  return (
+    <div className={`ga-agent-card ga-agent-card-${card.kind || 'notice'}`}>
+      {card.title && <div className="ga-agent-card-title">{card.title}</div>}
+      {card.desc && <div className="ga-agent-card-desc">{card.desc}</div>}
+      {card.body && <div className="ga-agent-card-body agent-md">{renderMarkdown(card.body)}</div>}
+      {items.length > 0 && (
+        <div className="ga-agent-card-items">
+          {items.map((item, i) => (
+            <button
+              type="button"
+              className="ga-agent-card-item"
+              key={`${item.label}-${i}`}
+              onClick={() => run(item)}
+            >
+              <span>{item.label}</span>
+              {item.meta && <em>{item.meta}</em>}
+              <i>›</i>
+            </button>
+          ))}
+        </div>
+      )}
+      {actions.length > 0 && (
+        <div className="ga-agent-card-actions">
+          {actions.map((action, i) => (
+            <button
+              type="button"
+              className={`ga-action ${action.intent ? `intent-${action.intent}` : ''}`}
+              key={`${action.label}-${i}`}
+              onClick={() => run(action)}
+            >
+              {action.label}
+            </button>
           ))}
         </div>
       )}

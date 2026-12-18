@@ -554,7 +554,7 @@ function deriveVideos(videos, album, episodes) {
 
 const RAIL_ENTRIES = [
   { id: 'skill', label: 'Skill 市场', card: 'market', text: '这是可用的 Skill 市场，运行后结果会留在本次对话里。' },
-  { id: 'assets', label: '资产与产物', card: 'assets', text: '这是当前版本归档的资产与产物，可直接打开或复制。' },
+  { id: 'assets', label: '创作资产', card: 'assets', text: '这是当前版本归档的创作资产，可直接打开或复制。' },
 ]
 
 const SKILLS = [
@@ -741,7 +741,7 @@ function MessageCard({
     return (
       <div className="ca-card ca-wide-card">
         <div className="ca-card-head">
-          <span className="ca-card-title">资产与产物</span>
+          <span className="ca-card-title">创作资产</span>
           <label className="ca-asset-version">
             <select value={assetVersionId} onChange={(e) => onAssetVersionChange?.(e.target.value)}>
               {assetVersions.map((v) => <option key={v.id} value={v.id}>{v.label}</option>)}
@@ -1066,7 +1066,7 @@ export default function CreativeAnalysisModal({
     }
     if (asset.action === 'script') { setScriptOpen(true); return }
     if (asset.action === 'writeback') { setWritebackPreview(assetVersion.optimizations[0]); return }
-    if (asset.action === 'handoff') openHandoff('资产与产物 · 上下文数据包', `携带${assetVersion.label}的定位与下一集简报`)
+    if (asset.action === 'handoff') openHandoff('创作资产 · 上下文数据包', `携带${assetVersion.label}的定位与下一集简报`)
   }
 
   const copyAsset = (asset) => {

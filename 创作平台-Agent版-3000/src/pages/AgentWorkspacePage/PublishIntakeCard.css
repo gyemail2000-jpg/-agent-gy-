@@ -1,0 +1,20 @@
+.aw-intake-card { max-width: 100%; }
+.aw-intake-section { margin-top: 12px; }
+.aw-intake-section h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 7px; color: var(--aw-muted); font-size: 12px; font-weight: 600; }
+.aw-intake-section h4 span { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; color: #fff; background: var(--aw-primary); font-size: 11px; }
+.aw-intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.aw-intake-field { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 6px 9px; border: 1px solid var(--aw-line); border-radius: 8px; background: var(--aw-soft); font-size: 12px; }
+.aw-intake-field > span { flex: none; color: var(--aw-muted); }
+.aw-intake-field > strong { min-width: 0; overflow: hidden; color: var(--aw-ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.aw-intake-missing { display: flex; flex-wrap: wrap; gap: 6px; }
+.aw-intake-missing > span { padding: 4px 9px; border: 1px dashed var(--aw-tint-border); border-radius: 999px; color: var(--aw-accent); font-size: 12px; }
+.aw-intake-section .aw-card-note { margin: 0; }
+.aw-intake-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.aw-intake-actions .aw-action { margin-top: 0; }
+.aw-intake-secondary { padding: 7px 12px; border: 1px solid var(--aw-line); border-radius: 8px; color: var(--aw-ink); background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.aw-intake-secondary:hover { border-color: var(--aw-primary); color: var(--aw-primary); }
+.aw-intake-secondary:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 730px) {
+  .aw-intake-fields { grid-template-columns: minmax(0, 1fr); }
+}

@@ -28,10 +28,10 @@
 .ipw-cat { position: relative; flex: 0 0 auto; padding: 0 0 10px; color: #4E5969; font-size: 12px; white-space: nowrap; }
 .ipw-cat:hover { color: #007e82; }
 .ipw-cat.is-active { color: #007e82; font-weight: 600; }
-.ipw-cat.is-active::after { position: absolute; content: ''; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #36CBCB; }
+.ipw-cat.is-active::after { position: absolute; content: ''; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #10C0D2; }
 .ipw-tools { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; padding-bottom: 8px; }
 .ipw-search { display: flex; align-items: center; gap: 6px; width: 178px; height: 30px; padding: 0 10px; border: 1px solid #E5E6EB; border-radius: 15px; background: #fff; color: #86909C; }
-.ipw-search:focus-within { border-color: #36CBCB; }
+.ipw-search:focus-within { border-color: #10C0D2; }
 .ipw-search input { flex: 1; min-width: 0; border: 0; outline: 0; color: #1D2129; background: transparent; font: inherit; font-size: 12px; }
 .ipw-search input::placeholder { color: #A9B0B8; }
 .ipw-search button { color: #86909C; font-size: 15px; line-height: 1; }
@@ -72,18 +72,18 @@
 .ipw-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 16px; border-radius: 6px; color: #fff; background: #00888b; font-size: 13px; font-weight: 600; }
 .ipw-primary:hover { filter: brightness(.95); }
 .ipw-ghost { height: 34px; padding: 0 16px; border: 1px solid #E5E6EB; border-radius: 6px; color: #4E5969; font-size: 12px; }
-.ipw-ghost:hover { border-color: #36CBCB; color: #007e82; }
+.ipw-ghost:hover { border-color: #10C0D2; color: #007e82; }
 
 .ipw-form { display: grid; gap: 12px; margin-top: 18px; }
 .ipw-form label, .ipw-cover-field > span { display: block; min-width: 0; color: #4E5969; font-size: 12px; font-weight: 600; }
 .ipw-cover-field > span { margin-bottom: 6px; }
 .ipw-form .required { color: #FF4D4F; font-size: 12px; vertical-align: super; margin-left: 1px; }
 .ipw-form input, .ipw-form select, .ipw-form textarea { display: block; margin-top: 6px; width: 100%; padding: 8px 10px; border: 1px solid #E5E6EB; border-radius: 6px; color: #1D2129; background: #fff; font: inherit; font-size: 12px; font-weight: 400; resize: vertical; }
-.ipw-form input:focus, .ipw-form select:focus, .ipw-form textarea:focus { outline: none; border-color: #36CBCB; }
+.ipw-form input:focus, .ipw-form select:focus, .ipw-form textarea:focus { outline: none; border-color: #10C0D2; }
 .ipw-form input::placeholder, .ipw-form textarea::placeholder { color: #A9B0B8; }
 .ipw-cover-choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .ipw-cover-choices button { width: 44px; height: 60px; overflow: hidden; border: 1px solid #E5E6EB; border-radius: 6px; }
-.ipw-cover-choices button.is-active { border: 2px solid #36CBCB; box-shadow: 0 2px 8px rgba(12, 140, 158, .16); }
+.ipw-cover-choices button.is-active { border: 2px solid #10C0D2; box-shadow: 0 2px 8px rgba(12, 140, 158, .16); }
 .ipw-cover-choices img { width: 100%; height: 100%; object-fit: cover; }
 .ipw-form-error { color: #FF4D4F; font-size: 12px; }
 .ipw-form-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }

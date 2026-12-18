@@ -151,7 +151,7 @@
 .aie-input-wrap input:focus,
 .aie-textarea-wrap textarea:focus {
   outline: none;
-  border-color: #36cbcb;
+  border-color: #10c0d2;
 }
 
 .aie-input-wrap > span,
@@ -394,7 +394,7 @@
 }
 
 .aie-pay-card.active {
-  border-color: #36cbcb;
+  border-color: #10c0d2;
   background: #f2fdfd;
 }
 
@@ -543,7 +543,7 @@
 }
 
 .aie-btn.primary {
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
 }
 

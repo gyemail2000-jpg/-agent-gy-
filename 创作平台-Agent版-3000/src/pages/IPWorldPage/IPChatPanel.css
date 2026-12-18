@@ -22,7 +22,7 @@
 .ipc-typing { color: #6b7580; font-size: 11px; }
 .ipc-input { position: relative; flex: 0 0 auto; padding: 10px 12px 12px; border-top: 1px solid #F0F1F3; background: #fff; }
 .ipc-input textarea { width: 100%; min-height: 54px; padding: 8px 10px; border: 1px solid #E5E6EB; border-radius: 8px; color: #1D2129; font: inherit; font-size: 12px; resize: vertical; }
-.ipc-input textarea:focus { outline: none; border-color: #36CBCB; }
+.ipc-input textarea:focus { outline: none; border-color: #10C0D2; }
 .ipc-input textarea::placeholder { color: #A9B0B8; }
 .ipc-input-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
 .ipc-library-btn { color: #6b7580; font-size: 11px; }
@@ -35,7 +35,7 @@
 .ipc-library-head button { color: #6b7580; font-size: 15px; line-height: 1; }
 .ipc-library-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .ipc-library-list button { padding: 3px 8px; border: 1px solid #E8F0F1; border-radius: 12px; color: #007e82; background: #F5FDFD; font-size: 11px; }
-.ipc-library-list button:hover { border-color: #36CBCB; background: #E6FAFA; }
+.ipc-library-list button:hover { border-color: #10C0D2; background: #E6F8FB; }
 
 .ipc-panel:has(.ipc-msg) .ipc-head p, .ipc-panel:has(.ipc-msg) .ipc-quick small { display: none; }
 .ipc-panel:has(.ipc-msg) .ipc-quick { display: flex; flex-wrap: wrap; gap: 5px; }

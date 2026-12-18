@@ -37,12 +37,12 @@
 }
 
 .vm-tab:hover {
-  color: #36CBCB;
+  color: #10C0D2;
   background: #F0FAFA;
 }
 
 .vm-tab.active {
-  color: #36CBCB;
+  color: #10C0D2;
   background: #F0FAFA;
   font-weight: 500;
 }
@@ -82,7 +82,7 @@
 
 .vm-search input:focus {
   outline: none;
-  border-color: #36CBCB;
+  border-color: #10C0D2;
 }
 
 .vm-search svg {
@@ -332,7 +332,7 @@
 }
 
 .vm-action-btn:hover {
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .vm-toast {

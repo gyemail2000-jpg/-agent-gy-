@@ -172,7 +172,7 @@
   gap: 4px;
   margin: 0 2px;
   padding: 2px 10px;
-  border: 1px solid rgba(54, 203, 203, 0.5);
+  border: 1px solid rgba(16, 192, 210, 0.5);
   border-radius: 12px;
   background: rgba(230, 255, 255, 0.6);
   color: #00969a;
@@ -185,11 +185,11 @@
 }
 
 .ga-nav-chip:hover {
-  background: #36CBCB;
-  border-color: #36CBCB;
+  background: #10C0D2;
+  border-color: #10C0D2;
   color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(54, 203, 203, 0.32);
+  box-shadow: 0 4px 10px rgba(16, 192, 210, 0.32);
 }
 
 .ga-nav-chip-arrow {
@@ -279,8 +279,8 @@
   border-radius: 12px;
   font-size: 11px;
   color: #00969a;
-  background: rgba(54, 203, 203, 0.08);
-  border: 1px solid rgba(54, 203, 203, 0.28);
+  background: rgba(16, 192, 210, 0.08);
+  border: 1px solid rgba(16, 192, 210, 0.28);
 }
 
 /* 全屏模式下让 hero 更舒展 */
@@ -322,9 +322,9 @@
 
 .ga-message.ga-user {
   align-self: flex-end;
-  background: #36CBCB;
+  background: #10C0D2;
   color: #fff;
-  border: 1px solid #36CBCB;
+  border: 1px solid #10C0D2;
 }
 
 /* 场景切换提示 */
@@ -339,7 +339,7 @@
 .ga-cursor {
   display: inline-block;
   margin-left: 2px;
-  color: #36CBCB;
+  color: #10C0D2;
   animation: ga-cursor-blink 1s steps(1) infinite;
 }
 
@@ -383,7 +383,7 @@
 }
 
 .ga-input textarea:focus {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
 }
 
 .ga-input textarea:disabled {
@@ -396,7 +396,7 @@
   align-self: stretch;
   border: none;
   border-radius: 10px;
-  background: #36CBCB;
+  background: #10C0D2;
   color: #fff;
   padding: 0 18px;
   font-size: 13px;
@@ -423,6 +423,28 @@
   border-color: rgba(26, 177, 232, 0.56);
   background: rgba(222, 247, 255, 0.86);
   filter: none;
+}
+
+/* 页面自动带入的场景技能标签 */
+.ga-scene-skill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 9px;
+  border: 1px solid #b7e7e7;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f5fdfd 0%, #ffffff 100%);
+  font-size: 12px;
+}
+.ga-scene-skill-icon { color: #10C0D2; font-size: 13px; }
+.ga-scene-skill strong { flex: none; color: #0b7d87; font-weight: 600; }
+.ga-scene-skill small {
+  min-width: 0;
+  overflow: hidden;
+  color: #7d9296;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ga-attachments {
@@ -620,7 +642,7 @@
   flex: 1;
   border: none;
   border-radius: 8px;
-  background: #36CBCB;
+  background: #10C0D2;
   color: #fff;
   padding: 7px 10px;
   font-size: 12px;
@@ -745,7 +767,7 @@
 .ga-action {
   border: 1px solid #d0e6e8;
   background: #f7fcfc;
-  color: #00969a;
+  color: #0b8f9b;
   border-radius: 14px;
   padding: 5px 12px;
   font-size: 12px;
@@ -753,9 +775,9 @@
   transition: all 0.15s;
 }
 .ga-action:hover {
-  background: #36CBCB;
+  background: #10C0D2;
   color: #fff;
-  border-color: #36CBCB;
+  border-color: #10C0D2;
 }
 .ga-action:disabled {
   opacity: 0.5;
@@ -765,6 +787,17 @@
   border-color: #ffd2d2;
   background: #fff5f5;
   color: #d83a45;
+}
+.ga-action.intent-agent {
+  border-color: #10C0D2;
+  background: #10C0D2;
+  color: #fff;
+  font-weight: 600;
+}
+.ga-action.intent-agent:hover {
+  background: #0AA6B8;
+  border-color: #0AA6B8;
+  color: #fff;
 }
 .ga-action.intent-handoff:hover {
   background: #ff6b76;
@@ -842,7 +875,7 @@
 /* 与创作工作台共用的浅色面板 */
 .global-agent-panel {
   --ga-line: #e6e9ed;
-  --ga-brand: #00878a;
+  --ga-brand: #10C0D2;
   color: #22272e;
   border-color: var(--ga-line);
   border-radius: 16px;
@@ -876,7 +909,7 @@
 .ga-input textarea { border-color: #dce1e5; background: #fff; color: #252b31; font-size: 14px; }
 .ga-input textarea:focus { border-color: #55b9b9; box-shadow: 0 0 0 3px #07a8a410; }
 .ga-input button[type=submit] { background: var(--ga-brand); color: #fff; padding: 0 14px; }
-.ga-input button[type=submit]:hover:not(:disabled) { background: #007579; }
+.ga-input button[type=submit]:hover:not(:disabled) { background: #0AA6B8; }
 .ga-input button[type=submit]:disabled { opacity: .5; }
 .ga-actions-bar { padding: 10px 16px 0; max-height: 24%; overflow-y: auto; border-color: var(--ga-line); }
 .ga-actions-bar .ga-action, .ga-icon-btn, .ga-chip-list button, .ga-retry-bar button, .ga-input .ga-attach-btn {
@@ -884,7 +917,7 @@
 }
 .ga-actions-bar .ga-action { padding-inline: 10px; }
 .ga-actions-bar .ga-action:hover, .ga-icon-btn:hover, .ga-chip-list button:hover, .ga-retry-bar button:hover, .ga-input .ga-attach-btn:hover {
-  background: #eaf6f5; color: #007b7c; border-color: transparent;
+  background: #eaf6f5; color: #0b8f9b; border-color: transparent;
 }
 @media (max-width: 540px) {
   .global-agent-panel { --ga-full-left: 0px; }
@@ -945,7 +978,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(54, 203, 203, 0.16);
+  background: rgba(16, 192, 210, 0.16);
   color: #0a8a93;
   font-size: 11px;
 }
@@ -965,7 +998,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: rgba(54, 203, 203, 0.18);
+  background: rgba(16, 192, 210, 0.18);
   color: #0a8a93;
   font-size: 10px;
   font-weight: 600;
@@ -1144,10 +1177,25 @@ body.ga-floating-dragging iframe { pointer-events: none; }
 }
 
 .ga-icon-btn.ga-mini.is-active {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #e6ffff;
   color: #00969a;
 }
+
+/* 头部「打开 Agent」入口：占据原形态切换图标的位置 */
+.ga-open-agent {
+  flex: none;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid #d8e9e8;
+  border-radius: 7px;
+  background: #eef9f8;
+  color: #00878a;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ga-open-agent:hover { background: #dff3f1; border-color: #addbd8; }
 
 .ga-popover-anchor {
   position: relative;
@@ -1253,8 +1301,8 @@ body.ga-floating-dragging iframe { pointer-events: none; }
 }
 
 .ga-history-new:hover {
-  background: #36CBCB;
-  border-color: #36CBCB;
+  background: #10C0D2;
+  border-color: #10C0D2;
   color: #fff;
 }
 
@@ -1365,4 +1413,126 @@ body.ga-floating-dragging iframe { pointer-events: none; }
 /* 草稿卡的"历史记录"态：弱化 */
 .ga-draft.is-orphan {
   opacity: 0.65;
+}
+
+/* ===== 业务页注入的结构化卡片 ===== */
+.ga-agent-card {
+  align-self: stretch;
+  border: 1px solid #cdecec;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f6fdfd 0%, #ffffff 100%);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ga-agent-card-support {
+  border-color: #ffddaa;
+  background: linear-gradient(180deg, #fff9ef 0%, #ffffff 100%);
+}
+
+.ga-agent-card-handoff-ask {
+  border-color: #ffd7a8;
+  background: linear-gradient(180deg, #fff8ee 0%, #ffffff 100%);
+}
+.ga-agent-card-handoff {
+  border-color: #9fdcd9;
+  background: linear-gradient(180deg, #f2fcfb 0%, #ffffff 100%);
+}
+.ga-agent-card-support-closed {
+  border-color: #c9e9d3;
+  background: linear-gradient(180deg, #f5fdf7 0%, #ffffff 100%);
+}
+
+.ga-agent-card-title {
+  color: #1f2d2f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ga-agent-card-desc {
+  color: #6a777a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ga-agent-card-body {
+  color: #3b4a4d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ga-agent-card-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ga-agent-card-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e3eeee;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2d2f;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.ga-agent-card-item:hover {
+  border-color: #10C0D2;
+  background: #f0fbfb;
+  color: #007b7c;
+}
+
+.ga-agent-card-item span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ga-agent-card-item em {
+  flex-shrink: 0;
+  color: #d27500;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.ga-agent-card-item i {
+  flex-shrink: 0;
+  color: #8a9699;
+  font-size: 15px;
+  font-style: normal;
+}
+
+.ga-agent-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ga-agent-card-actions .ga-action {
+  border: 1px solid #d0e6e8;
+  border-radius: 8px;
+  background: #f7fcfc;
+  color: #00969a;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ga-agent-card-actions .ga-action.intent-agent {
+  border-color: #10C0D2;
+  background: #10C0D2;
+  color: #fff;
+  font-weight: 600;
 }

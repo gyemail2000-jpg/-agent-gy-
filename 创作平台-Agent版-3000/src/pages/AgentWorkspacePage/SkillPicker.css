@@ -1,0 +1,112 @@
+.aw-skill-picker-anchor { position: relative; display: inline-flex; }
+
+.aw-skill-picker {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 60;
+  width: 340px;
+  max-height: 420px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid #e3e9ec;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 36px #1628321f, 0 2px 8px #1628320a;
+  color: #20252c;
+  font: 14px/1.5 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 起始页输入区位置偏上，改为向下展开，避免被工作区顶部裁剪 */
+.aw-entry-tools .aw-skill-picker { top: calc(100% + 10px); bottom: auto; }
+
+.aw-skill-picker-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #f4f6f7;
+  color: #87929c;
+}
+
+.aw-skill-picker-search svg { width: 16px; height: 16px; flex: none; }
+.aw-skill-picker-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: #20252c;
+  outline: none;
+}
+.aw-skill-picker-search input::placeholder { color: #98a2ab; }
+
+.aw-skill-picker-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 6px;
+}
+
+.aw-skill-picker-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 8px;
+  border-radius: 9px;
+  text-align: left;
+  transition: background .15s;
+}
+.aw-skill-picker-item:hover:not(:disabled) { background: #f2f7f8; }
+
+.aw-skill-picker-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e6e9ec;
+  border-radius: 8px;
+  background: #f4f6f7;
+  color: #4b5a63;
+}
+.aw-skill-picker-icon svg { width: 17px; height: 17px; }
+.aw-skill-picker-icon.is-violet { color: #644b99; background: #f0eaff; border-color: #e1d5fb; }
+.aw-skill-picker-icon.is-blue { color: #2c5fa8; background: #e8f1ff; border-color: #d2e3fb; }
+.aw-skill-picker-icon.is-teal { color: #146f64; background: #dcf5ef; border-color: #c6ebdf; }
+.aw-skill-picker-icon.is-amber { color: #865614; background: #fff2d9; border-color: #f6e2b9; }
+.aw-skill-picker-icon.is-cyan { color: #0b8fa3; background: #e0f5fa; border-color: #c4e9f3; }
+
+.aw-skill-picker-text { display: grid; gap: 2px; min-width: 0; }
+.aw-skill-picker-text strong { font-size: 13px; font-weight: 600; }
+.aw-skill-picker-text small {
+  font-size: 11.5px;
+  color: #7d8790;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aw-skill-picker-empty { padding: 18px 8px; text-align: center; font-size: 12px; color: #87929c; }
+
+.aw-skill-picker-manage {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 9px 8px 3px;
+  border-top: 1px solid #eef1f3;
+  font-size: 12.5px;
+  color: #4b5a63;
+}
+.aw-skill-picker-manage:hover { color: #0DA9BA; }
+
+@media (max-width: 730px) {
+  .aw-skill-picker { width: min(320px, 86vw); }
+}

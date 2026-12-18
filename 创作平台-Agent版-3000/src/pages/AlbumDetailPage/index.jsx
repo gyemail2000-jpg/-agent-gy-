@@ -57,7 +57,7 @@ const videoRows = [
   { order: 5, episode: 5, title: '盐引暗账', cover: '/assets/album-detail/video-thumb-05.png', createdAt: '2026-06-02 12:00', views: 48120, likes: 2360, comments: 208, status: '审核通过' },
 ].map((video) => ({ ...video, cover: '/assets/drama-covers/hunshu.png' }))
 
-function AlbumDetailPage({ album, onBack, onEdit, onUpgrade, onShellUpload, onComplaintChange, onBackfillVideo, onBackfillAlbum, onBatchSchedule, onCreativeAnalysis }) {
+function AlbumDetailPage({ album, onBack, onEdit, onUpgrade, onShellUpload, onComplaintChange, onBackfillVideo, onBackfillAlbum, onBatchSchedule }) {
   const [activeTab, setActiveTab] = useState('正片管理')
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [removeTarget, setRemoveTarget] = useState(null)
@@ -130,7 +130,7 @@ function AlbumDetailPage({ album, onBack, onEdit, onUpgrade, onShellUpload, onCo
     setRemoveTarget(null)
   }
 
-  const { send, setOpen } = useAgent()
+  const { send, setOpen, appendCard } = useAgent()
 
   const isSingleEpisode = Number(currentAlbum.episodes) === 1
   const needsSupplement = isShellOnly && currentAlbum.shellType === 'album' && Number(currentAlbum.episodes) === 1
@@ -216,6 +216,47 @@ function AlbumDetailPage({ album, onBack, onEdit, onUpgrade, onShellUpload, onCo
     send(`这部专辑《${currentAlbum.title}》的「原创 ${video.episode}」当前视频状态是「${video.status}」，请解释这个状态并给出处理建议。`)
   }
 
+  // 已上架专辑：侧栏给出简化版数据分析报告，并提供进入 Agent 查看详细报告的入口
+  const askAiDataAnalysis = () => {
+    setOpen(true)
+    const videos = currentVideoRows
+    const withViews = videos.filter((v) => Number(v.views) > 0)
+    const totalViews = withViews.length
+      ? withViews.reduce((sum, v) => sum + Number(v.views || 0), 0)
+      : Number(currentAlbum.playCount || 0)
+    const totalLikes = withViews.reduce((sum, v) => sum + Number(v.likes || 0), 0)
+    const totalComments = withViews.reduce((sum, v) => sum + Number(v.comments || 0), 0)
+    const avgViews = withViews.length ? Math.round(totalViews / withViews.length) : 0
+    const top = withViews.reduce((best, v) => (!best || Number(v.views) > Number(best.views) ? v : best), null)
+    const lowest = withViews.reduce((best, v) => (!best || Number(v.views) < Number(best.views) ? v : best), null)
+    const format = (n) => Number(n || 0).toLocaleString('zh-CN')
+    const episodeCount = videos.length || Number(currentAlbum.episodes || 0)
+    const overall = withViews.length
+      ? `${withViews.length} 集累计播放 ${format(totalViews)}，集均 ${format(avgViews)}；累计点赞 ${format(totalLikes)}、评论 ${format(totalComments)}。`
+      : `共 ${episodeCount} 集，专辑累计播放 ${format(totalViews)}；分集播放明细暂未产出。`
+    const spread = withViews.length
+      ? `播放最高为第 ${top?.episode ?? '-'} 集（${format(top?.views)}），最低为第 ${lowest?.episode ?? '-'} 集（${format(lowest?.views)}），后续集数的自然衰减属正常，需结合完播率判断是否异常。`
+      : '当前没有分集播放数据，暂不做流失归因；建议先观察首轮播后数据再下结论。'
+    const answer = `**《${currentAlbum.title}》简化版数据分析**\n\n` +
+      `1. **整体表现**：${overall}\n` +
+      `2. **分集差异**：${spread}\n` +
+      `3. **重点结论**：${withViews.length ? '分集播放随集数递减，优先检查集尾悬念是否承接下一集、开场是否及时给出戏剧动作。' : '已上架作品处于数据积累期，重点是保证更新节奏与首集开场钩子。'}\n` +
+      `4. **建议动作**：进入 Agent 查看详细报告，可下钻到分集留存、流失时间点与同题材基准对比。\n\n` +
+      `当前状态：${currentAlbum.albumStatus} · 数据口径：站内演示数据。`
+    send(`请给出《${currentAlbum.title}》的简化版数据分析报告，包含整体表现、分集差异、重点结论与建议动作。`, undefined, {
+      fallbackReply: answer,
+    }).then(() => {
+      appendCard({
+        kind: 'actions',
+        title: '详细报告',
+        desc: '以上是简化版报告，分集留存与流失归因可在 Agent 中查看。',
+        actions: [
+          { label: '进入 Agent 查看详细报告', intent: 'agent', navigate: 'conversation' },
+        ],
+      })
+    })
+  }
+
   return (
     <div className="album-detail-page">
       <section className="ad-panel" aria-label="专辑详情">
@@ -299,14 +340,17 @@ function AlbumDetailPage({ album, onBack, onEdit, onUpgrade, onShellUpload, onCo
             )}
           </div>
             <div className="ad-summary-actions">
-              <button
-                type="button"
-                className="ad-creative-analysis-btn"
-                onClick={() => onCreativeAnalysis?.(currentAlbum, { videos: currentVideoRows })}
-              >
-                <SparkleIcon />
-                AI 创作分析
-              </button>
+              {currentAlbum.albumStatus === '已上架' && (
+                <button
+                  type="button"
+                  className="ad-creative-analysis-btn"
+                  title="在侧栏生成简化版数据分析报告"
+                  onClick={askAiDataAnalysis}
+                >
+                  <SparkleIcon />
+                  AI 数据分析
+                </button>
+              )}
               <button
                 type="button"
                 className="ad-upload-btn"

@@ -45,7 +45,7 @@
   bottom: -1px;
   height: 2px;
   border-radius: 2px;
-  background: #36CBCB;
+  background: #10C0D2;
 }
 
 /* ===== 分类筛选 ===== */
@@ -72,12 +72,12 @@
 }
 
 .activity-mine:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   color: #12ABAB;
 }
 
 .activity-mine.active {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #E6F9F9;
   color: #12ABAB;
   font-weight: 600;
@@ -130,7 +130,7 @@
   height: 20px;
   padding: 0 8px;
   border-radius: 10px;
-  background: rgba(54, 203, 203, .92);
+  background: rgba(16, 192, 210, .92);
   color: #FFFFFF;
   font-size: 11px;
   line-height: 20px;

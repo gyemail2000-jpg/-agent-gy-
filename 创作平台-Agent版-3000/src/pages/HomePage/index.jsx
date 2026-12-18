@@ -8,12 +8,12 @@ import WeeklyTaskCard from '../../components/WeeklyTaskCard'
 import WorksSection from '../../components/WorksSection'
 import { useAgentScene } from '../../features/creator-agent'
 
-/** 旧版首页：新版首页为 AI 创作工作台，这里只保留旧版数据看板。 */
+/** 平台首页：数据看板形态。AI 创作能力独立为侧边栏 tab，不占用首页。 */
 function HomePage({ onPublish, onOpenRevenue, onOpenTaskCenter, onOpenAgent }) {
   useAgentScene({
     key: 'home',
     profile: 'home',
-    displayName: '旧版首页',
+    displayName: '首页',
     greeting:
       '你好，我是火龙漫剧创作平台的智能助手。你可以问我如何发布作品、查看审核状态、收益规则；也可以告诉我你正在做的事，我会引导你到对应页面。',
     placeholder: '问问入门指引、流程介绍或下一步该做什么…',
@@ -39,10 +39,6 @@ function HomePage({ onPublish, onOpenRevenue, onOpenTaskCenter, onOpenAgent }) {
   return (
     <div className="home-page">
       <div className="home-shell">
-        <div className="home-version-bar">
-          <span>当前为旧版首页</span>
-          <button type="button" onClick={() => onOpenAgent?.()}>回到新版首页 <span aria-hidden="true">↗</span></button>
-        </div>
         <div className="home-main">
           <div className="home-left">
             <RevenueOverviewCard onOpenRevenue={onOpenRevenue} onOpenUrgeDetail={onOpenRevenue} />

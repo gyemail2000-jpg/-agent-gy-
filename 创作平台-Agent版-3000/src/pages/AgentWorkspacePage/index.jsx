@@ -1,11 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { useAgent, useAgentScene, converseStream, renderMarkdown, readAttachmentFile, buildAttachmentContext, formatFileSize } from '../../features/creator-agent'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useAgent, useAgentScene, converseStream, renderMarkdown, readAttachmentFile, buildAttachmentContext, formatFileSize,
+  PUBLISH_INTAKE_SKILL, PUBLISH_INTAKE_GREETING, isPublishIntakeIntent, parseAlbumIntake,
+  AI_PREAUDIT_SKILL, PREAUDIT_GREETING, PREAUDIT_PROMPT, isPreAuditIntent, buildPreAuditReport } from '../../features/creator-agent'
 import { APP_DEFAULT_SCENE, AGENT_PROFILES, HANDOFF_PROMPT } from '../../features/creator-agent/config/platform'
 import { BASE_VERSIONS } from '../AlbumDetailPage/CreativeAnalysisModal'
 import { albumRows } from '../ContentManagementPage'
 import ObjectPicker, { ObjectTrigger } from './ObjectPicker'
 import StartPanel from './StartPanel'
-import SkillMarket from './SkillMarket'
+import SkillMarket, { SKILL_CATALOG } from './SkillMarket'
+import { QUICK_CAPABILITIES } from './quickCapabilities'
+import SkillPicker, { SkillChip } from './SkillPicker'
 import AssetsPanel, { collectAssets } from './AssetsPanel'
 import EntryTopicBoard from './EntryTopicBoard'
 import { TopicNote } from './PersonalTopic'
@@ -24,6 +28,9 @@ import { createPublishMaterials } from './publishMaterials'
 import { createScriptReply, restoreVideoWorkflow } from './storyboard'
 import { generateLocalFilm, dropWorkrallyVideo } from './workrallyPreview'
 import CreateAlbumCard from './CreateAlbumCard'
+import PublishIntakeCard from './PublishIntakeCard'
+import PreAuditPickerCard from './PreAuditPickerCard'
+import PreAuditReportCard from './PreAuditReportCard'
 import { NAILONG_WORLD } from '../IPWorldPage/worldData'
 import { refreshTopicHistory, getDemoAdaptation } from './topicDemo'
 import { albumChoices, findAlbum, registerAlbum } from './albumStore'
@@ -168,7 +175,7 @@ function Mark() {
   return <img src="/assets/creator-mascot.png" alt="" />
 }
 
-function ReviewCard({ message, update, onFile, preview }) {
+function ReviewCard({ message, update, onFile, preview, onPreAudit }) {
   const [fileError, setFileError] = useState('')
   return (
     <article className="aw-card">
@@ -194,6 +201,7 @@ function ReviewCard({ message, update, onFile, preview }) {
       </label>}
       {fileError && <p className="aw-card-note" role="alert">{fileError}</p>}
       {!message.submitted && <button type="button" className="aw-action" disabled={!message.draft.trim() || !message.file} onClick={preview}>预览复审资料 →</button>}
+      <button type="button" className="aw-preaudit-link" onClick={onPreAudit}>AI预审 →</button>
     </article>
   )
 }
@@ -235,7 +243,7 @@ function CreativeResultCard({ message, update, save }) {
           {original && <div><span>原场景 · 摘要</span><p>{original}</p></div>}
           <label className="aw-draft">改写草稿<textarea rows={5} value={draft} readOnly={saved} onChange={(event) => update({ draft: event.target.value })} /></label>
         </div>
-        {!saved && <button className="aw-action" type="button" disabled={!draft.trim()} onClick={save}>保存到资产与产物</button>}
+        {!saved && <button className="aw-action" type="button" disabled={!draft.trim()} onClick={save}>保存到创作资产</button>}
       </> : <ul className="aw-result-list">{lines.map((line, index) => <li key={index}>{line}</li>)}</ul>}
     </article>
   )
@@ -262,7 +270,7 @@ function AgentCapabilityCard({ message, applyDraft, onClarify, onNavigate }) {
   )
 }
 
-export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsumed, onConversationChange, platform }) {
+export default function AgentWorkspacePage({ entry, entryPrompt, conversationSignal = 0, onPromptConsumed, onConversationChange, platform }) {
   const agent = useAgent()
   const [tasks, setTasks] = useState(() => loadTasks(entry))
   const [activeId, setActiveId] = useState(() => tasks[0].id)
@@ -279,6 +287,8 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
   const [attachments, setAttachments] = useState([])
   const [attachmentError, setAttachmentError] = useState('')
   const [objectPickerOpen, setObjectPickerOpen] = useState(false)
+  const [skillPickerOpen, setSkillPickerOpen] = useState(false)
+  const [activeSkill, setActiveSkill] = useState(null)
   const [agreement, setAgreement] = useState(null)
   const [, setAlbumVersion] = useState(0)
   const urls = useRef(new Map())
@@ -286,6 +296,9 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
   const unmounted = useRef(false)
   const thread = useRef(null)
   const composer = useRef(null)
+  const chatChip = useRef(null)
+  const chatWrap = useRef(null)
+  const [chatIndent, setChatIndent] = useState(0)
   const attachInput = useRef(null)
   const authorizationOrigin = useRef(null)
   const task = tasks.find((item) => item.id === activeId) || tasks[0]
@@ -366,7 +379,7 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
   const updateTask = (id, fn) => setTasks((previous) => previous.map((item) => item.id === id ? fn(item) : item))
   const updateCurrent = (fn) => updateTask(task.id, fn)
   const updateMessage = (id, index, fields) => updateTask(id, (item) => ({ ...item, messages: item.messages.map((message, i) => i === index ? { ...message, ...fields } : message) }))
-  const clearComposer = () => { setInput(''); setTopicDraft(null) }
+  const clearComposer = () => { setInput(''); setTopicDraft(null); setActiveSkill(null) }
   const switchTask = (id) => {
     if (id !== task.id) {
       clearComposer()
@@ -436,6 +449,114 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
       title: item.title || result.title || text,
       messages: [...item.messages, { role: 'user', text }, { role: 'assistant', ...result }],
     }))
+  }
+  // 「专辑上传」能力：三类入口共用同一条确定性流程，无需后端即可完成解析与回填
+  const startPublishIntake = (sourceText, skill) => {
+    if (busy) return
+    setMarketOpen(false)
+    setSkillPickerOpen(false)
+    setAssetsOpen(false)
+    setPane(null)
+    setInput('')
+    setTopicDraft(null)
+    setAttachments([])
+    setAttachmentError('')
+    setActiveSkill(skill || { ...PUBLISH_INTAKE_SKILL, id: 'quick-upload' })
+    updateCurrent((item) => ({
+      ...item,
+      intake: true,
+      title: item.title || '专辑上传 · 作品文件解析',
+      messages: [...item.messages,
+        { role: 'user', text: sourceText || '我想要发布专辑' },
+        { role: 'assistant', text: PUBLISH_INTAKE_GREETING }],
+    }))
+  }
+  const appendIntakeTurn = (text, result, attached) => {
+    setInput('')
+    setAttachments([])
+    setAttachmentError('')
+    setPane(null)
+    updateCurrent((item) => ({
+      ...item,
+      intake: true,
+      title: item.title || '专辑上传 · 作品文件解析',
+      messages: [...item.messages,
+        { role: 'user', text, attachments: attached.map((i) => ({ id: i.id, name: i.name })) },
+        { role: 'assistant', ...result }],
+    }))
+  }
+  const createIntakeDraft = (index) => {
+    const parsed = task.messages[index]?.intake
+    if (!parsed) return
+    updateCurrent((item) => ({ ...item, messages: [...item.messages, {
+      role: 'assistant', card: 'create-album', created: null, albumDraft: { ...parsed.draft },
+      text: '已根据解析结果生成创建草稿：逐项确认并补齐缺失字段后，点【创建专辑 →】即可。',
+    }] }))
+  }
+  const navigateIntake = (index) => {
+    const parsed = task.messages[index]?.intake
+    if (!parsed) return
+    agent.savePublishIntake?.({
+      ...parsed,
+      conversation: task.messages.slice(-6).map((message) => message.text).filter(Boolean),
+    })
+    agent.navigateApp('publish')
+  }
+  // 「AI预审」能力：便捷能力 / 添加skill / 自然语言 / 卡片动作共用同一条确定性流程
+  const [preAuditPending, setPreAuditPending] = useState(false)
+  const lastPreAuditReport = useRef(null)
+  const startPreAudit = (sourceText, skill) => {
+    if (busy) return
+    setMarketOpen(false)
+    setSkillPickerOpen(false)
+    setAssetsOpen(false)
+    setPane(null)
+    setInput('')
+    setTopicDraft(null)
+    setAttachments([])
+    setAttachmentError('')
+    setActiveSkill(skill || { ...AI_PREAUDIT_SKILL, id: 'quick-preaudit' })
+    const bound = Boolean(task.target || video)
+    updateCurrent((item) => ({
+      ...item,
+      title: item.title || 'AI预审',
+      messages: [...item.messages,
+        { role: 'user', text: sourceText || PREAUDIT_PROMPT },
+        { role: 'assistant', text: PREAUDIT_GREETING, ...(bound ? {} : { card: 'preaudit-picker' }) }],
+    }))
+    // 已绑定对象则跳过选择卡，直接发起预审
+    if (bound) setTimeout(() => runPreAudit(video ? 'video' : 'album', { target: video?.title || task.target }), 120)
+  }
+  const runPreAudit = (scope = 'album', opts = {}) => {
+    if (busy) return
+    const context = { ...(agent.activeScene?.getContext?.() || {}), ...(opts.context || {}) }
+    const report = buildPreAuditReport({
+      scope, target: task.target || opts.target || '', context,
+      preset: opts.preset || null, recheck: opts.recheck || null,
+    })
+    lastPreAuditReport.current = report
+    const messageId = `preaudit-msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+    setPane(null)
+    updateCurrent((item) => ({ ...item, messages: [...item.messages, {
+      id: messageId, role: 'assistant', text: '预审中…正在按维度核对资料与平台规则', card: 'preaudit-loading',
+    }] }))
+    setTimeout(() => updateTask(task.id, (item) => ({ ...item, messages: item.messages.map((message) => message.id === messageId
+      ? { ...message, card: 'preaudit-report', text: `已完成。${report.summary}`, report } : message) })), 320)
+  }
+  const recheckPreAudit = (index) => {
+    const report = task.messages[index]?.report
+    if (!report) return
+    const context = agent.activeScene?.getContext?.() || {}
+    const next = buildPreAuditReport({ scope: report.scope, target: report.target, context, recheck: report })
+    lastPreAuditReport.current = next
+    updateMessage(task.id, index, { report: next, text: `已完成复查。${next.summary}` })
+  }
+  const pickPreAuditVideo = (item) => {
+    selectVideo(item)
+    if (preAuditPending) {
+      setPreAuditPending(false)
+      setTimeout(() => runPreAudit('video', { target: item.title || String(item.episode) }), 80)
+    }
   }
   const reportFor = (title, episode) => {
     const work = analysisWorks(title, publishedVideos).find((item) => item.title === title)
@@ -749,6 +870,16 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
     const attached = extra.attachments || []
     const text = (rawText || '').trim() || (attached.length ? `请扫描我上传的 ${attached.length} 个材料，并指出关键信息、风险点和下一步处理建议。` : '')
     if (!text || busy) return
+    // 自然语言意图 / 添加 skill 的可编辑预填提问，都进入同一条 AI 预审流程
+    if (!attached.length && !extra.retry && isPreAuditIntent(text)) return startPreAudit(text)
+    if (skill?.action === 'ai-preaudit') return startPreAudit(text, skill)
+    // 自然语言意图：直接说出「我想要发布专辑」也进入同一条专辑上传流程
+    if (!attached.length && !extra.retry && isPublishIntakeIntent(text)) return startPublishIntake(text)
+    // 已处于专辑上传流程：发文件 / 粘贴文字都就地解析，不走网络
+    if (task.intake && (attached.length || text)) {
+      const parsed = parseAlbumIntake({ text, attachments: attached })
+      return appendIntakeTurn(text, { card: 'publish-intake', text: parsed.summary, intake: parsed }, attached)
+    }
     if (extra.topic) return runTopicTurn(text, { topic: extra.topic, attached })
     if (!attached.length && /^(查热点|全网热点创作|选题热搜榜)$/.test(text)) return welcomeAction('topic')
     const last = task.messages.at(-1)
@@ -951,22 +1082,20 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
   }
   const useSkill = (skill) => {
     if (agent.sending) return
+    if (skill?.action === 'publish-intake') return startPublishIntake('我想要发布专辑', skill)
+    if (skill?.action === 'ai-preaudit-start') return startPreAudit(PREAUDIT_PROMPT, skill)
+    updateCurrent((item) => ({ ...item, intake: false }))
     setMarketOpen(false)
-    if (skill.action === 'personal') return welcomeAction('personal')
-    if (skill.action === 'review' || skill.action === 'analysis') {
-      runExample(skill.action)
-      return
-    }
-    if ((skill.scope && !album) || (skill.scope === 'video' && !video) || (skill.scope === 'object' && videoMode && !video)) {
-      appendTurn(`使用「${skill.title}」`, {
-        text: skill.scope === 'video' || videoMode
-          ? '请先在「创作对象」中选择专辑和一个视频，再使用这项技能。'
-          : '请先在「创作对象」中选择一部专辑，再使用这项技能。',
-      })
-      return
-    }
-    if (skill.action === 'metrics') analyzeObject()
-    else send(skill.command || skill.prompt, skill)
+    setSkillPickerOpen(false)
+    setActiveSkill(skill)
+    setTopicDraft(null)
+    setInput(skill.command || skill.prompt || `使用「${skill.title}」`)
+    setObjectPickerOpen(false)
+    requestAnimationFrame(() => {
+      composer.current?.focus()
+      const length = composer.current?.value.length ?? 0
+      composer.current?.setSelectionRange(length, length)
+    })
   }
 
   const welcomeAction = (action) => {
@@ -994,7 +1123,18 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
   const submitComposer = (event) => {
     event.preventDefault()
     if (busy) return
-    send(input, undefined, { attachments, topic: topicDraft })
+    const skill = activeSkill
+    if (skill?.action === 'personal') return welcomeAction('personal')
+    if (skill?.action === 'review' || skill?.action === 'analysis') return runExample(skill.action)
+    if (skill?.action === 'metrics') { analyzeObject(); clearComposer(); return }
+    if (skill && ((skill.scope && !album) || (skill.scope === 'video' && !video) || (skill.scope === 'object' && videoMode && !video))) {
+      return appendTurn(`使用「${skill.title}」`, {
+        text: skill.scope === 'video' || videoMode
+          ? '请先在「创作对象」中选择专辑和一个视频，再使用这项技能。'
+          : '请先在「创作对象」中选择一部专辑，再使用这项技能。',
+      })
+    }
+    send(input, skill?.action === 'publish-intake' ? undefined : skill || undefined, { attachments, topic: topicDraft })
   }
   const pickFiles = async (event) => {
     const files = Array.from(event.target.files || [])
@@ -1018,6 +1158,23 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
   }, [hasConversation, onConversationChange])
   useEffect(() => { setObjectPickerOpen(false) }, [activeId, isStart, marketOpen, assetsOpen])
 
+  // 从功能页侧栏的「历史对话」入口进来时，直接切到最近一条有消息的任务，落到对话状态页面
+  const conversationSignalRef = useRef(0)
+  useEffect(() => {
+    if (!conversationSignal || conversationSignal === conversationSignalRef.current) return
+    conversationSignalRef.current = conversationSignal
+    const latest = tasks.find((item) => item.messages.length)
+    if (latest) switchTask(latest.id)
+  }, [conversationSignal])
+
+  // 对话态技能标签定格在输入区左侧；首行文字按标签实际宽度缩进，避免按字数估算造成错位
+  useLayoutEffect(() => {
+    if (!activeSkill || !chatChip.current || !chatWrap.current) return
+    const chip = chatChip.current.getBoundingClientRect()
+    const wrap = chatWrap.current.getBoundingClientRect()
+    setChatIndent(Math.max(0, Math.round(chip.right - wrap.left + 8)))
+  }, [activeSkill, hasConversation, marketOpen, assetsOpen])
+
   // 从首页 Hero 输入框进来时，直接把用户原话作为第一条提问发出去（只发一次）
   const promptSent = useRef('')
   useEffect(() => {
@@ -1026,6 +1183,12 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
     send(entryPrompt)
     onPromptConsumed?.()
   }, [entryPrompt])
+
+  // 侧栏「AI预审」便捷入口：一键进对话页后带入技能标签并自动发引导语
+  useEffect(() => {
+    if (!agent.consumePreAuditStart?.()) return
+    startPreAudit(PREAUDIT_PROMPT)
+  }, [agent.consumePreAuditStart])
   const placeholder = platform?.page?.kind === 'ranking' ? '这个榜单里，哪些方向适合我？'
     : platform?.page ? '结合' + platform.page.label + '，帮我分析一下…' : undefined
   const pickerTrigger = <ObjectTrigger label={task.target && objectLabel} placeholder={isStart ? '全部作品' : '选择作品'}
@@ -1034,7 +1197,7 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
     ? <div className="aw-reference-row">{pickerTrigger}{platform.pageControl}</div>
     : pickerTrigger
   const objectPicker = objectPickerOpen ? <ObjectPicker albums={albumChoices()} album={album} episodes={episodes} video={video} videoMode={videoMode}
-    onAlbum={selectAlbum} onMode={selectScope} onVideo={selectVideo} onClose={() => setObjectPickerOpen(false)} busy={busy} durationOf={durationOf}
+    onAlbum={selectAlbum} onMode={selectScope} onVideo={pickPreAuditVideo} onClose={() => setObjectPickerOpen(false)} busy={busy} durationOf={durationOf}
     onAnalyze={() => { setObjectPickerOpen(false); analyzeObject() }}
     onPreview={() => { setObjectPickerOpen(false); setPane({ type: 'video', video, albumTitle: album.title }) }} /> : null
   // 嵌入平台时只在用户切换来源后接收一次引用。重复渲染不能重新选中已清除的作品。
@@ -1071,8 +1234,8 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
   }
 
   return (
-    <div className={`aw-workspace${pane ? ' has-pane' : ''}${marketOpen ? ' is-market' : ''}${assetsOpen ? ' is-assets' : ''}${isStart ? ' is-start' : ''}`}>
-      {(!isStart || platform) && <aside className="aw-rail" aria-label="任务历史">
+    <div className={`aw-workspace${hasConversation ? '' : ' no-rail'}${pane ? ' has-pane' : ''}${marketOpen ? ' is-market' : ''}${assetsOpen ? ' is-assets' : ''}${isStart ? ' is-start' : ''}`}>
+      {hasConversation && <aside className="aw-rail" aria-label="任务历史">
         <div className="aw-brand"><span className="aw-mark"><Mark /></span><strong>创作 Agent</strong></div>
         <button type="button" className="aw-new" onClick={newTask}><span aria-hidden="true">＋</span> 新任务</button>
         <div className="aw-rail-label">最近任务</div>
@@ -1087,20 +1250,39 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
         </div>
         <div className="aw-rail-foot">
           <button type="button" className="aw-market" aria-pressed={marketOpen} onClick={toggleMarket}>Skill 市场</button>
-          <button type="button" className="aw-market" aria-pressed={assetsOpen} onClick={openAssets}>资产与产物</button>
+          <button type="button" className="aw-market" aria-pressed={assetsOpen} onClick={openAssets}>创作资产</button>
           {platform?.actions}
         </div>
       </aside>}
 
-      {marketOpen ? <SkillMarket key={skillQuery} initialQuery={skillQuery} context={objectLabel} busy={busy} onBack={() => setMarketOpen(false)} onUse={useSkill} />
-        : assetsOpen ? <AssetsPanel assets={collectAssets(tasks)} context={objectLabel} onBack={() => setAssetsOpen(false)} onOpen={(asset) => focusMessage(asset.index, asset.taskId)} />
+      {marketOpen ? <SkillMarket key={skillQuery} initialQuery={skillQuery} busy={busy} onBack={() => setMarketOpen(false)} onUse={useSkill} />
+        : assetsOpen ? <AssetsPanel assets={collectAssets(tasks)} onBack={() => setAssetsOpen(false)} onOpen={(asset) => focusMessage(asset.index, asset.taskId)} />
           : <>
-      <section className="aw-main" aria-label="创作对话">
+      <section className={`aw-main${hasConversation ? ' has-crumb' : ''}`} aria-label="创作对话">
+        {hasConversation && <nav className="aw-crumb" aria-label="当前位置">
+          <button type="button" className="aw-crumb-home" onClick={newTask} title="回到首页">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 7.2 8 2.6l5.5 4.6v5.6a.7.7 0 0 1-.7.7H3.2a.7.7 0 0 1-.7-.7V7.2Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+              <path d="M6.4 13.5V9.6h3.2v3.9" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+            </svg>
+            首页
+          </button>
+          <span className="aw-crumb-sep" aria-hidden="true">/</span>
+          <span className="aw-crumb-title">{task.title || '未命名任务'}</span>
+        </nav>}
         <div className="aw-thread" ref={thread} aria-label="对话记录">
           {!task.messages.length ? (
             <StartPanel placeholder={placeholder} board={board} onBoardChange={updateBoard} onDevelop={developTopic} objectTrigger={objectTrigger} objectPicker={objectPicker} input={input} composer={composer} topicDraft={topicDraft}
-              onInput={editInput} onSubmit={submitComposer} onAction={welcomeAction} onTopic={startFromTopic} onSend={send}
-              onOpenSkill={openSkillForAsset} onOpenMarket={openMarket} busy={busy} />
+              onInput={editInput} onSubmit={submitComposer} onQuick={useSkill} onTopic={startFromTopic} onSend={send}
+              onOpenSkill={(name) => { const skill = SKILL_CATALOG.find((item) => item.title === name); if (skill) useSkill(skill); else openSkillForAsset(name) }}
+              onOpenMarket={openMarket} busy={busy} activeSkill={activeSkill} onRemoveSkill={() => setActiveSkill(null)}
+              attachments={attachments} attachmentError={attachmentError} attachInputRef={attachInput}
+              onPickFiles={pickFiles} onRemoveAttachment={(id) => setAttachments((previous) => previous.filter((a) => a.id !== id))}
+              skillPickerOpen={skillPickerOpen} onToggleSkillPicker={() => setSkillPickerOpen((open) => !open)}
+              onCloseSkillPicker={() => setSkillPickerOpen(false)}
+              onPickSkill={(skill) => { setSkillPickerOpen(false); useSkill(skill) }}
+              hasHistory={tasks.some((item) => item.messages.length)}
+              onOpenHistory={() => { const latest = tasks.find((item) => item.messages.length); if (latest) switchTask(latest.id) }} />
           ) : (
             <div className="aw-message-stack">
               {task.messages.map((message, index) => (
@@ -1151,9 +1333,31 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
                         { refined: message.videoJob.refined, reviewIndex: message.videoJob.reviewIndex })} />}
                     {message.card === 'publish-precheck' && <PublishReviewCard stage={message.stage} precheck={message.precheck}
                       materials={message.materials} error={message.error} busy={busy}
-                      onReview={() => reviewFilm(index)} onApply={() => applyVideoSuggestions(index)} onPublish={() => publishFilm(index)} />}
-                    {message.card === 'create-album' && <CreateAlbumCard message={message} update={(fields) => updateMessage(task.id, index, fields)} onCreate={createAlbum} onOpenAssets={openAssets} />}
-                    {message.card === 'review' && <ReviewCard message={message} update={(fields) => updateMessage(task.id, index, fields)} onFile={(file) => attach(index, file)} preview={() => setPane({ type: 'review', index })} />}
+                      onReview={() => reviewFilm(index)} onApply={() => applyVideoSuggestions(index)} onPublish={() => publishFilm(index)}
+                      onPreAudit={() => runPreAudit('video', { preset: { kind: 'precheck', precheck: message.precheck }, target: message.precheck?.title })} />}
+                    {message.card === 'publish-intake' && <PublishIntakeCard message={message} busy={busy}
+                      onCreateDraft={() => createIntakeDraft(index)} onNavigate={() => navigateIntake(index)}
+                      onPreAudit={() => runPreAudit('album', { preset: { kind: 'intake', fields: message.intake?.fields, draft: message.intake?.draft }, target: message.intake?.draft?.title })} />}
+                    {message.card === 'create-album' && <CreateAlbumCard message={message} update={(fields) => updateMessage(task.id, index, fields)} onCreate={createAlbum} onOpenAssets={openAssets}
+                      onPreAudit={() => runPreAudit('album', { preset: { kind: 'draft', draft: message.albumDraft }, target: message.albumDraft?.title })} />}
+                    {message.card === 'review' && <ReviewCard message={message} update={(fields) => updateMessage(task.id, index, fields)} onFile={(file) => attach(index, file)} preview={() => setPane({ type: 'review', index })}
+                      onPreAudit={() => runPreAudit('album', { preset: { kind: 'review', reviewStatus: '未通过' }, target: message.target })} />}
+                    {message.card === 'preaudit-picker' && <PreAuditPickerCard albums={albumChoices().slice(0, 6).map((title) => ({ title, cover: findAlbum(title)?.cover }))} busy={busy}
+                      onPickAlbum={(album) => { selectAlbum(album.title); setTimeout(() => runPreAudit('album', { target: album.title }), 80) }}
+                      onPickVideo={() => {
+                        setPreAuditPending(true)
+                        if (!task.target) {
+                          const first = albumChoices()[0]
+                          if (first) selectAlbum(first)
+                        }
+                        selectScope('video')
+                        setObjectPickerOpen(true)
+                      }} />}
+                    {message.card === 'preaudit-report' && <PreAuditReportCard message={message} busy={busy}
+                      onFix={(item) => agent.navigateApp(item.navigate || (message.report?.scope === 'video' ? 'video' : 'publish'))}
+                      onApply={(fields) => agent.applyDraftFields(fields)}
+                      onRecheck={() => recheckPreAudit(index)}
+                      onReplace={() => agent.navigateApp('video')} />}
                     {message.card === 'analysis' && <AnalysisCard episode={message.episode} inspect={(video) => setPane({ type: 'video', video, albumTitle: ANALYSIS.title, retention: true })} />}
                     {message.card === 'data' && <ObjectDataCard album={getAlbum(message.target)} video={getAlbum(message.target)?.videos?.find((item) => String(item.episode) === message.episode)} />}
                     {message.card === 'data-guide' && <DataAnalysisCard stage={message.stage} currentTitle={task.target}
@@ -1162,7 +1366,7 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
                       onChooseScope={(scope) => chooseDataScope(index, message.title, scope)}
                       onChooseEpisode={(episode) => chooseDataEpisode(index, message.title, episode)} />}
                     {['rewrite', 'breakdown', 'brief'].includes(message.card) && <CreativeResultCard message={message} update={(fields) => updateMessage(task.id, index, fields)} save={() => updateMessage(task.id, index, { saved: true })} />}
-                    {message.card === 'assets' && <article className="aw-card"><h3>资产与产物</h3>
+                    {message.card === 'assets' && <article className="aw-card"><h3>创作资产</h3>
                       {task.messages.some((item) => item.card === 'rewrite' && item.saved) ? task.messages.map((item, assetIndex) => item.card === 'rewrite' && item.saved && (
                         <button type="button" className="aw-asset-row" key={assetIndex} onClick={() => focusMessage(assetIndex)}>{item.target} · 第 {item.episode} 集 · {item.title} →</button>
                       )) : <p className="aw-card-note">还没有保存的草稿。确认改写后即可在这里找回。</p>}
@@ -1176,17 +1380,14 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
         </div>
         {task.messages.length > 0 && <div className="aw-composer-wrap">
           <div className="aw-compose-inner">
-            <div className="aw-quick" aria-label="快捷创作">
-              <button type="button" disabled={busy} onClick={() => welcomeAction('personal')}>个性化选题</button>
-              <button type="button" disabled={busy} onClick={startDataAnalysis}>{DATA_ANALYSIS_PROMPT}</button>
-              {APP_DEFAULT_SCENE.quickQuestions.map((label) => <button key={label} type="button" disabled={busy} onClick={() => send(label)}>{label}</button>)}
-              {video ? ['改写开场', '优化集尾'].map((label) => <button key={label} type="button" disabled={busy} onClick={() => send(label)}>{label}</button>)
-                : album && !videoMode ? ['分集拆解', '下一集简报'].map((label) => <button key={label} type="button" disabled={busy} onClick={() => send(label)}>{label}</button>)
-                  : !album ? SUGGESTIONS.map((item) => <button key={item.id} type="button" disabled={busy} onClick={() => runExample(item.id)}>{item.label}</button>) : null}
+            <div className="aw-quick" aria-label="快捷能力">
+              {QUICK_CAPABILITIES.map((item) => (
+                <button key={item.id} type="button" disabled={busy} onClick={() => useSkill(item.skill)}>{item.label}</button>
+              ))}
             </div>
-            <form className="aw-composer" onSubmit={submitComposer}>
-              {topicDraft ? <div className="aw-topic-draft"><span>热点共创</span><strong>{topicDraft.title}</strong><small>从我的作品中找候选</small></div>
-                : objectTrigger}
+            <form className={`aw-composer${activeSkill ? ' has-inline-skill' : ''}`} onSubmit={submitComposer}>
+              {activeSkill && <div ref={chatChip} className="aw-skill-chip-row aw-skill-chip-inline"><SkillChip skill={activeSkill} onRemove={() => setActiveSkill(null)} /></div>}
+              {objectTrigger}
               {attachments.length > 0 && <div className="aw-attachments">{attachments.map((item) => (
                 <span className="aw-attachment-chip" key={item.id} title={item.name}>{item.previewUrl && <img src={item.previewUrl} alt="" />}{item.name}<em>{formatFileSize(item.size)}</em><button type="button" aria-label={`移除 ${item.name}`} onClick={() => setAttachments((previous) => previous.filter((a) => a.id !== item.id))}>×</button></span>
               ))}</div>}
@@ -1194,9 +1395,19 @@ export default function AgentWorkspacePage({ entry, entryPrompt, onPromptConsume
               <div className="aw-input-row">
                 <input ref={attachInput} className="aw-file-input" type="file" multiple accept="image/*,.txt,.md,.csv,.tsv,.json,.jsonl,.yaml,.yml,.xml,.html,.log,.pdf,.doc,.docx,.xls,.xlsx" onChange={pickFiles} aria-label="上传材料给助手" />
                 <button type="button" className="aw-attach-btn" disabled={busy || attachments.length >= 5} title="上传图片或文件给助手扫描" onClick={() => attachInput.current?.click()} aria-label="上传材料">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M20 12 11 21a6 6 0 0 1-8-9L13 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l9-9"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.1a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
                 </button>
-                <textarea ref={composer} aria-label="输入创作任务" rows={topicDraft ? 4 : 2} value={input} placeholder={placeholder || agent.activeScene?.placeholder || '输入你想完成的创作任务…'} onChange={(event) => editInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) { event.preventDefault(); event.currentTarget.form.requestSubmit() } }} />
+                <div className="aw-skill-picker-anchor">
+                  <button type="button" className="aw-attach-btn aw-skill-btn aw-skill-picker-trigger" disabled={busy} title="选择技能" aria-label="选择 Skill" aria-expanded={skillPickerOpen} onClick={() => setSkillPickerOpen((open) => !open)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3.5l2.3 6.2 6.2 2.3-6.2 2.3-2.3 6.2-2.3-6.2L3.5 12l6.2-2.3L12 3.5z"/></svg>
+                  </button>
+                  {skillPickerOpen && <SkillPicker busy={busy} onClose={() => setSkillPickerOpen(false)} onPick={(skill) => { setSkillPickerOpen(false); useSkill(skill) }} onManage={() => { setSkillPickerOpen(false); openMarket() }} />}
+                </div>
+                <div className="aw-chat-input-wrap" ref={chatWrap}>
+                  <textarea ref={composer} aria-label="输入创作任务" rows={topicDraft ? 4 : 2} value={input} placeholder={placeholder || agent.activeScene?.placeholder || '输入你想完成的创作任务…'}
+                    className={activeSkill ? 'has-skill' : ''} style={activeSkill ? { textIndent: `${chatIndent}px` } : undefined}
+                    onChange={(event) => editInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) { event.preventDefault(); event.currentTarget.form.requestSubmit() } }} />
+                </div>
                 <button className="aw-send" type="submit" aria-label="发送" disabled={busy || (!input.trim() && !attachments.length)}>↑</button>
               </div>
             </form>

@@ -20,16 +20,16 @@
   box-shadow: 0 2px 6px #1f293705;
 }
 .pt-board svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-.pt-toolbar, .pt-tabs, .pt-tabs button, .pt-settings, .pt-settings label, .pt-hot-tools, .pt-projection, .pt-actions, .pt-actions button, .pt-labels, .pt-details summary { display: flex; align-items: center; }
+.pt-toolbar, .pt-tabs, .pt-tabs button, .pt-settings, .pt-settings label, .pt-projection, .pt-actions, .pt-actions button, .pt-labels, .pt-details summary { display: flex; align-items: center; }
 .pt-toolbar { justify-content: space-between; border-bottom: 1px solid var(--pt-line); gap: 12px; }
 .pt-tabs { gap: 24px; }
 .pt-tabs button { position: relative; gap: 6px; padding: 14px 0; font-size: 16px; font-weight: 500; color: var(--pt-muted); white-space: nowrap; }
 .aw-workspace .pt-tabs button:focus-visible { outline: 2px solid #128988; border-radius: 8px; outline-offset: -2px; }
 .pt-tabs button[aria-pressed="true"] { color: var(--pt-active); font-weight: 650; }
-.pt-tabs [aria-pressed="true"]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2.5px; border-radius: 4px; background: #09b6b2; }
+.pt-tabs [aria-pressed="true"]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2.5px; border-radius: 4px; background: #10C0D2; }
 .pt-tabs svg { width: 17px; height: 17px; }
-.pt-tabs button:hover, .pt-hot-tools button, .pt-details summary:hover { color: var(--pt-active); }
-.pt-settings, .pt-hot-tools { flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--pt-muted); }
+.pt-tabs button:hover, .pt-details summary:hover { color: var(--pt-active); }
+.pt-settings { flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--pt-muted); }
 .pt-sample { padding: 2px 7px; line-height: 1.6; border-radius: 4px; background: #f3f5f6; font-size: 11px; }
 .pt-settings label { gap: 5px; position: relative; white-space: nowrap; }
 .pt-settings select { appearance: none; field-sizing: content; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--pt-text); background: transparent; border: none; border-radius: 4px; padding: 4px 16px 4px 1px; }
@@ -54,7 +54,7 @@
 .pt-bar { background: #eaf0f2; }
 .pt-bar i { background: #b5c0c9; }
 .pt-options [aria-pressed="true"] .pt-bar { background: #d9eeec; }
-.pt-options [aria-pressed="true"] i { background: #0ab6b0; }
+.pt-options [aria-pressed="true"] i { background: #10C0D2; }
 .pt-loss { color: #ae492e; }
 .pt-options .pt-loss ~ .pt-bar i { background: #d68467; }
 .pt-reading { min-width: 0; padding-left: 24px; border-left: 1px solid var(--pt-line); }
@@ -75,9 +75,9 @@
 .pt-tradeoff { grid-area: 1 / 1; margin: 0 6px 0 86px; color: #555e68; font-size: 12.5px; line-height: 18px; padding-block: 8px; pointer-events: none; }
 .pt-actions { gap: 8px; grid-area: 1 / 2; z-index: 1; }
 .pt-actions button { color: var(--pt-active); font-size: 13px; font-weight: 550; gap: 6px; border: 1px solid #b7dcdb; padding: 0 13px; height: 34px; border-radius: 8px; }
-.pt-actions button:last-child { color: #fff; background: #00888b; border-color: #00888b; }
+.pt-actions button:last-child { color: #fff; background: #10C0D2; border-color: #10C0D2; }
 .pt-actions button:hover:not(:disabled) { background: var(--pt-soft); }
-.pt-actions button:last-child:hover:not(:disabled) { background: #057479; }
+.pt-actions button:last-child:hover:not(:disabled) { background: #0AA6B8; }
 .pt-details { grid-area: 1 / 1 / 2 / -1; min-width: 0; color: var(--pt-muted); font-size: 12px; }
 .pt-details summary { cursor: pointer; width: fit-content; list-style: none; gap: 4px; height: 34px; }
 .pt-details summary::-webkit-details-marker { display: none; }
@@ -103,7 +103,6 @@
   .pt-details { grid-row: 2; }
   .pt-toolbar { flex-wrap: wrap; gap: 4px 12px; }
   .pt-tabs button { padding: 12px 0; }
-  .pt-hot-tools { width: 100%; justify-content: space-between; padding: 4px 0 8px; }
   .pt-settings { gap: 10px; flex-wrap: wrap; padding: 4px 0; }
   .pt-main { grid-template-columns: minmax(0,1fr); gap: 13px; padding: 12px 0; }
   .pt-reading { padding-left: 0; border: none; }

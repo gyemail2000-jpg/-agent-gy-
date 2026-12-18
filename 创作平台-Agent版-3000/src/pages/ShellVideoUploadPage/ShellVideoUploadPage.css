@@ -64,7 +64,7 @@
   padding: 0 14px;
   border: 0;
   border-radius: 13px;
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
   font-size: 12px;
   cursor: pointer;
@@ -118,7 +118,7 @@
   padding: 0 26px;
   border: 0;
   border-radius: 4px;
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
   font-size: 13px;
   cursor: pointer;
@@ -165,11 +165,11 @@
 .svu-agreement input {
   width: 13px;
   height: 13px;
-  accent-color: #36cbcb;
+  accent-color: #10c0d2;
 }
 
 .svu-agreement a {
-  color: #36cbcb;
+  color: #10c0d2;
   text-decoration: none;
 }
 
@@ -503,7 +503,7 @@
 
 .svu-input-wrap input:focus {
   outline: none;
-  border-color: #36cbcb;
+  border-color: #10c0d2;
 }
 
 .svu-input-wrap > span {
@@ -554,7 +554,7 @@
 }
 
 .svu-switch input:checked + i {
-  background: #36cbcb;
+  background: #10c0d2;
 }
 
 .svu-switch input:checked + i::after {
@@ -597,7 +597,7 @@
 .svu-declare input {
   width: 12px;
   height: 12px;
-  accent-color: #36cbcb;
+  accent-color: #10c0d2;
 }
 
 .svu-declare span {
@@ -693,7 +693,7 @@
 }
 
 .svu-btn.primary {
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
 }
 

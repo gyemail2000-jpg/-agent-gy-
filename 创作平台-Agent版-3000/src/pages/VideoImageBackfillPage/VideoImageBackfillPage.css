@@ -162,8 +162,8 @@
 }
 
 .vb-new-cover-empty:hover {
-  border-color: #36cbcb;
-  color: #36cbcb;
+  border-color: #10c0d2;
+  color: #10c0d2;
 }
 
 .vb-cell-video {
@@ -227,7 +227,7 @@
 .vb-review-tag {
   left: auto;
   right: 4px;
-  background: #36cbcb;
+  background: #10c0d2;
 }
 
 .vb-video-title {
@@ -260,8 +260,8 @@
 }
 
 .vb-play:hover {
-  border-color: #36cbcb;
-  color: #36cbcb;
+  border-color: #10c0d2;
+  color: #10c0d2;
 }
 
 .vb-ops {
@@ -282,13 +282,13 @@
 }
 
 .vb-op-btn:hover {
-  border-color: #36cbcb;
-  color: #36cbcb;
+  border-color: #10c0d2;
+  color: #10c0d2;
 }
 
 .vb-op-btn.primary {
-  border-color: #36cbcb;
-  background: #36cbcb;
+  border-color: #10c0d2;
+  background: #10c0d2;
   color: #fff;
 }
 
@@ -325,7 +325,7 @@
 }
 
 .vb-btn.primary {
-  border-color: #36cbcb;
-  background: #36cbcb;
+  border-color: #10c0d2;
+  background: #10c0d2;
   color: #fff;
 }

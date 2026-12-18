@@ -46,6 +46,31 @@
   margin-bottom: 18px;
 }
 
+.revenue-title-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.revenue-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #a8e6e9;
+  border-radius: 4px;
+  background: #f2fdfd;
+  color: #00969a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.revenue-ai-btn:hover { background: #10C0D2; border-color: #10C0D2; color: #fff; }
+
 .revenue-overview-card {
   padding-bottom: 22px;
 }
@@ -74,7 +99,7 @@
 }
 
 .revenue-metric.active {
-  border: 1px solid #36CBCB;
+  border: 1px solid #10C0D2;
   background: #fff;
 }
 
@@ -179,7 +204,7 @@
 
 .revenue-date-filter button.active {
   background: #e8ffff;
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .revenue-date-filter .date-range {
@@ -309,8 +334,8 @@
 }
 
 .revenue-pagination button.active {
-  border-color: #36CBCB;
-  color: #36CBCB;
+  border-color: #10C0D2;
+  color: #10C0D2;
 }
 
 .revenue-pagination button:disabled {
@@ -368,7 +393,7 @@
 }
 
 .chart-area {
-  fill: rgba(54, 203, 203, 0.18);
+  fill: rgba(16, 192, 210, 0.18);
 }
 
 .chart-line {
@@ -460,7 +485,7 @@
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  background: rgba(54, 203, 203, 0.12);
+  background: rgba(16, 192, 210, 0.12);
   flex-shrink: 0;
 }
 
@@ -492,8 +517,8 @@
 }
 
 .urge-rule-btn:hover {
-  border-color: #36cbcb;
-  color: #36cbcb;
+  border-color: #10c0d2;
+  color: #10c0d2;
 }
 
 .urge-body {
@@ -513,7 +538,7 @@
   padding: 14px 16px;
   border-radius: 10px;
   background: linear-gradient(150deg, #f2fcfc 0%, #e4f7f7 100%);
-  border: 1px solid rgba(54, 203, 203, 0.15);
+  border: 1px solid rgba(16, 192, 210, 0.15);
 }
 
 .urge-stat-block {
@@ -557,7 +582,7 @@
 .urge-action {
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px dashed rgba(54, 203, 203, 0.25);
+  border-top: 1px dashed rgba(16, 192, 210, 0.25);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -583,20 +608,20 @@
   padding: 0 16px;
   border: none;
   border-radius: 15px;
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s;
   align-self: flex-start;
-  box-shadow: 0 3px 8px rgba(54, 203, 203, 0.35);
+  box-shadow: 0 3px 8px rgba(16, 192, 210, 0.35);
 }
 
 .urge-go-btn:hover {
   opacity: 0.92;
   transform: translateY(-1px);
-  box-shadow: 0 5px 12px rgba(54, 203, 203, 0.4);
+  box-shadow: 0 5px 12px rgba(16, 192, 210, 0.4);
 }
 
 /* 右侧：排行榜 */
@@ -654,8 +679,8 @@
 }
 
 .urge-record-rank.top-1 {
-  background: linear-gradient(135deg, #36cbcb, #1fb3b3);
-  box-shadow: 0 2px 5px rgba(54, 203, 203, 0.35);
+  background: linear-gradient(135deg, #10c0d2, #1fb3b3);
+  box-shadow: 0 2px 5px rgba(16, 192, 210, 0.35);
 }
 
 .urge-record-rank.top-2 {

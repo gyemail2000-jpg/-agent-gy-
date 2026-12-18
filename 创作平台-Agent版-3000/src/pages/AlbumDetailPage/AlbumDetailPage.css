@@ -326,7 +326,7 @@
 }
 
 .ad-material-item:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #F5FFFF;
 }
 
@@ -362,7 +362,7 @@
   height: 18px;
   padding: 0 7px;
   border-radius: 9px;
-  background: rgba(54, 203, 203, .12);
+  background: rgba(16, 192, 210, .12);
   color: #12ABAB;
   font-size: 10px;
   font-style: normal;
@@ -399,7 +399,7 @@
 }
 
 .ad-upload-trigger:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #EFFFFF;
 }
 
@@ -546,8 +546,8 @@
 .ad-field input:focus,
 .ad-field textarea:focus,
 .ad-field select:focus {
-  border-color: #36CBCB;
-  box-shadow: 0 0 0 2px rgba(54, 203, 203, 0.12);
+  border-color: #10C0D2;
+  box-shadow: 0 0 0 2px rgba(16, 192, 210, 0.12);
 }
 
 .ad-field-error {
@@ -594,7 +594,7 @@
   height: 20px;
   padding: 0 8px;
   border-radius: 10px;
-  background: rgba(54, 203, 203, .9);
+  background: rgba(16, 192, 210, .9);
   color: #FFFFFF;
   font-size: 11px;
   line-height: 20px;
@@ -662,12 +662,12 @@
 }
 
 .ad-idcard-trigger:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #EFFFFF;
 }
 
 .ad-idcard-trigger svg {
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .ad-idcard-trigger span {
@@ -782,7 +782,7 @@
 }
 
 .ad-supplement-btn.submit {
-  background: #36CBCB;
+  background: #10C0D2;
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -802,7 +802,7 @@
   display: flex;
   justify-content: center;
   margin-bottom: 12px;
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .ad-success-card .ad-upgrade-title {
@@ -833,8 +833,11 @@
 .ad-summary-actions {
   display: flex;
   align-items: center;
-  gap: 18px;
-  flex: 0 0 auto;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .ad-creative-analysis-btn {
@@ -870,7 +873,7 @@
 
 .ad-upload-btn {
   color: #FFFFFF;
-  background: #36CBCB;
+  background: #10C0D2;
 }
 
 .ad-upload-btn:hover {
@@ -1395,7 +1398,7 @@
 }
 
 .ad-upgrade-confirm {
-  background: #36CBCB;
+  background: #10C0D2;
   color: #FFF;
 }
 

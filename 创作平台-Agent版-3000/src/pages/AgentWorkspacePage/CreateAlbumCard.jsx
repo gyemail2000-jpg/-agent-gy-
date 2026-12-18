@@ -14,7 +14,7 @@ function readCover(file) {
   })
 }
 
-export default function CreateAlbumCard({ message, update, onCreate, onOpenAssets }) {
+export default function CreateAlbumCard({ message, update, onCreate, onOpenAssets, onPreAudit }) {
   const draft = message.albumDraft || {}
   const created = message.created
   const [error, setError] = useState('')
@@ -58,7 +58,7 @@ export default function CreateAlbumCard({ message, update, onCreate, onOpenAsset
         <img src={created.cover} alt="" />
         <div><strong>{created.title}</strong><small>{created.albumCategory} · {created.episodes || '待定'} 集 · {created.schedule}更新</small><small>已设为当前对象，可在创作对象栏切换</small></div>
       </div>
-      <button type="button" className="aw-action" onClick={onOpenAssets}>查看资产与产物 →</button>
+      <button type="button" className="aw-action" onClick={onOpenAssets}>查看创作资产 →</button>
     </article>
   )
 
@@ -82,7 +82,9 @@ export default function CreateAlbumCard({ message, update, onCreate, onOpenAsset
         ))}
       </div>
       {error && <p className="aw-card-note" role="alert">{error}</p>}
-      <div className="aw-create-foot"><small>封面选填，未上传时使用默认占位图</small><button type="button" className="aw-action" onClick={submit}>创建专辑 →</button></div>
+      <div className="aw-create-foot"><small>封面选填，未上传时使用默认占位图</small>
+        <button type="button" className="aw-preaudit-link" onClick={onPreAudit}>AI预审 →</button>
+        <button type="button" className="aw-action" onClick={submit}>创建专辑 →</button></div>
     </article>
   )
 }

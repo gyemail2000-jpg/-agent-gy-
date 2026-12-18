@@ -70,8 +70,8 @@
 }
 
 .aam-tabs button.active {
-  color: #36cbcb;
-  border-bottom-color: #36cbcb;
+  color: #10c0d2;
+  border-bottom-color: #10c0d2;
   font-weight: 500;
 }
 
@@ -107,7 +107,7 @@
 .aam-field input:focus,
 .aam-field select:focus {
   outline: none;
-  border-color: #36cbcb;
+  border-color: #10c0d2;
 }
 
 /* 创建新专辑 tab */
@@ -195,7 +195,7 @@
 }
 
 .aam-album-tag.shell {
-  background: rgba(54, 203, 203, 0.1);
+  background: rgba(16, 192, 210, 0.1);
   color: #13b5b1;
 }
 
@@ -235,7 +235,7 @@
 }
 
 .aam-btn-primary {
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
 }
 

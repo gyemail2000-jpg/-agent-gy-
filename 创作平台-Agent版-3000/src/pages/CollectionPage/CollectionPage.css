@@ -27,12 +27,12 @@
 }
 
 .collection-page .step-item.active {
-  color: #36CBCB;
+  color: #10C0D2;
   font-weight: 500;
 }
 
 .collection-page .step-item.done {
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .collection-page .step-number {
@@ -48,12 +48,12 @@
 }
 
 .collection-page .step-item.active .step-number {
-  background: #36CBCB;
+  background: #10C0D2;
   color: #FFF;
 }
 
 .collection-page .step-item.done .step-number {
-  background: #36CBCB;
+  background: #10C0D2;
   color: #FFF;
 }
 
@@ -64,7 +64,7 @@
 }
 
 .collection-page .step-line.done {
-  background: #36CBCB;
+  background: #10C0D2;
 }
 
 .collection-steps {
@@ -83,7 +83,7 @@
 }
 
 .collection-step.active {
-  color: #36CBCB;
+  color: #10C0D2;
   font-weight: 500;
 }
 
@@ -100,7 +100,7 @@
 }
 
 .collection-step.active .collection-step-number {
-  background: #36CBCB;
+  background: #10C0D2;
   color: #FFF;
 }
 
@@ -135,7 +135,7 @@
 .collection-section-dot {
   width: 4px;
   height: 14px;
-  background: #36CBCB;
+  background: #10C0D2;
   border-radius: 2px;
 }
 
@@ -148,7 +148,7 @@
 .collection-tip-link {
   margin-left: auto;
   font-size: 12px;
-  color: #36CBCB;
+  color: #10C0D2;
   text-decoration: none;
 }
 
@@ -193,7 +193,7 @@
 
 .collection-input:focus {
   outline: none;
-  border-color: #36CBCB;
+  border-color: #10C0D2;
 }
 
 .collection-textarea {
@@ -210,7 +210,7 @@
 
 .collection-textarea:focus {
   outline: none;
-  border-color: #36CBCB;
+  border-color: #10C0D2;
 }
 
 .collection-char-count {
@@ -231,7 +231,7 @@
   display: inline-block;
   margin-top: 6px;
   font-size: 12px;
-  color: #36CBCB;
+  color: #10C0D2;
   text-decoration: none;
 }
 
@@ -253,7 +253,7 @@
 .collection-radio input {
   width: 14px;
   height: 14px;
-  accent-color: #36CBCB;
+  accent-color: #10C0D2;
 }
 
 /* 封面 */
@@ -277,12 +277,12 @@
 }
 
 .collection-cover-box:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
 }
 
 .collection-cover-plus {
   font-size: 20px;
-  color: #36CBCB;
+  color: #10C0D2;
   line-height: 1;
 }
 
@@ -323,11 +323,11 @@
 }
 
 .collection-pay-card:hover {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
 }
 
 .collection-pay-card.active {
-  border-color: #36CBCB;
+  border-color: #10C0D2;
   background: #F6FFFF;
 }
 
@@ -339,7 +339,7 @@
 }
 
 .collection-pay-card.active .collection-pay-title {
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .collection-pay-desc {
@@ -348,7 +348,7 @@
 }
 
 .collection-pay-card.active .collection-pay-desc {
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .collection-pay-tip {
@@ -407,13 +407,13 @@
 }
 
 .collection-btn-submit {
-  background: #36CBCB;
+  background: #10C0D2;
   color: #FFF;
 }
 
 .collection-btn-submit:hover {
   opacity: 0.9;
-  box-shadow: 0 3px 10px rgba(54, 203, 203, 0.3);
+  box-shadow: 0 3px 10px rgba(16, 192, 210, 0.3);
 }
 
 /* 右侧预览 */
@@ -489,19 +489,19 @@
 
 .collection-phone-tab {
   font-size: 12px;
-  color: #36CBCB;
+  color: #10C0D2;
   margin-bottom: 8px;
 }
 
 /* 封面上传预览 */
 .collection-cover-box.has-image {
-  border: 1px solid #36CBCB;
+  border: 1px solid #10C0D2;
   background: #F6FFFF;
 }
 
 .collection-cover-preview {
   font-size: 12px;
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 /* 上传视频步骤 */

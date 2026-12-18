@@ -4,7 +4,9 @@
   min-height: 100vh;
   background: #F5F6F7;
   position: relative;
-  overflow-x: hidden;
+  /* clip 不创建滚动容器：overflow-x: hidden 会让 overflow-y 变成 auto，
+     导致右侧常驻边栏的 sticky 相对 .app 而非视口，下滑后边栏跟着滚走。 */
+  overflow-x: clip;
 }
 
 .app.sidebar-collapsed {
@@ -27,9 +29,30 @@
   transition: margin-left 0.18s ease;
 }
 
-/* 助手面板改为纯悬浮覆盖，不再挤压内容区 */
-.app.has-agent-open .content-wrapper {
-  padding-right: 0;
+/* 进入对话后平台侧栏隐藏，内容区从左侧零距离起始，由工作台任务栏占位 */
+.app.agent-conversation .content-wrapper {
+  margin-left: 0;
+}
+
+/* 功能页面：助手边栏嵌入主内容右侧，与专辑列表并排，不用弹窗覆盖 */
+.app.has-agent-open .main-wrapper > .global-agent-panel.ga-mode-sidebar {
+  position: sticky;
+  top: 56px;
+  right: auto;
+  flex: 0 0 min(372px, 30vw);
+  width: min(372px, 30vw);
+  height: calc(100vh - 64px);
+  max-height: calc(100vh - 64px);
+  margin: 8px 12px 8px 0;
+  align-self: flex-start;
+  z-index: 2;
+}
+@media (max-width: 900px) {
+  .app.has-agent-open .main-wrapper > .global-agent-panel.ga-mode-sidebar {
+    flex-basis: min(320px, 34vw);
+    width: min(320px, 34vw);
+    margin-right: 8px;
+  }
 }
 
 .home-page {
@@ -46,6 +69,11 @@
 
 .app.has-agent-open .home-shell {
   max-width: 100%;
+}
+
+/* 嵌入式 Agent 边栏展开时，专辑详情面板按内容区宽度收敛，避免按钮被边栏遮挡 */
+.app.has-agent-open .ad-panel {
+  width: 100%;
 }
 
 .home-main {
@@ -77,8 +105,8 @@
   cursor: pointer;
 }
 
-.home-version-bar button:hover { border-color: #36cbcb; background: #eefbfb; }
-.home-version-bar button:focus-visible { outline: 2px solid #36cbcb; outline-offset: 2px; }
+.home-version-bar button:hover { border-color: #10c0d2; background: #eefbfb; }
+.home-version-bar button:focus-visible { outline: 2px solid #10c0d2; outline-offset: 2px; }
 
 .home-left {
   flex: 1;
@@ -150,7 +178,7 @@
 }
 
 .home-footer a:hover {
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .home-footer span {
@@ -262,7 +290,7 @@
   height: 30px;
   border-radius: 50%;
   color: #FFFFFF;
-  background: #36CBCB;
+  background: #10C0D2;
   transition: background 0.16s ease, opacity 0.16s ease;
 }
 
@@ -468,7 +496,7 @@
 }
 
 .home-agent-new:hover {
-  background: rgba(54, 203, 203, 0.12);
+  background: rgba(16, 192, 210, 0.12);
 }
 
 @media (max-width: 900px) {

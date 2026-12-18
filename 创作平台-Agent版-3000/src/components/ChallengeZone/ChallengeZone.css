@@ -16,7 +16,7 @@
   right: -86px;
   top: -98px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(54, 203, 203, 0.12), rgba(54, 203, 203, 0));
+  background: radial-gradient(circle, rgba(16, 192, 210, 0.12), rgba(16, 192, 210, 0));
   pointer-events: none;
 }
 
@@ -65,7 +65,7 @@
 
 .challenge-mine:hover,
 .challenge-mine.active {
-  border-color: #36cbcb;
+  border-color: #10c0d2;
   color: #13a8a8;
   background: #f3ffff;
 }
@@ -180,7 +180,7 @@
   line-height: 16px;
 }
 
-.challenge-category-teal { background: #36cbcb; }
+.challenge-category-teal { background: #10c0d2; }
 .challenge-category-blue { background: #4285f4; }
 .challenge-category-orange { background: #fa8c16; }
 .challenge-category-purple { background: #8b5cf6; }
@@ -262,7 +262,7 @@
 
 .challenge-awards {
   border: none;
-  background: #e6fafa;
+  background: #e6f8fb;
   color: #13a8a8;
   white-space: nowrap;
 }
@@ -390,7 +390,7 @@
 }
 
 .challenge-drawer-footer button:hover {
-  background: #36cbcb;
+  background: #10c0d2;
   transform: translateY(-1px);
 }
 

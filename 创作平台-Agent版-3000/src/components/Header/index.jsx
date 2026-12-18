@@ -2,14 +2,15 @@ import React from 'react'
 import './Header.css'
 
 /**
- * 顶部栏：只保留品牌 / 项目切换 / 积分 / 通知 / 用户。
- * 工作区导航（首页、AI 助手、IP 世界等）已下沉到左侧栏分组，避免和侧栏重复。
+ * 顶部栏：品牌 / 项目切换 / 积分 / 通知 / 用户。
+ * 对话态平台 logo 与项目空间占据最左侧，顶部不放总导航或工作区切换 tab。
+ * 「首页」入口下沉到工作台对话区面包屑。
  */
-function Header({ onToggleSidebar, sidebarCollapsed, onOpenAssistant }) {
+function Header({ onToggleSidebar, sidebarCollapsed, onOpenAssistant, hideSidebar = false }) {
   return (
     <header className="header">
       <div className="header-left">
-        <button
+        {!hideSidebar && <button
           type="button"
           className="header-collapse"
           onClick={() => onToggleSidebar?.()}
@@ -20,7 +21,7 @@ function Header({ onToggleSidebar, sidebarCollapsed, onOpenAssistant }) {
             <rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="currentColor" strokeWidth="1.2" />
             <line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" strokeWidth="1.2" />
           </svg>
-        </button>
+        </button>}
 
         <div className="header-brand">
           <img src="/images/creator-platform-logo.png" alt="腾讯视频" className="brand-logo-img" width="600" height="72" />
@@ -40,6 +41,7 @@ function Header({ onToggleSidebar, sidebarCollapsed, onOpenAssistant }) {
             <path d="M3 5L6 8L9 5" stroke="#999" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
+
       </div>
 
       <div className="header-right">

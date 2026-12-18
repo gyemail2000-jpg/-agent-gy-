@@ -346,7 +346,7 @@
 
 .ve-input-wrap input:focus {
   outline: none;
-  border-color: #36cbcb;
+  border-color: #10c0d2;
 }
 
 .ve-input-wrap > span {
@@ -389,7 +389,7 @@
 }
 
 .ve-topic.active {
-  color: #36cbcb;
+  color: #10c0d2;
 }
 
 .ve-topic-hot {
@@ -440,7 +440,7 @@
 }
 
 .ve-switch input:checked + i {
-  background: #36cbcb;
+  background: #10c0d2;
 }
 
 .ve-switch input:checked + i::after {
@@ -474,7 +474,7 @@
 .ve-declare input {
   width: 12px;
   height: 12px;
-  accent-color: #36cbcb;
+  accent-color: #10c0d2;
 }
 
 /* 底部按钮 */
@@ -499,6 +499,6 @@
 }
 
 .ve-btn.primary {
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
 }

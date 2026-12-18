@@ -83,8 +83,8 @@
 }
 
 .tc-link-btn:hover {
-  border-color: #36cbcb;
-  color: #36cbcb;
+  border-color: #10c0d2;
+  color: #10c0d2;
 }
 
 .tc-notice {
@@ -104,7 +104,7 @@
   padding: 0 12px;
   border: 0;
   border-radius: 4px;
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
   font-size: 12px;
   cursor: pointer;
@@ -183,7 +183,7 @@
 }
 
 .tc-task-btn-primary {
-  background: #36cbcb;
+  background: #10c0d2;
   color: #fff;
 }
 
@@ -194,7 +194,7 @@
 .tc-task-btn-ghost {
   background: #fff;
   border: 1px solid #b5e8e8;
-  color: #36cbcb;
+  color: #10c0d2;
 }
 
 .tc-task-btn-ghost:hover {
@@ -276,7 +276,7 @@
 .tc-progress-fill {
   height: 100%;
   border-radius: 3px;
-  background: linear-gradient(90deg, #5adcdc, #36cbcb);
+  background: linear-gradient(90deg, #5adcdc, #10c0d2);
   transition: width 0.3s ease;
 }
 

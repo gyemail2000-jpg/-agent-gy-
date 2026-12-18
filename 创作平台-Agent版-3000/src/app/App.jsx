@@ -2,13 +2,14 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import ActivityPage from '../pages/ActivityPage'
 import AgentWorkspacePage from '../pages/AgentWorkspacePage'
 import AlbumDetailPage from '../pages/AlbumDetailPage'
-import CreativeAnalysisModal from '../pages/AlbumDetailPage/CreativeAnalysisModal'
+import AccountDataPage from '../pages/AccountDataPage'
+import AlbumDataPage from '../pages/AlbumDataPage'
 import BatchSchedulePage from '../pages/BatchSchedulePage'
 import AlbumInfoEditPage from '../pages/AlbumInfoEditPage'
 import CreateShellPage from '../pages/CreateShellPage'
 import ShellVideoUploadPage from '../pages/ShellVideoUploadPage'
 import CreatorLayout from '../layouts/CreatorLayout'
-import ContentManagementPage from '../pages/ContentManagementPage'
+import ContentManagementPage, { albumRows } from '../pages/ContentManagementPage'
 import HomePage from '../pages/HomePage'
 import IPWorldPage from '../pages/IPWorldPage'
 import NewVersionPage from '../pages/NewVersionPage'
@@ -63,9 +64,11 @@ function App() {
   const [agentEntry, setAgentEntry] = useState(null)
   const [agentPrompt, setAgentPrompt] = useState('')
   const [agentConversationActive, setAgentConversationActive] = useState(false)
+  const [agentConversationSignal, setAgentConversationSignal] = useState(0)
   const openAgentWorkspace = (intent) => {
     setAgentPrompt('')
     setAgentEntry(typeof intent === 'string' ? intent : null)
+    setAgentConversationSignal((value) => (intent && typeof intent === 'object' && intent.conversation ? value + 1 : 0))
     setCurrentPage('agent')
   }
   const [selectedAlbum, setSelectedAlbum] = useState(null)
@@ -99,15 +102,10 @@ function App() {
     return () => window.removeEventListener('hashchange', openLinkedWork)
   }, [])
   const [backfilledAlbum, setBackfilledAlbum] = useState(null)
-  const [creativeAnalysis, setCreativeAnalysis] = useState(null)
 
   const openAlbumDetail = (album) => {
     setSelectedAlbum(album)
     setCurrentPage('albumDetail')
-  }
-
-  const openCreativeAnalysis = (album, options = {}) => {
-    setCreativeAnalysis({ album, options })
   }
 
   const openUpgrade = (album) => {
@@ -181,6 +179,17 @@ function App() {
     if (t === 'ipWorld') return setCurrentPage('ipWorld')
     if (t === 'revenue' || t === 'revenueData') return setCurrentPage('revenueData')
     if (t === 'settlement') return setCurrentPage('settlement')
+    if (t === 'accountData') return setCurrentPage('accountData')
+    if (t === 'albumData') return setCurrentPage('albumData')
+    // 边栏「专辑资料补齐」列表：按专辑名跳到对应专辑资料页（补充专辑资料流程）
+    if (t.startsWith('supplement/')) {
+      const title = decodeURIComponent(t.slice('supplement/'.length))
+      const target = albumRows.find((row) => row.title === title)
+      if (target) return openSupplement(target)
+      return setCurrentPage('content')
+    }
+    // 边栏「进入 Agent 查看详细报告」：进入对话态 Agent 主页面
+    if (t === 'conversation') return openAgentWorkspace({ conversation: true })
     if (t.startsWith('album/')) {
       // album/<id|title>：暂时只切到内容管理页（后续可对照 id 打开详情）
       return setCurrentPage('content')
@@ -202,6 +211,7 @@ function App() {
     >
       <CreatorLayout
         conversationActive={agentConversationActive}
+        pageKey={currentPage}
         activePage={
           currentPage === 'albumDetail' ||
           currentPage === 'albumEdit' ||
@@ -216,9 +226,10 @@ function App() {
         }
         onContent={() => setCurrentPage('content')}
         onVideo={() => setCurrentPage('video')}
-        onHome={() => openAgentWorkspace()}
+        onHome={() => setCurrentPage('home')}
         onLegacyHome={() => setCurrentPage('home')}
         onOpenAgent={() => openAgentWorkspace()}
+        onOpenAgentConversation={() => openAgentWorkspace({ conversation: true })}
         onOpenIPWorld={() => setCurrentPage('ipWorld')}
         onPublishSelfMedia={() => setCurrentPage('selfMediaAlbum')}
         onPublish={(type = 'album') => {
@@ -234,13 +245,14 @@ function App() {
         }}
         onRevenueData={() => setCurrentPage('revenueData')}
         onSettlement={() => setCurrentPage('settlement')}
+        onAccountData={() => setCurrentPage('accountData')}
+        onAlbumData={() => setCurrentPage('albumData')}
         onActivity={() => setCurrentPage('activity')}
         onTaskCenter={() => setCurrentPage('taskCenter')}
       >
         {currentPage === 'albumDetail' ? (
           <AlbumDetailPage
             album={selectedAlbum}
-            onCreativeAnalysis={openCreativeAnalysis}
             onBack={() => setCurrentPage('content')}
             onEdit={() => {
               if (selectedAlbum?.shellOnly) {
@@ -465,7 +477,6 @@ function App() {
           <ContentManagementPage
             backfilledAlbum={backfilledAlbum}
             onOpenDetail={openAlbumDetail}
-            onCreativeAnalysis={openCreativeAnalysis}
             onSupplement={openSupplement}
             onPublish={() => {
               setPublishType('album')
@@ -492,7 +503,7 @@ function App() {
             }}
           />
         ) : currentPage === 'agent' ? (
-          <AgentWorkspacePage entry={agentEntry} entryPrompt={agentPrompt} onPromptConsumed={() => setAgentPrompt('')} onConversationChange={setAgentConversationActive} />
+          <AgentWorkspacePage entry={agentEntry} entryPrompt={agentPrompt} conversationSignal={agentConversationSignal} onPromptConsumed={() => setAgentPrompt('')} onConversationChange={setAgentConversationActive} />
         ) : currentPage === 'home' ? (
           <HomePage
             onOpenAgent={openAgentWorkspace}
@@ -503,6 +514,13 @@ function App() {
             onOpenRevenue={() => setCurrentPage('revenueData')}
             onOpenTaskCenter={() => setCurrentPage('taskCenter')}
           />
+        ) : currentPage === 'accountData' ? (
+          <AccountDataPage
+            onViewAllAlbums={() => setCurrentPage('content')}
+            onOpenAlbum={(row) => openAlbumDetail({ title: row.title, cover: row.cover })}
+          />
+        ) : currentPage === 'albumData' ? (
+          <AlbumDataPage onSwitchAlbum={() => setCurrentPage('content')} />
         ) : currentPage === 'revenueData' ? (
           <RevenueDataPage onGoContent={() => setCurrentPage('content')} />
         ) : currentPage === 'settlement' ? (
@@ -526,16 +544,6 @@ function App() {
           />
         )}
       </CreatorLayout>
-
-      {creativeAnalysis && (
-        <CreativeAnalysisModal
-          album={creativeAnalysis.album}
-          videos={creativeAnalysis.options.videos || creativeAnalysis.album?.videos || []}
-          initialTab={creativeAnalysis.options.tab}
-          initialScriptOpen={creativeAnalysis.options.scriptOpen}
-          onClose={() => setCreativeAnalysis(null)}
-        />
-      )}
     </AgentProvider>
   )
 }

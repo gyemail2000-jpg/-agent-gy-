@@ -27,8 +27,33 @@ const withdrawRows = [
   { time: '2026-07-28 09:45:31', type: '会员分账', amount: '¥36.20', albums: 2, periods: 1, status: '提现失败', order: 'HL2026072809453179' },
 ]
 
+const WITHDRAW_RULE_PROMPT = '火龙漫剧提现的规则是什么。'
+
+// 账期明细里标记为「不可提现」的专辑，供侧栏列表卡与详细解释复用
+const UNAVAILABLE_ALBUMS = [
+  { name: '豪门月嫂她藏了马甲', amount: '¥0.01' },
+  { name: '侯门庶女她装疯十三年', amount: '¥0.01' },
+]
+
+const WITHDRAW_RULE_ANSWER = `**火龙漫剧提现规则**\n\n` +
+  `1. **可提现口径**：结算概览里火龙累计收益 ¥0.15，火龙待提现收益 ¥0，并提示「有0.15元暂时无法提现」。累计收益不等于可提现金额，只有完成账期结算、满足提现条件的部分才会计入待提现收益。\n` +
+  `2. **账单口径**：提现账单每一行区分「累计收益 / 不可提现收益 / 已提现收益 / 待提现收益」。例如 2026年04月 流量分成累计 ¥0.06、不可提现 ¥0.06、已提现 ¥0.00、待提现 ¥0.00；活动收益里挑战赛二期有 ¥2.40 不可提现、¥5.00 待提现。\n` +
+  `3. **提现状态**：提现记录里有「已到账」「处理中」「提现失败」三种状态，金额进入待提现后还要经过提现单据处理，不是即时到账。\n` +
+  `4. **核对路径**：先在提现账单按账期和收益类型核对四列金额，再看提现记录的到账状态；若仍有差额，可点「联系客服」3 轮后转人工核查，并准备好账期、专辑名与结算单号。`
+
+/** 单部专辑的不可提现原因：详细版本解释 */
+function unavailableReason(row) {
+  return `**《${row.name}》不可提现原因（详细版）**\n\n` +
+    `1. **金额与状态**：账期内收益 ${row.amount}，在账期明细里被标记为「不可提现」；结算概览显示火龙待提现收益 ¥0、累计收益 ¥0.15，并提示有 0.15 元暂时无法提现，与该专辑状态一致。\n` +
+    `2. **原因拆解**：\n` +
+    `   - 账期口径：收益按账期结算，账单把金额分到「累计收益 / 不可提现收益 / 已提现收益 / 待提现收益」四列。该专辑所在账期的金额仍全部落在「不可提现收益」列，如 2026年04月 流量分成 ¥0.06 不可提现。\n` +
+    `   - 门槛口径：单部专辑账期内收益 ${row.amount}，尚未满足平台提现门槛与账期结算条件，因此不会进入「待提现收益」。\n` +
+    `   - 状态口径：提现记录里存在「处理中」与「提现失败」的单据，说明提现还受单据状态影响；该专辑目前没有对应的已提现或待提现单据。\n` +
+    `3. **下一步**：① 在提现账单按账期与收益类型核对「不可提现收益」列；② 等账期结算完成并满足条件后，金额转入待提现收益；③ 若账期已结束仍有疑问，点「联系客服」3 轮后转人工，并带上账期、专辑名与结算单号。`
+}
+
 function SettlementPage() {
-  const { send, setOpen } = useAgent()
+  const { send, setOpen, appendCard } = useAgent()
   const [billType, setBillType] = useState('全部收益')
   const [recordType, setRecordType] = useState('全部收益')
   const [recordRange, setRecordRange] = useState('近30天')
@@ -39,14 +64,12 @@ function SettlementPage() {
     key: 'settlement',
     profile: 'settlement',
     displayName: '结算管理',
-    greeting: '您可以向我提问结算相关的知识问题',
+    greeting: '已切到结算管理。我能帮你核对提现门槛与到账时效、解释为什么暂时不能提现、看懂账单口径，并在有问题时带你转人工。',
     placeholder: '问问提现规则、到账时间、为什么不能提现…',
     quickQuestions: ['提现有什么门槛？', '为什么现在不能提现？', '提现多久到账？'],
     pageActions: [
-      {
-        label: '到账规则',
-        prompt: '请告诉我提现到账的一般时效和影响因素。如果我已经提了但还没到账该怎么办？',
-      },
+      { label: '提现规则', onClick: () => askWithdrawRule() },
+      { label: '不可提现原因', onClick: () => askUnavailableReason() },
     ],
     handoff: {
       label: '金额争议转人工',
@@ -55,9 +78,46 @@ function SettlementPage() {
     getContext: () => ({
       totalRevenue: '¥0.15',
       withdrawableRevenue: '¥0',
+      unavailableHint: '有0.15元暂时无法提现',
       withdrawRecordCount: withdrawRows.length,
+      billType,
+      recordType,
+      recordRange,
+      unavailableAlbums: UNAVAILABLE_ALBUMS,
+      unavailableBills: [...billRows, ...activityBillRows]
+        .filter((row) => row.unavailable !== '¥0.00')
+        .map((row) => ({ period: row.period, type: row.type, project: row.project, unavailable: row.unavailable })),
     }),
   })
+
+  // 便捷技能「提现规则」
+  const askWithdrawRule = () => {
+    setOpen(true)
+    send(WITHDRAW_RULE_PROMPT, undefined, { fallbackReply: WITHDRAW_RULE_ANSWER })
+  }
+
+  // 便捷技能「不可提现原因」：返回不可提现专辑列表卡，选择后给出详细版本解释
+  const askUnavailableReason = () => {
+    setOpen(true)
+    const answer = `**当前不可提现专辑**\n\n` +
+      `火龙累计收益 ¥0.15、待提现收益 ¥0，页面提示「有0.15元暂时无法提现」。当前账期明细里标记为不可提现的专辑共 ${UNAVAILABLE_ALBUMS.length} 部，选择一部查看详细原因与处理建议。`
+    send('当前有哪些专辑不可提现？请返回可选择的专辑列表，并给出每部专辑的不可提现原因。', undefined, {
+      fallbackReply: answer,
+    }).then(() => {
+      appendCard({
+        kind: 'list',
+        title: '不可提现专辑',
+        desc: '选择一部专辑，查看该专辑不可提现的详细原因与处理建议。',
+        items: UNAVAILABLE_ALBUMS.map((row) => ({
+          label: `《${row.name}》`,
+          meta: `${row.amount} 不可提现`,
+          prompt: `请详细解释《${row.name}》为什么不可提现，以及需要满足什么条件才能提现。`,
+          fallbackReply: unavailableReason(row),
+        })),
+        actions: [{ label: '查看收益数据', intent: 'navigate', navigate: 'revenue' }],
+      })
+    })
+  }
 
   const askWithIntent = (intent) => {
     setOpen(true)

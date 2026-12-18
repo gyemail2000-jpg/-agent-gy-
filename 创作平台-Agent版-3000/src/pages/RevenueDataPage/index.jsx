@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { AskAssistant, AssistantHelpIcon, useAgentScene } from '../../features/creator-agent'
+import { AskAssistant, AssistantHelpIcon, useAgentScene, useAgent } from '../../features/creator-agent'
 import './RevenueDataPage.css'
 
 const PLATFORMS = ['火龙漫剧收益', '腾讯视频收益']
@@ -69,30 +69,108 @@ const dramaCoverOf = (title) => {
   rows.forEach((row) => { row.cover = dramaCoverOf(row.title) })
 })
 
+const REVENUE_ANALYSIS_PROMPT = '基于当前选中的平台和分类，告诉我这一类收益主要来自哪里、有什么经营建议。'
+
+const REVENUE_ANSWER = (platform, category) => `**收益构成分析（${platform} / ${category}）**\n\n` +
+  `1. **当前筛选**：收益明细里${platform === '腾讯视频收益' ? '全部收益近 7 天合计 0.32，日金额在 ¥0.00～¥0.15 之间波动，结算流量最高 40' : '2026-04 总金额 0.11，其中基础分成 0.11、持续创作激励与内容上榜激励均为 0.00'}。\n` +
+  `2. **主要来源**：流量分成体量很小，当前更明确的增量来自催更收益——累计 ¥24.00、本周新增催更 23 人，再更新 2 集预计 +¥4.80；活动收益里催更激励 ¥8.60（2026-06）与挑战赛系列构成另一条来源。\n` +
+  `3. **经营建议**：保持固定更新节奏兑现催更激励；在专辑明细里对比 0.00 分成的作品，把资源倾斜到催更人数与活动收益表现更好的专辑；腾讯视频侧重点看会员分账与关联正片分类是否还是空数据。`
+
+const ALBUM_INTERPRET_ANSWER = (platform, category) => `**专辑明细解读（${platform} / ${category}）**\n\n` +
+  `1. **当前筛选**：专辑明细里 5 部专辑在「${category}」下的总金额均为 0.00，说明该分类暂无分成记录，不代表作品没有收益。\n` +
+  `2. **有效增量**：活动收益中《一纸婚书掀翻侯府》催更激励 ¥4.80 最高，另有挑战赛一期 ¥2.40；《豪门月嫂她藏了马甲》催更激励 ¥3.10。催更专辑排行榜前三是《元婴期大佬重返地球去上学》（23 人、+¥4.40）、《人前不熟，人后上瘾》（18 人、+¥3.10）、《闪婚后，傅总他失忆了》（15 人、+¥2.40）。\n` +
+  `3. **建议**：先看高催更专辑的更新节奏与集尾钩子，再对照专辑数据页的分集流失与素材 CTR；可点底部「TOP 专辑诊断」逐部查看，或进入专辑数据页看详细数据。`
+
+/** 基于专辑明细与活动收益真实数据生成单部专辑收益结论 */
+function revenueAlbumConclusion(row, platform, category) {
+  const activity = activityAlbumRevenueRows.filter((item) => item.title === row.title)
+  const activityText = activity.length
+    ? activity.map((item) => `${item.project}${item.incentiveTier ? `（${item.incentiveTier}）` : ''} ${item.amount}`).join('、')
+    : '暂无活动收益记录'
+  return `**《${row.title}》收益结论**\n\n` +
+    `1. **当前筛选**：${platform} / ${category}，专辑明细中该专辑总金额 ${row.total}。\n` +
+    `2. **活动收益**：${activityText}。\n` +
+    `3. **下一步**：${activity.length ? '该专辑已有催更或挑战赛收益，优先保持更新节奏并检查集尾催更引导；' : '该分类下暂无分成，先确认结算周期与收益类型筛选，'}` +
+    `想看分集流失与素材效果，可点下方「进入专辑数据页」。`
+}
+
+function AiIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M7 1.5 8.3 5.1 12 6.4 8.3 7.7 7 11.3 5.7 7.7 2 6.4 5.7 5.1Z" fill="currentColor" />
+      <path d="M11.5 10.2 12 11.5 13.3 12 12 12.5 11.5 13.8 11 12.5 9.7 12 11 11.5Z" fill="currentColor" opacity=".65" />
+    </svg>
+  )
+}
+
 function RevenueDataPage({ onGoContent = null }) {
   const [summaryPlatform, setSummaryPlatform] = useState('火龙漫剧收益')
   const [detailPlatform, setDetailPlatform] = useState('火龙漫剧收益')
   const [albumPlatform, setAlbumPlatform] = useState('火龙漫剧收益')
   const [detailCategory, setDetailCategory] = useState('流量分成')
   const [albumCategory, setAlbumCategory] = useState('流量分成')
+  const { send, setOpen, appendCard } = useAgent()
+
+  // 收益分析：注入预设提示词并给出收益构成结论
+  const askRevenueAnalysis = () => {
+    setOpen(true)
+    send(REVENUE_ANALYSIS_PROMPT, undefined, { fallbackReply: REVENUE_ANSWER(detailPlatform, detailCategory) })
+  }
+
+  // 收益明细卡「AI解读」
+  const askTrendInterpret = () => {
+    setOpen(true)
+    send(REVENUE_ANALYSIS_PROMPT, undefined, { fallbackReply: REVENUE_ANSWER(detailPlatform, detailCategory) })
+  }
+
+  // 专辑明细卡「AI解读」
+  const askAlbumInterpret = () => {
+    setOpen(true)
+    send(`请解读当前平台与分类下的专辑收益结构，哪部专辑最值得优先经营？`, undefined, {
+      fallbackReply: ALBUM_INTERPRET_ANSWER(albumPlatform, albumCategory),
+    })
+  }
+
+  // 便捷技能「TOP 专辑诊断」：返回 3 部专辑列表卡，选择后给出结论并可跳专辑数据页
+  const askTopAlbums = () => {
+    setOpen(true)
+    const rows = (albumPlatform === '腾讯视频收益' ? tencentAlbumRows : huolongAlbumRows).slice(0, 3)
+    const list = rows.map((r) => `《${r.title}》（${r.total}）`).join('、')
+    const answer = `**TOP 专辑诊断**\n\n` +
+      `当前「${albumPlatform} / ${albumCategory}」筛选下的前 3 部专辑：${list}。\n\n` +
+      `选择下方任意一部，我会给出该专辑的收益结构、活动收益与下一步经营动作；也可以直接进入专辑数据页查看分集与素材明细。`
+    send('哪些专辑最值得优先经营？请返回可选择的专辑列表，并在我选择后给出该专辑结论。', undefined, {
+      fallbackReply: answer,
+    }).then(() => {
+      appendCard({
+        kind: 'list',
+        title: 'TOP 专辑诊断',
+        desc: '选择一部专辑查看结论，或进入专辑数据页查看详细数据。',
+        items: rows.map((row) => ({
+          label: `《${row.title}》`,
+          meta: row.total,
+          prompt: `请给我《${row.title}》的收益结论：当前筛选表现、活动收益和下一步经营动作。`,
+          fallbackReply: revenueAlbumConclusion(row, albumPlatform, albumCategory),
+        })),
+        actions: [{ label: '进入专辑数据页', intent: 'navigate', navigate: 'albumData' }],
+      })
+    })
+  }
 
   useAgentScene({
     key: 'revenue',
     profile: 'revenue',
     displayName: '收益数据',
-    greeting:
-    '您可以咨询我相关的收益计算规则',
-    placeholder: '问问收益构成、双端差异、专辑表现…',
+    greeting: '已切到收益数据。我能帮你解释收益构成、分析专辑收益趋势等问题',
+    placeholder: '问问收益构成、收益趋势、结合内容分析收益…',
     quickQuestions: [
       '收益来自哪里？',
       '腾讯视频和火龙收益差异是什么？',
       '收益明细和可提现金额为什么对不上？',
     ],
     pageActions: [
-      {
-        label: '解读当前筛选',
-        prompt: '请基于当前选中的平台和分类，告诉我这一类收益主要来自哪里、有什么经营建议。',
-      },
+      { label: '收益分析', onClick: () => askRevenueAnalysis() },
+      { label: 'TOP 专辑诊断', onClick: () => askTopAlbums() },
     ],
     handoff: {
       label: '金额异常转人工',
@@ -105,6 +183,11 @@ function RevenueDataPage({ onGoContent = null }) {
       albumPlatform,
       albumCategory,
       dateRange: summaryPlatform === '腾讯视频收益' ? '2026.05.31 － 2026.06.06' : '2026-04  ~  2026-04',
+      urgeRevenue: { total: '¥24.00', weeklyNewUsers: 23, nextEpisodes: 2, expected: '+¥4.80' },
+      albumSummary: (albumPlatform === '腾讯视频收益' ? tencentAlbumRows : huolongAlbumRows)
+        .slice(0, 3).map((row) => ({ title: row.title, total: row.total })),
+      activityRevenueTop: activityAlbumRevenueRows
+        .slice(0, 3).map((row) => ({ title: row.title, project: row.project, amount: row.amount })),
     }),
   })
 
@@ -139,8 +222,8 @@ function RevenueDataPage({ onGoContent = null }) {
               <div className="urge-title-wrap">
                 <span className="urge-title-icon">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M8 1.5C5 1.5 2.8 3.7 2.8 6.7V10.3L1.5 12.5H14.5L13.2 10.3V6.7C13.2 3.7 11 1.5 8 1.5Z" fill="#36CBCB"/>
-                    <path d="M6.3 13.2C6.3 14.1 7.1 14.8 8 14.8C8.9 14.8 9.7 14.1 9.7 13.2" stroke="#36CBCB" strokeWidth="1.3" strokeLinecap="round"/>
+                    <path d="M8 1.5C5 1.5 2.8 3.7 2.8 6.7V10.3L1.5 12.5H14.5L13.2 10.3V6.7C13.2 3.7 11 1.5 8 1.5Z" fill="#10C0D2"/>
+                    <path d="M6.3 13.2C6.3 14.1 7.1 14.8 8 14.8C8.9 14.8 9.7 14.1 9.7 13.2" stroke="#10C0D2" strokeWidth="1.3" strokeLinecap="round"/>
                   </svg>
                 </span>
                 <h2>催更收益</h2>
@@ -207,6 +290,7 @@ function RevenueDataPage({ onGoContent = null }) {
             category={detailCategory}
             onPlatformChange={onDetailPlatformChange}
             onCategoryChange={setDetailCategory}
+            onAiInterpret={askTrendInterpret}
           />
 
           <AlbumDetailCard
@@ -214,6 +298,7 @@ function RevenueDataPage({ onGoContent = null }) {
             category={albumCategory}
             onPlatformChange={onAlbumPlatformChange}
             onCategoryChange={setAlbumCategory}
+            onAiInterpret={askAlbumInterpret}
           />
         </div>
       </div>
@@ -221,7 +306,7 @@ function RevenueDataPage({ onGoContent = null }) {
   )
 }
 
-function RevenueDetailCard({ platform, category, onPlatformChange, onCategoryChange }) {
+function RevenueDetailCard({ platform, category, onPlatformChange, onCategoryChange, onAiInterpret }) {
   const isTencent = platform === '腾讯视频收益'
   const categories = isTencent ? TENCENT_CATEGORIES : HUOLONG_CATEGORIES
   const emptyTencentCategory = isTencent && ['流量分成-关联正片', '专辑-单点付费分账'].includes(category)
@@ -230,7 +315,10 @@ function RevenueDetailCard({ platform, category, onPlatformChange, onCategoryCha
     <section className="revenue-card">
       <div className="revenue-card-title-row">
         <h2>收益明细</h2>
-        {isTencent && <button className="revenue-download-btn">下载数据 <span>↓</span></button>}
+        <div className="revenue-title-actions">
+          <button type="button" className="revenue-ai-btn" onClick={onAiInterpret}><AiIcon />AI解读</button>
+          {isTencent && <button className="revenue-download-btn">下载数据 <span>↓</span></button>}
+        </div>
       </div>
       <div className="revenue-filter-row">
         <Dropdown label="平台" value={platform} options={PLATFORMS} onChange={onPlatformChange} />
@@ -256,14 +344,17 @@ function RevenueDetailCard({ platform, category, onPlatformChange, onCategoryCha
   )
 }
 
-function AlbumDetailCard({ platform, category, onPlatformChange, onCategoryChange }) {
+function AlbumDetailCard({ platform, category, onPlatformChange, onCategoryChange, onAiInterpret }) {
   const isTencent = platform === '腾讯视频收益'
   const categories = isTencent ? TENCENT_CATEGORIES : HUOLONG_CATEGORIES
   return (
     <section className="revenue-card">
       <div className="revenue-card-title-row">
         <h2>专辑明细</h2>
-        {isTencent && <button className="revenue-download-btn">下载数据 <span>↓</span></button>}
+        <div className="revenue-title-actions">
+          <button type="button" className="revenue-ai-btn" onClick={onAiInterpret}><AiIcon />AI解读</button>
+          {isTencent && <button className="revenue-download-btn">下载数据 <span>↓</span></button>}
+        </div>
       </div>
       <div className="revenue-filter-row revenue-album-filters">
         <Dropdown label="平台" value={platform} options={PLATFORMS} onChange={onPlatformChange} />

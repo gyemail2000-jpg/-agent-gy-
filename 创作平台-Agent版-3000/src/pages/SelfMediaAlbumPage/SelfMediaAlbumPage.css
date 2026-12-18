@@ -198,7 +198,7 @@
 .sma-input-wrap input:focus,
 .sma-textarea-wrap textarea:focus {
   outline: none;
-  border-color: #36cbcb;
+  border-color: #10c0d2;
 }
 
 .sma-input-wrap > span,
@@ -243,7 +243,7 @@
 .sma-radio input {
   width: 13px;
   height: 13px;
-  accent-color: #36cbcb;
+  accent-color: #10c0d2;
 }
 
 /* 封面图 */
@@ -416,7 +416,7 @@
 }
 
 .sma-pay-card.active {
-  border-color: #36cbcb;
+  border-color: #10c0d2;
   background: #f2fdfd;
 }
 
@@ -566,8 +566,8 @@
 }
 
 .sma-btn.primary {
-  border-color: #36cbcb;
-  background: #36cbcb;
+  border-color: #10c0d2;
+  background: #10c0d2;
   color: #fff;
 }
 

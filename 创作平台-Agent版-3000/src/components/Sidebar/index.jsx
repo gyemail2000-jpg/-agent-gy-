@@ -16,7 +16,8 @@ const ICONS = {
   account: 'M2 4.5h14v10H2zM4 7h6M4 10h4',
   auth: 'M9 2.5 3.5 5v4c0 3.6 2.6 5.6 5.5 6.5 2.9-.9 5.5-2.9 5.5-6.5V5L9 2.5ZM7 9l1.6 1.6L11.5 7.5',
   setting: 'M9 6.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM9 2.2v1.6M9 14.2v1.6M2.2 9h1.6M14.2 9h1.6M4.2 4.2l1.1 1.1M12.7 12.7l1.1 1.1M13.8 4.2l-1.1 1.1M5.3 12.7l-1.1 1.1',
-  cooperation: 'M9 3L10.5 6.5L14.5 7L11.5 9.5L12.5 13.5L9 11.5L5.5 13.5L6.5 9.5L3.5 7L7.5 6.5L9 3Z',
+  cooperation: 'M9 15.2 3.8 10a3.6 3.6 0 0 1 5.2-5 3.6 3.6 0 0 1 5.2 5L9 15.2Z',
+  data: 'M3 3.5h12v11H3zM5.5 11.5l2.5-2.5 2 1.5 3-3.5',
 }
 
 function Icon({ name }) {
@@ -28,36 +29,33 @@ function Icon({ name }) {
 }
 
 /**
- * 左侧栏：按「创作 / 内容管理 / 活动中心 / 结算管理 / 账户管理」分组，
- * 与旧版扁平列表相比只重组入口，不删任何功能。
+ * 左侧栏：创作（首页、IP 世界）+ 精简后的功能页面导航。
+ * 功能页面只保留内容管理、数据管理、收益管理、账号管理与更多合作五组入口。
  */
 function Sidebar({
   activePage,
   collapsed,
   onContent,
-  onVideo,
   onPublish,
   onPublishSelfMedia,
-  onHome,
   onLegacyHome,
   onOpenAgent,
   onOpenIPWorld,
   onRevenueData,
   onSettlement,
-  onActivity,
-  onTaskCenter,
+  onAccountData,
+  onAlbumData,
 }) {
   const [publishOpen, setPublishOpen] = useState(false)
-  const [expandedItems, setExpandedItems] = useState(['resource', 'finance', 'account'])
+  const [expandedItems, setExpandedItems] = useState(['data', 'finance', 'account'])
 
   const activeKey = (() => {
     const map = {
-      agent: 'home',
+      agent: 'agentHome',
       ipWorld: 'world',
       content: 'album',
-      video: 'video',
-      activity: 'activity',
-      taskCenter: 'task',
+      accountData: 'accountData',
+      albumData: 'albumData',
       revenueData: 'revenue',
       settlement: 'settle',
     }
@@ -68,8 +66,8 @@ function Sidebar({
     if (activePage === 'revenueData' || activePage === 'settlement') {
       setExpandedItems((prev) => (prev.includes('finance') ? prev : [...prev, 'finance']))
     }
-    if (activePage === 'content' || activePage === 'video') {
-      setExpandedItems((prev) => (prev.includes('resource') ? prev : [...prev, 'resource']))
+    if (activePage === 'accountData' || activePage === 'albumData') {
+      setExpandedItems((prev) => (prev.includes('data') ? prev : [...prev, 'data']))
     }
   }, [activePage])
 
@@ -87,46 +85,42 @@ function Sidebar({
       id: 'create',
       title: '创作',
       items: [
-        { key: 'home', label: '首页', icon: 'home', onClick: onOpenAgent || onHome },
+        { key: 'agentHome', label: '首页', icon: 'home', onClick: onOpenAgent },
         { key: 'world', label: 'IP 世界', icon: 'world', onClick: onOpenIPWorld },
       ],
     },
+    { id: 'content', single: true, key: 'album', label: '内容管理', icon: 'album', onClick: onContent },
     {
-      id: 'resource',
-      title: '内容管理',
+      id: 'data',
+      title: '数据管理',
+      icon: 'data',
       expandable: true,
       items: [
-        { key: 'album', label: '专辑管理', icon: 'album', onClick: onContent },
-        { key: 'video', label: '视频管理', icon: 'video', onClick: onVideo },
-      ],
-    },
-    {
-      id: 'plaza',
-      title: '活动中心',
-      items: [
-        { key: 'activity', label: '征稿活动', icon: 'activity', onClick: onActivity },
-        { key: 'task', label: '任务中心', icon: 'task', onClick: onTaskCenter },
+        { key: 'accountData', label: '账号数据', onClick: onAccountData },
+        { key: 'albumData', label: '专辑数据', onClick: onAlbumData },
       ],
     },
     {
       id: 'finance',
-      title: '结算管理',
+      title: '收益管理',
+      icon: 'revenue',
       expandable: true,
       items: [
-        { key: 'revenue', label: '收益数据', icon: 'revenue', onClick: onRevenueData },
-        { key: 'settle', label: '结算管理', icon: 'settle', onClick: onSettlement },
+        { key: 'revenue', label: '收益数据', onClick: onRevenueData },
+        { key: 'settle', label: '结算管理', onClick: onSettlement },
       ],
     },
     {
       id: 'account',
-      title: '账户管理',
+      title: '账号管理',
+      icon: 'account',
       expandable: true,
       items: [
-        { key: 'auth', label: '官方认证', icon: 'auth' },
-        { key: 'setting', label: '账号设置', icon: 'setting' },
-        { key: 'cooperation', label: '更多合作', icon: 'cooperation' },
+        { key: 'auth', label: '官方认证' },
+        { key: 'setting', label: '账号设置' },
       ],
     },
+    { id: 'cooperation', single: true, key: 'cooperation', label: '更多合作', icon: 'cooperation' },
   ]
 
   return (
@@ -167,11 +161,25 @@ function Sidebar({
 
       <nav className="sidebar-menu" aria-label="平台导航">
         {groups.map((group) => {
+          if (group.single) return (
+            <div className="sidebar-group" key={group.id}>
+              <button
+                type="button"
+                className={`sidebar-item${activeKey === group.key ? ' active' : ''}`}
+                title={group.label} aria-label={group.label}
+                aria-current={activeKey === group.key ? 'page' : undefined}
+                onClick={group.onClick}
+              >
+                <Icon name={group.icon} />
+                <span className="sidebar-label">{group.label}</span>
+              </button>
+            </div>
+          )
           const open = collapsed || !group.expandable || expandedItems.includes(group.id)
           return (
             <div className="sidebar-group" key={group.id}>
               <div
-                className={`sidebar-group-title${group.expandable ? ' is-toggle' : ''}`}
+                className={`sidebar-group-title${group.expandable ? ' is-toggle has-icon' : ''}`}
                 onClick={group.expandable ? () => toggleExpand(group.id) : undefined}
                 role={group.expandable ? 'button' : undefined}
                 aria-expanded={group.expandable ? open : undefined}
@@ -183,7 +191,10 @@ function Sidebar({
                   }
                 }}
               >
-                <span>{group.title}</span>
+                <span className="sidebar-group-label">
+                  {group.icon && <Icon name={group.icon} />}
+                  <span>{group.title}</span>
+                </span>
                 {group.expandable && (
                   <svg className={`sidebar-group-arrow${open ? ' expanded' : ''}`} width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M4 5L6 7L8 5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -194,12 +205,12 @@ function Sidebar({
                 <button
                   type="button"
                   key={item.key}
-                  className={`sidebar-item${activeKey === item.key ? ' active' : ''}`}
+                  className={`sidebar-item${group.expandable ? ' is-sub' : ''}${activeKey === item.key ? ' active' : ''}`}
                   title={item.label} aria-label={item.label}
                   aria-current={activeKey === item.key ? 'page' : undefined}
                   onClick={item.onClick}
                 >
-                  <Icon name={item.icon} />
+                  {item.icon && <Icon name={item.icon} />}
                   <span className="sidebar-label">{item.label}</span>
                 </button>
               ))}

@@ -21,10 +21,6 @@
 .aw-topic-work-action:not(:disabled):hover { background: #f3f7fa; border-color: var(--aw-control-hover-border); color: var(--aw-control-text); }
 .aw-topic-work-action:disabled { opacity: .56; cursor: not-allowed; }
 .aw-topic-retry { margin-top: 8px; }
-.aw-topic-draft { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; color: var(--aw-muted); font-size: 11px; }
-.aw-topic-draft > span { padding: 2px 6px; border-radius: 4px; background: var(--aw-soft); color: var(--aw-accent); font-weight: 650; }
-.aw-topic-draft strong { min-width: 0; overflow-wrap: anywhere; color: var(--aw-ink); }
-.aw-topic-draft small { font-size: inherit; }
 .aw-card.aw-topic-asset { padding: clamp(12px, 2vw, 18px); border-color: #e7d9bb; background: linear-gradient(135deg, #fff9e9, #f4faf5); }
 .aw-topic-asset-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .aw-topic-asset-icon { flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid #fff; border-radius: 10px; object-fit: cover; object-position: center 43%; background: #faebc6; box-shadow: 0 3px 10px #67441a1a; }

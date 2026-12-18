@@ -12,24 +12,26 @@
   position: relative;
 }
 
+/* 专辑状态分类与右侧搜索/排序/新建同一行，最上方一行与搜索行对齐 */
 .cm-topbar {
   min-height: 30px;
   display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .cm-tabs {
   min-width: 0;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .cm-kind-switch {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .cm-kind-label {
@@ -315,8 +317,8 @@
   font-size: 11px;
   letter-spacing: 0.5px;
   color: #13b5b1;
-  background: rgba(54, 203, 203, 0.1);
-  border: 1px solid rgba(54, 203, 203, 0.22);
+  background: rgba(16, 192, 210, 0.1);
+  border: 1px solid rgba(16, 192, 210, 0.22);
   backdrop-filter: blur(4px);
 }
 
@@ -446,7 +448,7 @@
 }
 
 .cm-action-btn:hover {
-  color: #36CBCB;
+  color: #10C0D2;
 }
 
 .cm-empty {
@@ -672,6 +674,36 @@
 }
 
 /* 专辑行内常驻 AI 分析入口 */
+/* 行内 AI 入口：只在「未通过」「资料待完善」两类需要处理的状态下出现 */
+.cm-ai-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid #10C0D2;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: #0DA9BA;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .16s, color .16s, box-shadow .16s;
+}
+
+.cm-ai-review:hover {
+  background: #10C0D2;
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px #10C0D233;
+}
+
+.cm-ai-review svg {
+  width: 12px;
+  height: 12px;
+}
+
 .cm-ai-chip {
   display: inline-flex;
   align-items: center;
@@ -825,7 +857,7 @@
 }
 
 .cm-upgrade-confirm {
-  background: #36CBCB;
+  background: #10C0D2;
   color: #FFF;
 }
 
